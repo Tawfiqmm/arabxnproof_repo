@@ -1,0 +1,66 @@
+import React , { useState, useEffect } from "react";
+import {usePX } from "../../PX";
+import Logx from '../../Logx'
+import SuperUser from './SuperUser';
+import SuperAffiliate from './SuperAffiliate'
+import {whiteStyle, blackStyle, getRole} from "../systems/Utils";
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  CardText,
+  FormGroup,
+  Form,
+  Input,
+  Row,
+  Col
+} from "reactstrap";
+
+const UserProfile = () => {
+
+  const vx = usePX();
+  const [count, setCount] = useState(1);
+  const [adminUser, setAdminUser] = useState(false);
+  const [adminCompany, setAdminCompany] = useState(false);
+  const [profile, setProfile] = useState(true);
+
+
+  const setInstances = async() => {
+    if (!vx.user.company)
+      await vx.getUser();
+  };
+
+  const redraw = () => {
+    setCount(count+1);
+  }
+
+  const doSave = () => {
+    var u = vx.user;
+    var username = document.getElementById("username").value;
+    var password = document.getElementById("password").value;
+    var email = document.getElementById("email").value;
+    var cid = vx.user.customer_id;
+    var role = document.getElementById("role").value;
+    var firstname = document.getElementById("firstname").value;
+    var lastname = document.getElementById("lastname").value;
+    var title = document.getElementById("title").value;
+    var address = document.getElementById("address").value;
+    var citystate = document.getElementById("citystate").value;
+    var country = document.getElementById("country").value;
+    var postalcode = document.getElementById("postalcode").value;
+    var about = document.getElementById("about").value;
+    var picture = document.getElementById("picture").value;
+    var description = document.getElementById("description").value;
+  
+    u.username = username;
+    u.password = password;
+    u.email = email;
+    u.sub_id = role;
+    u.customer_id = cid;
+    u.firstname = firstname;
+    u.lastname = lastname;
+    u.address = address;
+    u.citystate = citystate;
+    u.country = country;

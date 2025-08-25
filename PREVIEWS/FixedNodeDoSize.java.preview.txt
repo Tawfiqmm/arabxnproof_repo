@@ -1,0 +1,46 @@
+package q.x.rtx.conf;
+
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.Format;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import q.x.rtx.probe.Probe;
+
+import java.io.Serializable;
+import java.util.List;
+
+/**
+ * Fixed node implements a chunk of fixed code, once found in the Creative
+ * This handless banner, instl and formats
+ */
+public class FixedNodeDoSize extends Node implements Serializable {
+
+    public FixedNodeDoSize() {
+        // super();
+        name = "FixedNodeDoSize";
+    }
+
+    @Override
+    public boolean test(BidRequest br, Creative creative, String adId, Impression imp,
+                        StringBuilder errorString, Probe probe, List<Deal> deals) throws Exception {
+        if (imp.nativePart == null) {                                         // FixedNodeDoSize
+            if ((imp.w == null || imp.h == null) || imp.format != null) {
+                // we will match any size if it doesn't match...
+                if (imp.instl != null && imp.instl.intValue() == 1) {
+                    Node n = creative.findAttribute("imp.0.instl");
+                    if (n != null) {
+                        if (n.intValue() == 0) {
+                            probe.process(br.getExchange(), adId, creative.impid, Probe.WH_INTERSTITIAL);
+                            if (errorString != null) {
+                                errorString.append(Probe.WH_INTERSTITIAL);
+                                falseCount.incrementAndGet();
+                                return false;
+                            }
+                        }
+                    } else {
+                        probe.process(br.getExchange(), adId, creative.impid, Probe.WH_INTERSTITIAL);
+                        if (errorString != null) {
+                            errorString.append(Probe.WH_INTERSTITIAL);
+                            falseCount.incrementAndGet();
+                            return false;
+                        }
+   

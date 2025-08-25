@@ -1,0 +1,64 @@
+package q.x.rtx.ix.bidswitch;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+public class BidswitchBidResponse extends BidResponse {
+	private static String protocol = "5.3";
+	public BidswitchBidResponse(Bidswitch br, Impression imp, Campaign camp, Creative creat, double price,
+			String dealId, int xtime) throws Exception {
+		this.br = br;
+		this.imp = imp;
+		this.camp = camp;
+		this.oidStr = oidStr;
+		this.creat = creat;
+		this.xtime = xtime;
+		this.price = Double.toString(price);
+		this.dealId = dealId;
+		this.camp = camp;
+		this.creat = creat;
+		this.price = Double.toString(price);
+		this.adid = camp.name;
+		this.imageUrl = substitute(creat.imageurl);
+		this.crid = creat.impid;
+		this.domain = br.siteDomain;
+		this.imp = imp;
+		this.impid = imp.getImpid();
+		if (imp.nativead)
+			this.adtype = "native";
+		else if (imp.video != null)
+			this.adtype = "video";
+		else
+			this.adtype = "banner";
+		this.timestamp = System.currentTimeMillis();
+		impid = imp.getImpid();
+		adid = camp.name;
+		crid = creat.impid;
+		this.domain = br.siteDomain;
+		forwardUrl = substitute(creat.getForwardUrl());
+		imageUrl = substitute(creat.imageurl);
+		exchange = br.getExchange();
+		if (!creat.isNative()) {
+			if (imp.w != null) {
+				width = imp.w.intValue();
+				height = imp.h.intValue();
+			}
+		}
+		makeResponse(price);
+	}
+	public void makeResponse(double price) {
+		response = new StringBuilder();
+		try {
+			this.exchange = br.getExchange();
+			this.xtime = xtime;
+			this.oidStr = br.id;
+			this.timestamp = System.currentTimeMillis();
+			RTxCF config = RTxCF.getInstance();
+			StringBuilder nurl = new StringBuilder();
+			StringBuilder linkUrlX = new StringBuilder();
+			linkU

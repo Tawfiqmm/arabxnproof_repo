@@ -1,0 +1,68 @@
+package q.x.rtx.ix.google;
+
+import java.io.ByteArrayInputStream;
+
+import java.io.DataInputStream;
+import java.net.URLDecoder;
+
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+
+import q.x.rtx.ix.adx.Base64;
+import q.x.rtx.ix.adx.Decrypter;
+import q.x.rtx.format.text.json.openrtb.v25.WinObject;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * A class that handles google wins (synthesized in the creative, google doesn't support the nurl).
+ * @author Ben M. Faul
+ *
+ */
+public class GoogleWinObject extends WinObject {
+
+	public static byte[] encryptionKeyBytes;
+	public static byte[] integrityKeyBytes;
+
+	protected static final Logger logger = LoggerFactory.getLogger(GoogleWinObject.class);
+	
+	/**
+	 * 
+	 * @param hash String. The bid id.
+	 * @param cost String. The cost.
+	 * @param lat String. The latitude.
+	 * @param lon String. The longitude.
+	 * @param adId String. The ad id (campaign).
+	 * @param crid String. The creative id.
+	 * @param pubId String. The exchange name.
+	 * @param image String. The image url.
+	 * @param forward String. The forward url (raw creative).
+	 * @param price String. The price.
+	 * @param adm String. The adm field sent to google.
+	 */
+	public GoogleWinObject(String hash,String cost,String lat,
+			String lon, String adId, String crid, String pubId,String image, 
+			String forward,String price, String adm, String adtype, String domain, String bidType) {
+		this.hash = hash;
+		this.cost = cost;
+		this.lat = lat;
+		this.lon = lon;
+		this.adId = adId;
+		this.cridId = crid;
+		this.pubId = pubId;
+		this.image = image;
+		this.forward = forward;
+		this.adtype = adtype;
+		this.domain = domain;
+		this.bidtype = bidtype;
+		this.timestamp = System.currentTimeMillis();
+
+		try {
+			this.hash = URLDecoder.decode(this.hash, "UTF-8");
+			Double value = new Double(decrypt(price,timestamp));
+			value /= 1000;
+			this.price = value.toString();
+		} catch (Exception e) {
+			this.price = price;
+			logger.warn("Error in hash or pric

@@ -1,0 +1,56 @@
+package q.x.rtx.conf;
+
+import java.io.IOException;
+import java.sql.Array;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Timestamp;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.NullNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import com.hazelcast.client.config.ClientConfig;
+import com.hazelcast.config.Config;
+import com.hazelcast.nio.serialization.ClassDefinition;
+import com.hazelcast.nio.serialization.ClassDefinitionBuilder;
+import com.hazelcast.nio.serialization.Portable;
+import com.hazelcast.nio.serialization.PortableReader;
+import com.hazelcast.nio.serialization.PortableWriter;
+import q.x.rtx.nx.cache.AtomicBigDecimal;
+import q.x.cx.CBW;
+import q.x.cx.Cx;
+import q.x.cx.CxCF;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.filter.blocks.ProportionalEntry;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.nx.cache.shared.AccountingCache;
+import q.x.rtx.nx.cache.shared.CampaignCache;
+import q.x.rtx.nx.cache.shared.FrequencyGoverner;
+import q.x.rtx.nx.cache.shared.PortableJsonFactory;
+import q.x.rtx.nx.cache.shared.TokenData;
+import q.x.rtx.nx.state.tools.ChattyErrors;
+import q.x.rtx.nx.state.tools.DbTools;
+import q.x.rtx.nx.state.tools.JdbcTools;
+
+public class Campaign implements Comparable, Portable {
+	public static final int CLASS_ID = 3;
+
+	/** SQL id */
+	public int id;
+	public String stri

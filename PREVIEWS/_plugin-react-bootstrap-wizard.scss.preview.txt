@@ -1,0 +1,96 @@
+.card-wizard {
+  min-height: 410px;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0;
+  @include transition($general-transition-time, $transition-linear);
+
+  &.active {
+    opacity: 1;
+  }
+
+  @include set-wizard-color($primary);
+
+  .card-header {
+    background-color: unset;
+  }
+  .input-group.has-danger .error {
+    display: block;
+    width: 100%;
+    margin-top: 3px;
+  }
+
+  &[data-color="primary"] {
+    @include set-wizard-color($primary);
+  }
+
+  &[data-color="green"] {
+    @include set-wizard-color(darken($success, 10%));
+  }
+
+  &[data-color="blue"] {
+    @include set-wizard-color($info);
+  }
+
+  &[data-color="red"] {
+    @include set-wizard-color($danger);
+  }
+
+  &[data-color="orange"] {
+    @include set-wizard-color($warning);
+  }
+
+  .nav-pills .nav-item {
+    position: relative;
+    .nav-link {
+      height: 45px;
+      width: 45px;
+      min-width: 45px;
+      border-radius: 50% !important;
+      position: absolute;
+      left: 50%;
+      top: -20px;
+      transform: translate(-50%);
+      background-color: white;
+      p {
+        position: absolute;
+        top: 110%;
+        left: 50%;
+        transform: translate(-50%);
+        font-weight: $font-weight-normal;
+        color: $white;
+      }
+
+      &:hover,
+      &:focus {
+        background-color: white;
+      }
+    }
+  }
+
+  .nav-pills .nav-item .nav-link.active,
+  .nav-pills .nav-item .nav-link:hover,
+  .nav-pills .nav-item .nav-link:focus,
+  .nav-pills .nav-item .nav-link.active:focus,
+  .nav-pills .nav-item .nav-link.active:hover {
+    box-shadow: none;
+  }
+
+  .picture-container {
+    position: relative;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .card-body {
+    background: $black;
+    border-top-left-radius: $border-radius-lg;
+    border-top-right-radius: $border-radius-lg;
+    margin-top: 20px;
+  }
+
+  .card-footer {
+    background-color: $black !important;
+    border-bottom-left-radius: $border-radius-lg;
+    border-bottom-right-radius: $border-radius-lg;
+

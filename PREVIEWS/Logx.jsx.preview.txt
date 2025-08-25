@@ -1,0 +1,44 @@
+import React, { useState, useEffect } from 'react';
+import {Alert, Button, ButtonGroup, Card, CardHeader, CardBody, CardFooter, CardText, Col, FormGroup, Form, Input, InputGroup, InputGroupAddon, Label, Modal, ModalHeader, ModalBody, ModalFooter, Row, Table} from 'reactstrap';
+import {usePX } from "./PX";
+var undef;
+var index=1;
+var row =1;
+const Logx = (props) => {
+  useEffect(() => {
+    var c = localStorage.getItem('root_x:customer');
+    var u = localStorage.getItem('root_x:username');
+    var p = localStorage.getItem('root_x:password');
+    var s = localStorage.getItem('root_x:server');
+    if (! (c == null || u == null || p == null || s == null)) {
+      setCustomer(c);
+      setName(u);
+      setPassword(p);
+      setServer(s);
+      setRemembered(true);
+    } else{setRemembered(false);}
+  }, []);
+  const vx = usePX();
+  const [customer, setCustomer] = useState('root');
+  const [name, setName] = useState('m@maettaan.com');
+  const [password, setPassword] = useState('root');
+  const [server, setServer] = useState('https://x.arabxn.net/px');
+//  const [server, setServer] = useState('http://localhost:3300/px');
+  const [remembered, setRemembered] = useState(false);
+  const changeCustomer = (event) => { setCustomer(event.target.value); }
+  const changeName = (event) => { setName(event.target.value); }
+  const changePassword = (event) => { setPassword(event.target.value); }
+  const changeServer = (event) => { setServer(event.target.value); }
+  const login = async () => {
+    if (remembered) {
+      localStorage.setItem('root_x:customer',customer);
+      localStorage.setItem('root_x:username',name);
+      localStorage.setItem('root_x:password',password);
+      localStorage.setItem('root_x:server',server);
+    } else {
+      localStorage.removeItem('root_x:customer');
+      localStorage.removeItem('root_x:username');
+      localStorage.removeItem('root_x:password');
+      localStorage.removeItem('root_x:server');
+    }
+    if(customer === undef || customer === ''){a

@@ -1,0 +1,54 @@
+package q.x.rtx.ix.adx;
+
+import java.io.InputStream;
+
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.apache.commons.codec.binary.Base64;
+
+import com.fasterxml.jackson.databind.node.ArrayNode;
+
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import com.google.protobuf.ByteString;
+import q.x.rtx.qps.Controller;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.filter.blocks.LookingGlass;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.conf.DeviceType;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.AdSlot;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.BidResponseFeedback;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.Device;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.Mobile;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.AdSlot.MatchingAdData;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.AdSlot.SlotVisibility;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.AdSlot.MatchingAdData.DirectDeal;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.Device.OsVersion;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.Hyperlocal.Point;
+import q.x.rtx.ix.adx.RealtimeBidding.BidRequest.Video.VideoFormat;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import q.x.rtx.format.text.json.openrtb.v25.Video;
+import q.x.rtx.nx.state.tools.GeoPatch;
+
+interface Command {
+	void runCommand(BidRequest br, RealtimeBidding.BidRequest x, ObjectNode root, Map db, String key) throws Exception;
+}
+
+public class AdxBidRequest extends BidRequest {
+
+	public static byte e_key[];
+	public static byte i_key[];
+
+	static Map<String, Command> methodMap = new HashMap<String, Command>();
+
+	static AdxGeoCodes lookingGlass = (AdxGeoCodes)

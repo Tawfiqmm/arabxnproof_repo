@@ -1,0 +1,72 @@
+package q.x.rtx.filter.blocks;
+
+import java.io.BufferedReader;
+
+import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+import java.nio.ByteBuffer;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import com.amazonaws.services.s3.model.S3Object;
+import com.google.common.collect.Maps;
+
+public class NavMap extends LookingGlass implements Set {
+
+	// The backing TreeMap.
+	TreeMap tree = Maps.newTreeMap();
+
+	// The name of the object
+	String name;
+
+	/**
+	 * Older form of constructor where you are told what kind it is cidr or not
+	 * 
+	 * @param name
+	 *            String. The name of the key.
+	 * @param file
+	 *            String. The file name.
+	 * @param cidr
+	 *            boolean. Is a cidr is true. Else false is range
+	 * @throws Exception
+	 *             on I/O errors.
+	 */
+	public NavMap(String name, String file, String type) throws Exception {
+		this.name = name;
+		fileName = file;
+		symbols.put(name, this);
+		if (type.equalsIgnoreCase("cidr")) {
+			BufferedReader br = new BufferedReader(new FileReader(file));
+			doCidr(br);
+		} else {
+			BufferedReader br = new BufferedReader(new FileReader(file));
+			doRanges(br);
+		}
+	}
+
+	/**
+	 * A navigable hashmap for handling CIDR lists and range maps from an S3
+	 * object.
+	 * 
+	 * @param name
+	 *            String. The name of the object.
+	 * @param object
+	 *            S3Object. The S3 object for this..
+	 * @throws Exception
+	 *             on I/O errors.
+	 */
+	public NavMap(String name, S3Object object, String type) throws Exception {
+		this.name = name;
+		s3 = object.getBucketName() + "/" + object.getKey();
+		String file = object.getBucketName();
+		InputStream objectData = object.getObjectContent();
+		BufferedReader br = new BufferedReader(new InputStreamReader(objectData));
+		if (type.equalsIgnoreCase("cidr")) {
+			doCidr(br);
+		} else if (ty

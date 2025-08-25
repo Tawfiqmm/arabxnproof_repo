@@ -1,0 +1,44 @@
+package q.x.rtx.conf;
+
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.assets.Entity;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.Data;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import q.x.rtx.probe.Probe;
+
+import java.util.List;
+
+/**
+ * Fixed node implements a chunk of fixed code, once found in the Creative
+ * This node handles native ads. It can be further broken up too.
+ */
+public class FixedNodeDoNative extends Node {
+
+    public FixedNodeDoNative() {
+        super();
+        name = "FixedNodeDoNative";
+    }
+
+    @Override
+    public boolean test(BidRequest br, Creative creative, String adId, Impression imp,
+                        StringBuilder errorString, Probe probe, List<Deal> d) throws Exception {
+        if (creative.isNative()) {                                                        // FixedNodeDoNative
+            /*if (imp.nativePart.layout != 0) {
+                if (imp.nativePart.layout != creative.nativead.nativeAdType) {
+                    probe.process(br.getExchange(), adId, creative.impid, Probe.NATIVE_LAYOUT);
+                    if (errorString != null)
+                        errorString.append(Probe.NATIVE_LAYOUT);
+                    falseCount.incrementAndGet();
+                    return false;
+                }
+            } deprecated*/
+            if (imp.nativePart.title != null) {
+                if (imp.nativePart.title.required == 1 && creative.nativead.title == null) {
+                    probe.process(br.getExchange(), adId, creative.impid, Probe.NATIVE_TITLE);
+                    if (errorString != null)
+                        errorString.append(Probe.NATIVE_TITLE);
+                    falseCount.incrementAndGet();
+                    return false;
+                }
+                if (creative.nativead.title.title.text.length() > imp.nativePart.title.len) {
+                    probe.process(br.getExchange(), adId, creativ

@@ -1,0 +1,74 @@
+import React, {useState, useEffect} from "react";
+import classNames from "classnames";
+import { Route, Switch, Redirect, useLocation } from "react-router-dom";
+import {
+  Button,
+  Collapse,
+  DropdownToggle,
+  DropdownMenu,
+  DropdownItem,
+  UncontrolledTooltip,    
+  UncontrolledDropdown,
+  Input,
+  InputGroup,
+  NavbarBrand,
+  Navbar,
+  NavLink,
+  Nav,
+  Container,
+  Modal
+} from "reactstrap";
+import {usePX } from "../../PX";
+import logo from "../../assets/img/logo.png";
+const AdminNavbar = (props) => {
+
+  const vx = usePX();
+
+  const [collapseOpen, setCollapseOpen] = React.useState(false);
+  const [modalSearch, setModalSearch] = React.useState(false);
+  const [color, setColor] = React.useState("navbar-transparent");
+  React.useEffect(() => {
+    window.addEventListener("resize", updateColor);
+    return function cleanup() {
+      window.removeEventListener("resize", updateColor);
+    };
+  });
+  // function that adds color white/transparent to the navbar on resize (this is for the collapse)
+  const updateColor = () => {
+    if (window.innerWidth < 993 && collapseOpen) {
+      setColor("bg-white");
+    } else {
+      setColor("navbar-transparent");
+    }
+  };
+  // this function opens and closes the collapse on small devices
+  const toggleCollapse = () => {
+    if (collapseOpen) {
+      setColor("navbar-transparent");
+    } else {
+      setColor("bg-white");
+    }
+    setCollapseOpen(!collapseOpen);
+  };
+  // this function is to open the Search modal
+  const toggleModalSearch = () => {
+    setModalSearch(!modalSearch);
+  };
+
+  const setEventsView = () => {
+    if (!vx.loggedIn) {
+      return (
+      <div><NavLink tag="li"></NavLink>
+      <DropdownItem className="nav-item">
+        You are not logged in.
+      </DropdownItem></div>);
+    }
+    //var rows = vx.getEvents();
+    var rows = [];
+
+    if (rows.length == 0) 
+      return(
+        <div><NavLink tag="li"></NavLink>
+        <DropdownItem className="nav-item">
+          No High severity events to report
+    

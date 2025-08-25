@@ -1,0 +1,73 @@
+package q.x.rtx.probe;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.LongAdder;
+
+/**
+ * A class that keeps up with the creative probes (why the creative didn't bid).
+ *
+ * @author Ben M. Faul
+ */
+public class CreativeProbe {
+
+    String creative;
+    Map<String, LongAdder> probes;
+    LongAdder total = new LongAdder();
+    LongAdder bid = new LongAdder();
+
+    public static ObjectMapper mapper = new ObjectMapper();
+    static {
+        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    }
+
+    public CreativeProbe() {
+
+    }
+
+    public CreativeProbe(String creative) {
+        this.creative = creative;
+        probes = new ConcurrentHashMap<>();
+    }
+
+    public void reset() {
+        probes = new ConcurrentHashMap();
+        total = new LongAdder();
+        bid = new LongAdder();
+
+    }
+
+    public void process(String key) {
+        LongAdder ad = probes.get(key);
+        if (ad == null) {
+            ad = new LongAdder();
+            probes.put(key, ad);
+        }
+        ad.increment();
+        total.increment();
+    }
+
+    public void process() {
+        total.increment();
+        bid.increment();
+    }
+
+    public String report() {
+        StringBuilder report = new StringBuilder();
+        report.append("\t\t\ttotal = ");
+        report.append(total.sum());
+        report.append(", bids = ");
+        report.append("\n");
+        for (Map.Entry<String, LongAdder> entry : probes.entrySet()) {
+            String key = entry.getKey();
+            report.append("\t\t\t");
+            report.append(key);
+            report.append(" = ");
+            LongAdder ad = entry.getValue();
+            report.append(ad.sum());
+            report.append(",

@@ -1,0 +1,75 @@
+package q.x.px;
+
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import q.x.cx.CxCF;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.Creative;
+
+public class GetCampaignGraphCmd extends PxC{
+	public Double total_campaign_costs;
+	public Double monthly;
+	public Double weekly;	
+	public Double daily;
+	public Double hourly;							
+	public Double cost_per_mille;
+	public Double cost_per_click;
+	public Double cost_per_acquisition;
+	public Double cost_per_view;                                        
+	public Double cost_per_completed_view;
+	public Double costs_per_ssp;
+	public Double costs_per_publisher;
+	public Double costs_per_deal;
+	public Double average_bid_price;
+	public Double sum_of_bid_costs;
+	public Double average_win_price; 
+	public Double sum_of_win_costs;
+	public Double third_party_costs;
+	public Integer total_campaign_clicks;
+	public Integer clicks_per_month;
+	public Integer clicks_per_week;
+	public Integer clicks_per_day;
+	public Integer clicks_per_hour;
+	public Integer clicks_per_ad;
+	public Integer click_through_rate;
+	public Integer clicks_per_publisher;
+	public Integer clicks_on_ad;
+	public Integer clicks_per_device;
+	public Integer ad_impressions;
+	public Integer total_conversions;
+	public Integer bids;
+	public Integer wins;
+	public Integer lost;
+	
+	public Integer xvalues;
+	public Integer yvalues;
+	public Integer unit;
+	public Integer metric;
+	public Integer objtype;					
+	
+	public String adtype;
+	public List<Map> values;
+	public GetCampaignGraphCmd(){}
+	@Override
+	public void execute() {
+		super.execute();
+		refreshList = null;
+		if (campaign != null)
+			getCampaignData();
+		else
+			getAllData();
+	}
+
+	private void getAllData() {
+		String select = null;
+		values = new ArrayList<>();
+		try {
+			if (tokenData.isRootSuperUser())
+				select = "select * from campaigns";
+			else
+				select = "select * from campaigns where customer_id='" + tokenData.customer + "'";
+
+			var conn = CxCF.

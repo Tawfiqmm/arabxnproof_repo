@@ -1,0 +1,74 @@
+package q.x.rtx.nx.cache.shared;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import com.hazelcast.config.Config;
+import com.hazelcast.core.Hazelcast;
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.cp.CPSubsystem;
+import com.hazelcast.cp.IAtomicReference;
+
+public enum AccountingCache {
+	INSTANCE;
+	HazelcastInstance hz = null;
+	Map<String,AccountRecord> map = new ConcurrentHashMap();
+	public static AccountingCache getInstance() {
+		return INSTANCE;
+	}
+	public static AccountingCache getInstance(HazelcastInstance hz) {
+		INSTANCE.hz = hz;
+		return INSTANCE;
+	}
+	public Map<String,Double> get(String campaign) {
+		Map<String,Double> v = new HashMap<>();
+		var ac = map.get(campaign);
+		if (ac == null)
+			return v;
+		return ac.asMap();
+	}
+	public void increment(String campaign, String creative, String value) {
+		if(hz == null)return;
+		AccountRecord ac = map.get(campaign);
+		if (ac == null) {
+			ac = new AccountRecord(hz.getCPSubsystem(),campaign);
+			map.put(campaign, ac);
+		}
+		ac.add(creative, Double.valueOf(value));
+	}
+	public void increment(String campaign, String creative, String type,  Double value) {
+		if (hz == null)
+			return;
+		AccountRecord ac = map.get(campaign);
+		if (ac == null) {
+			ac = new AccountRecord(hz.getCPSubsystem(),campaign);
+			map.put(campaign, ac);
+		}
+		ac.add(creative, value);
+	}
+	public void incrementEvent(String campaign, String key) {
+		if (hz == null)
+			return;
+		if (campaign == null || key == null)
+			return;
+		
+		AccountRecord ac = map.get(campaign);
+		if (ac == null) {
+			ac = new AccountRecord(hz.getCPSubsystem(),campaign);
+			map.put(campaign, ac);
+		}
+		ac.add(campaign+key, 1.0);
+	}
+	
+	public void reset(String campaign, String creative, String type) {
+		AccountRecord ac = map.get(campaign);
+		if (ac == null)
+			return;
+		ac.reset(creative);
+	}
+	
+	public void reset(String campaign) {
+		AccountRecord ac = map.get(campaign);
+		if (ac == null)
+			return;
+		ac.reset();

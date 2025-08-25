@@ -1,0 +1,2828 @@
+#! /bin/sh
+"
+
+ssh -v -i PATH_TO_PRIVATE_KEY USERNAME@EXTERNAL_IP
+
+arabxn
+arabxn:proof
+arabxn:proof_prefinal
+arabxn:proof_prefinal.zip
+
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCXsBnlbAnpH5OcFmUhQT4EVH6mm1bZJcmneFICKgxozGcruiOsgkii8rtnNOumqvv6FWBVyvewsethA9ufhNsN76myGVZmO062Cp7hn85LPlW9Eiv/cTO08lL6QMy+SubJ0sUeFhvK/pszlwzvF6mDxItAUVr3TZzyjX88RRKwSX9ERccyhmD7QXLm79pzeSN5wWBe2QNao97bBPusjlNuV9HIbPh0UyyQRZdYMiz+DQGqXFnzE19WrJGqLZMwoi4t+uYrRr2cC9kFAOAubUCws/YBU/92dEYSDeTN7Yr+i58rAIfkAbjew643vw4BTFYyMcUH4zoYngaZ4DYr5tsf google-ssh {"userName":"maettaan@gmail.com","expireOn":"2024-12-09T10:01:13+0000"}
+
+Connect to a VM using SSH from an OpenSSH client, do the following:
+
+    Add an SSH key to the VM if you haven't already.
+
+    In the Google Cloud console, go to the VM Instances page and find the external IP address of the VM that you want to connect to.
+
+    Go to VM Instances
+    Open a terminal on your workstation.
+
+    Connect to the VM by running the following command:
+
+ssh -i PATH_TO_PRIVATE_KEY
+
+ USERNAME
+
+@EXTERNAL_IP
+
+Replace the following:
+
+    PATH_TO_PRIVATE_KEY: the path to the private SSH key file that corresponds to the public key you added to the VM.
+    USERNAME: your username. If you manage your SSH keys in metadata, the username is what you specified when you created the SSH key. For OS Login accounts, the username is defined in your Google profile. For example, cloudysanfrancisco_example_com or cloudysanfrancisco.
+    EXTERNAL_IP: the external IP address of the VM.
+
+
+
+ssh-keygen -p -m PEM -t rsa -f arabxnip.pem
+
+root@m:/home/m # ssh-keygen -t rsa -f arabxnip.pem
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in arabxnip
+Your public key has been saved in arabxnip.pub
+The key fingerprint is:
+SHA256:VMYALbLzXyDDQN+ESrds/Qny2him2InkSnJFOJYk5Ro root@m
+The key's randomart image is:
++---[RSA 3072]----+
+|..o.. .+ooo      |
+| + o+.+o.o.      |
+|E *..O.+o        |
+| + o+ O.+        |
+|.   .+ =S+ .     |
+|  ..  + . +      |
+|.+.+ + * .       |
+|o.+ + o o        |
+|..               |
++----[SHA256]-----+
+root@m:/home/m #
+
+
+root@m:/home/m # ssh-keygen -p -m PEM -t rsa -f arabxnip
+Key has comment 'root@m'
+Enter new passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved with the new passphrase.
+root@m:/home/m #
+
+
+
+root@m:/home/m # ssh-keygen -t rsa -f arabxnip.pem
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in arabxnip.pem
+Your public key has been saved in arabxnip.pem.pub
+The key fingerprint is:
+SHA256:3tnYImSSmy61niyovAhCqmeN8OY2Bl2TJ3ZnU+EE1dY root@m
+The key's randomart image is:
++---[RSA 3072]----+
+|        .o+o .   |
+|         o. o E  |
+|     .   ...     |
+|    * o.+        |
+| o o =ooS.       |
+|= .   .B . =     |
+|++ + .o.o = o    |
+|* @ +o.. . .     |
+|+@o. +=          |
++----[SHA256]-----+
+root@m:/home/m #
+
+
+root@m:/home/m # ssh-keygen -p -m PEM -t rsa -f arabxnip.pem
+Key has comment 'root@m'
+Enter new passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved with the new passphrase.
+root@m:/home/m #
+
+
+chmod 400 id_rsa.pem
+
+
+touch arabx.pub
+openssl ecparam -name prime256v1 -genkey -noout -out arabx.pem
+chmod 400 arabx.pem
+
+
+ssh-keygen -t rsa -f arabx -C maettaan
+
+copy paste .pub file contents for ssh keys on 
+
+https://console.cloud.google.com/compute/metadata
+
+
+chmod 400 arabx
+
+
+
+
+
+
+
+
+
+
+ssh -v -i arabx maettaan@35.225.57.161
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+https://console.cloud.google.com/backupdr
+backup and DR  setup
+Backup vault create
+
+https://console.cloud.google.com/networking/addresses/list?inv=1&invt=Abjvdg&project=fits-387518
+
+
+
+pw usershow -P -a | grep wheel
+
+sudo pw group mod wheel -m maettaan
+
+maettaan@arabxnip:~ $ su
+root@arabxnip:/home/maettaan #
+
+
+pkg update
+pkg upgrade
+
+pkg update ; pkg upgrade ; 
+
+pkg install apache24
+sysrc apache24_enable=yes
+service apache24 start
+apachectl -v
+apachectl configtest
+
+vi /usr/local/www/apache24/data/index.html
+
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width; initial-scale=1.0">
+<meta name="description" content="Arab Ad Exchange">
+<style>
+body{margin:0vw;position:absolute;top:5vw;width:100vw;color:#ffffff;background-color:#000000;font-size:1.5vw}
+header{text-align:center;color:#9acd32}
+</style>
+<title>ArabXn : Arab Ad Exchange</title>
+<header>
+<h1><strong style="color:#ffffff;font-size:12vw">ArabXn</strong><br>Arab Ad Exchange</h1>
+</header>
+
+
+http://35.225.57.161
+
+Hi Tawfiq, kindly add this static IP 35.225.57.161 to our domain name arabxn.net to enable https
+
+
+
+service cron status
+service cron start
+==================================
+
+pkg install py311-certbot
+
+
+certbot certonly --webroot --webroot-path=/usr/local/www/apache24/data --email m@maettaan.com --agree-tos --non-interactive --expand -d x.arabxn.net -d www.arabxn.net -d arabxn.net
+
+
+root@v2202304198959226865:~ # certbot certonly --webroot --webroot-path=/usr/local/www/apache24/data --email m@maettaan.com --agree-tos --non-interactive --expand -d x.arabxn.net
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Account registered.
+Requesting a certificate for x.arabxn.net
+
+Successfully received certificate.
+Certificate is saved at: /usr/local/etc/letsencrypt/live/x.arabxn.net/fullchain.pem
+Key is saved at:         /usr/local/etc/letsencrypt/live/x.arabxn.net/privkey.pem
+This certificate expires on 2024-11-30.
+These files will be updated when the certificate renews.
+
+NEXT STEPS:
+- The certificate will need to be renewed before it expires. Certbot can automatically renew the certificate in the background, but you may need to take steps to enable that functionality. See https://certbot.org/renewal-setup for instructions.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+root@v2202304198959226865:~ #
+
+
+
+cat /usr/local/etc/letsencrypt/live/x.arabxn.net/fullchain.pem /usr/local/etc/letsencrypt/live/x.arabxn.net/privkey.pem | tee /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+
+
+haproxy
+
+
+bind :443 ssl crt /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+http-request redirect scheme https unless { ssl_fc }
+
+
+
+
+
+root@arabxnip:/home/maettaan # certbot certonly --webroot --webroot-path=/usr/local/www/apache24/data --email m@maettaan.com --agree-tos --non-interactive --expand -d x.arabxn.net
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Account registered.
+Requesting a certificate for x.arabxn.net
+
+Successfully received certificate.
+Certificate is saved at: /usr/local/etc/letsencrypt/live/x.arabxn.net/fullchain.pem
+Key is saved at:         /usr/local/etc/letsencrypt/live/x.arabxn.net/privkey.pem
+This certificate expires on 2025-03-12.
+These files will be updated when the certificate renews.
+
+NEXT STEPS:
+- The certificate will need to be renewed before it expires. Certbot can automatically renew the certificate in the background, but you may need to take steps to enable that functionality. See https://certbot.org/renewal-setup for instructions.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+root@arabxnip:/home/maettaan #
+
+
+root@arabxnip:/home/maettaan # certbot certonly --webroot --webroot-path=/usr/local/www/apache24/data --email m@maettaan.com --agree-tos --non-interactive --expand -d x.arabxn.net -d www.arabxn.net -d arabxn.net
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Renewing an existing certificate for x.arabxn.net and 2 more domains
+
+Successfully received certificate.
+Certificate is saved at: /usr/local/etc/letsencrypt/live/x.arabxn.net/fullchain.pem
+Key is saved at:         /usr/local/etc/letsencrypt/live/x.arabxn.net/privkey.pem
+This certificate expires on 2025-03-12.
+These files will be updated when the certificate renews.
+
+NEXT STEPS:
+- The certificate will need to be renewed before it expires. Certbot can automatically renew the certificate in the background, but you may need to take steps to enable that functionality. See https://certbot.org/renewal-setup for instructions.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+root@arabxnip:/home/maettaan #
+
+
+
+pkg install haproxy
+sysrc haproxy_enable="YES"
+service haproxy status
+/usr/local/etc/haproxy.conf
+vi /usr/local/etc/haproxy.conf
+service haproxy start
+service haproxy stop
+service haproxy reload
+
+    global
+
+        daemon
+        maxconn 256
+
+    defaults
+        mode http
+        timeout connect 5000ms
+        timeout client 50000ms
+        timeout server 50000ms
+
+    listen http-in
+        bind *:80
+bind :443 ssl crt /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+http-request redirect scheme https unless { ssl_fc }
+    default_backend html_server
+
+backend html_server
+    mode http
+    server html_server 127.0.0.1:8080
+
+
+
+
+
+
+global
+    daemon
+    maxconn 256
+
+defaults
+    mode http
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+frontend http_front
+    bind *:80
+    bind *:443 ssl crt /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+    http-request redirect scheme https unless { ssl_fc }
+
+    use_backend ux if { path_beg /index.html } || { path_beg /static/ } || { path / } || { path_beg /static/ }
+    use_backend rtb if { path_beg /rtb/ }
+    use_backend px if { path_beg /px } ||  { path_beg /px/ }
+    use_backend prebid if { path_beg /bidders/ } || { path_beg /info/ } || { path_beg /openrtb2/ }
+    stats uri /haproxy?stats
+    default_backend http_back
+
+backend px
+    balance roundrobin
+    server rtb1 127.0.0.1:3300 check
+    server rtb2 127.0.0.1:3300 check
+
+backend ux
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend prebid
+    balance roundrobin
+    server rtb1 127.0.0.1:8000 check
+    server rtb2 127.0.0.1:8000 check
+
+backend rtb
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend http_back
+    mode http
+    server html_server 127.0.0.1:8080
+
+
+
+x.arabxn.net for all above , but www.arabxn.net and http://arabxn.net for this backend http_back
+
+
+
+global
+    daemon
+    maxconn 256
+
+defaults
+    mode http
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+frontend http_front
+    bind *:80
+    bind *:443 ssl crt /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+    http-request redirect scheme https unless { ssl_fc }
+
+    acl x_arabxn_net hdr(host) -i x.arabxn.net
+    acl www_arabxn_net hdr(host) -i www.arabxn.net
+    acl arabxn_net hdr(host) -i arabxn.net
+
+    use_backend px if x_arabxn_net { path_beg /px } || { path_beg /px/ }
+    use_backend ux if x_arabxn_net { path_beg /index.html } || { path_beg /static/ } || { path / } || { path_beg /static/ }
+    use_backend rtb if x_arabxn_net { path_beg /rtb/ }
+    use_backend prebid if x_arabxn_net { path_beg /bidders/ } || { path_beg /info/ } || { path_beg /openrtb2/ }
+
+    use_backend http_back if www_arabxn_net || arabxn_net
+
+backend px
+    balance roundrobin
+    server rtb1 127.0.0.1:3300 check
+    server rtb2 127.0.0.1:3300 check
+
+backend ux
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend prebid
+    balance roundrobin
+    server rtb1 127.0.0.1:8000 check
+    server rtb2 127.0.0.1:8000 check
+
+backend rtb
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend http_back
+    mode http
+    server html_server 127.0.0.1:8080
+
+
+
+vi delete all and paste
+
+vi
+Esc
+:%d enter
+i
+PASTE  p / ctrl +v
+Esc
+:wq enter
+
+cat /usr/local/etc/haproxy.conf
+service haproxy reload
+
+
+
+
+global
+    daemon
+    maxconn 256
+
+defaults
+    mode http
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+frontend http_front
+    bind *:80
+    bind *:443 ssl crt /usr/local/etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+    http-request redirect scheme https unless { ssl_fc }
+
+    acl arabxn_net hdr(host) -i -m reg ^www\.arabxn\.net$|^arabxn\.net$
+
+    use_backend px if { hdr(host) -i x.arabxn.net } { path_beg /px } || { path_beg /px/ }
+    use_backend ux if { hdr(host) -i x.arabxn.net } { path_beg /index.html } || { path_beg /static/ } || { path / } || { path_beg /static/ }
+    use_backend rtb if { hdr(host) -i x.arabxn.net } { path_beg /rtb/ }
+    use_backend prebid if { hdr(host) -i x.arabxn.net } { path_beg /bidders/ } || { path_beg /info/ } || { path_beg /openrtb2/ }
+    use_backend http_back if arabxn_net
+
+backend px
+    balance roundrobin
+    server rtb1 127.0.0.1:3300 check
+    server rtb2 127.0.0.1:3300 check
+
+backend ux
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend prebid
+    balance roundrobin
+    server rtb1 127.0.0.1:8000 check
+    server rtb2 127.0.0.1:8000 check
+
+backend rtb
+    balance roundrobin
+    server rtb1 127.0.0.1:8088 check
+    server rtb2 127.0.0.1:8088 check
+
+backend http_back
+    server html_server 127.0.0.1:8080
+
+
+
+
+
+
+
+
+
+
+
+
+haproxy -f /usr/local/etc/haproxy.conf -c
+haproxy -f /usr/local/etc/haproxy.conf -d
+
+
+
+pkg install apache24
+sysrc apache24_enable=yes
+service apache24 start
+apachectl -v
+apachectl configtest
+
+vi /usr/local/etc/apache24/httpd.conf
+Listen 8080
+
+service apache24 stop
+service apache24 start
+
+
+Hi Tawfiq,
+
+I have enabled https access to our service 
+
+https://arabxn.net/
+https://x.arabxn.net/
+https://www.arabxn.net/
+
+
+
+
+
+
+pkg install openjdk17
+
+java -version
+openjdk version "17.0.2" 2022-01-18
+OpenJDK Runtime Environment (build 17.0.2+8-1)
+OpenJDK 64-Bit Server VM (build 17.0.2+8-1, mixed mode, sharing)
+
+
+javac -version
+javac 17.0.2
+
+echo $HOME
+
+/root/ 
+
+JAVA_HOME=/usr/local/openjdk17
+set JAVA_VERSION=17
+
+set JAVA_HOME=/usr/local/openjdk8
+set JAVA_HOME=/usr/local/openjdk17
+
+
+
+java -XshowSettings
+java -XshowSettings:properties
+
+echo $JAVA_HOME
+
+pkg info -l openjdk17
+
+
+vi ~/.shrc
+export JAVA_HOME=/usr/local/openjdk17
+source ~/.shrc
+vi ~/.profile
+
+
+-------------------working at system wide
+vi /etc/profile
+export JAVA_HOME=/usr/local/openjdk17
+
+======================================java
+
+root@arabxnip:/home/maettaan # pkg install openjdk17
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 17 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	encodings: 1.1.0,1
+	font-bh-ttf: 1.0.3_5
+	font-misc-ethiopic: 1.0.4
+	font-misc-meltho: 1.0.3_5
+	glib: 2.80.5,2
+	graphite2: 1.3.14
+	harfbuzz: 10.0.1
+	jbigkit: 2.1_3
+	jpeg-turbo: 3.0.4
+	lcms2: 2.16_2
+	lerc: 4.0.0
+	libXrandr: 1.5.4
+	libdeflate: 1.22
+	openjdk17: 17.0.12+7.1
+	py311-packaging: 24.1
+	tiff: 4.6.0
+	xorg-fonts-truetype: 7.7_1
+
+Number of packages to be installed: 17
+
+The process will require 363 MiB more space.
+169 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/17] Fetching jpeg-turbo-3.0.4.pkg: 100%  482 KiB 494.0kB/s    00:01
+[2/17] Fetching libXrandr-1.5.4.pkg: 100%   32 KiB  32.4kB/s    00:01
+[3/17] Fetching lcms2-2.16_2.pkg: 100%    2 MiB   2.3MB/s    00:01
+[4/17] Fetching font-bh-ttf-1.0.3_5.pkg: 100%  294 KiB 300.6kB/s    00:01
+[5/17] Fetching openjdk17-17.0.12+7.1.pkg: 100%  158 MiB 165.5MB/s    00:01
+[6/17] Fetching libdeflate-1.22.pkg: 100%   85 KiB  87.5kB/s    00:01
+[7/17] Fetching py311-packaging-24.1.pkg: 100%  101 KiB 103.2kB/s    00:01
+[8/17] Fetching font-misc-ethiopic-1.0.4.pkg: 100%  134 KiB 137.4kB/s    00:01
+[9/17] Fetching glib-2.80.5,2.pkg: 100%    4 MiB   4.3MB/s    00:01
+[10/17] Fetching jbigkit-2.1_3.pkg: 100%   78 KiB  79.8kB/s    00:01
+[11/17] Fetching font-misc-meltho-1.0.3_5.pkg: 100%  786 KiB 804.9kB/s    00:01
+[12/17] Fetching graphite2-1.3.14.pkg: 100%  104 KiB 106.8kB/s    00:01
+[13/17] Fetching tiff-4.6.0.pkg: 100%    1 MiB   1.1MB/s    00:01
+[14/17] Fetching encodings-1.1.0,1.pkg: 100%  566 KiB 579.8kB/s    00:01
+[15/17] Fetching xorg-fonts-truetype-7.7_1.pkg: 100%    981 B   1.0kB/s    00:01
+[16/17] Fetching harfbuzz-10.0.1.pkg: 100%    1 MiB   1.2MB/s    00:01
+[17/17] Fetching lerc-4.0.0.pkg: 100%  180 KiB 184.6kB/s    00:01
+Checking integrity... done (0 conflicting)
+[1/17] Installing jpeg-turbo-3.0.4...
+[1/17] Extracting jpeg-turbo-3.0.4: 100%
+[2/17] Installing libdeflate-1.22...
+[2/17] Extracting libdeflate-1.22: 100%
+[3/17] Installing py311-packaging-24.1...
+[3/17] Extracting py311-packaging-24.1: 100%
+[4/17] Installing jbigkit-2.1_3...
+[4/17] Extracting jbigkit-2.1_3: 100%
+[5/17] Installing lerc-4.0.0...
+[5/17] Extracting lerc-4.0.0: 100%
+[6/17] Installing font-bh-ttf-1.0.3_5...
+[6/17] Extracting font-bh-ttf-1.0.3_5: 100%
+[7/17] Installing font-misc-ethiopic-1.0.4...
+[7/17] Extracting font-misc-ethiopic-1.0.4: 100%
+[8/17] Installing glib-2.80.5,2...
+[8/17] Extracting glib-2.80.5,2: 100%
+[9/17] Installing font-misc-meltho-1.0.3_5...
+[9/17] Extracting font-misc-meltho-1.0.3_5: 100%
+[10/17] Installing graphite2-1.3.14...
+[10/17] Extracting graphite2-1.3.14: 100%
+[11/17] Installing tiff-4.6.0...
+[11/17] Extracting tiff-4.6.0: 100%
+[12/17] Installing encodings-1.1.0,1...
+[12/17] Extracting encodings-1.1.0,1: 100%
+[13/17] Installing libXrandr-1.5.4...
+[13/17] Extracting libXrandr-1.5.4: 100%
+[14/17] Installing lcms2-2.16_2...
+[14/17] Extracting lcms2-2.16_2: 100%
+[15/17] Installing xorg-fonts-truetype-7.7_1...
+[15/17] Extracting xorg-fonts-truetype-7.7_1: 100%
+[16/17] Installing harfbuzz-10.0.1...
+[16/17] Extracting harfbuzz-10.0.1: 100%
+[17/17] Installing openjdk17-17.0.12+7.1...
+[17/17] Extracting openjdk17-17.0.12+7.1: 100%
+==> Running trigger: fontconfig.ucl
+Running fc-cache to build fontconfig cache...
+==> Running trigger: glib-schemas.ucl
+Compiling glib schemas
+No schema files found: doing nothing.
+==> Running trigger: gio-modules.ucl
+Generating GIO modules cache
+=====
+Message from openjdk17-17.0.12+7.1:
+
+--
+This OpenJDK implementation requires fdescfs(5) mounted on /dev/fd and
+procfs(5) mounted on /proc.
+
+If you have not done it yet, please do the following:
+
+	mount -t fdescfs fdesc /dev/fd
+	mount -t procfs proc /proc
+
+To make it permanent, you need the following lines in /etc/fstab:
+
+	fdesc	/dev/fd	fdescfs	rw	0	0
+	proc	/proc	        procfs	        rw	0	0
+root@arabxnip:/home/maettaan #
+======================================================
+mount -t fdescfs fdesc /dev/fd
+mount -t procfs proc /proc
+
+
+
+vi /etc/fstab
+
+fdesc	/dev/fd	fdescfs	rw	0	0
+proc	/proc	        procfs	        rw	0	0
+
+
+=======================================mvn
+
+root@arabxnip:/home/maettaan # pkg search maven
+maven-3.8.8_1                  Java project management tool
+maven-wrapper-2                Wrapper script for the various installations of Maven
+maven363-3.6.3                 Java project management tool
+maven39-3.9.9                  Java project management tool
+py311-pymaven-patch-0.3.0      Library for interfacing with maven
+root@arabxnip:/home/maettaan # pkg install maven39
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 28 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	alsa-lib: 1.2.12
+	brotli: 1.1.0,1
+	dejavu: 2.37_3
+	fontconfig: 2.15.0_3,1
+	freetype2: 2.13.3
+	giflib: 5.2.2
+	java-zoneinfo: 2021.e
+	javavmwrapper: 2.7.10
+	libICE: 1.1.1,1
+	libSM: 1.2.4,1
+	libX11: 1.8.9,1
+	libXau: 1.0.11
+	libXdmcp: 1.1.5
+	libXext: 1.3.6,1
+	libXfixes: 6.0.1
+	libXi: 1.8.1,1
+	libXrender: 0.9.11
+	libXt: 1.3.0,1
+	libXtst: 1.2.4
+	libfontenc: 1.1.8
+	libinotify: 20240724
+	libxcb: 1.17.0
+	maven-wrapper: 2
+	maven39: 3.9.9
+	mkfontscale: 1.2.3
+	openjdk8: 8.422.05.1_2
+	png: 1.6.44
+	xorgproto: 2024.1
+
+Number of packages to be installed: 28
+
+The process will require 244 MiB more space.
+102 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/28] Fetching png-1.6.44.pkg: 100%  308 KiB 315.6kB/s    00:01
+[2/28] Fetching javavmwrapper-2.7.10.pkg: 100%   17 KiB  16.9kB/s    00:01
+[3/28] Fetching libxcb-1.17.0.pkg: 100%    1 MiB   1.1MB/s    00:01
+[4/28] Fetching freetype2-2.13.3.pkg: 100%    1 MiB   1.2MB/s    00:01
+[5/28] Fetching maven-wrapper-2.pkg: 100%    1 KiB   1.0kB/s    00:01
+[6/28] Fetching libXt-1.3.0,1.pkg: 100%  476 KiB 487.4kB/s    00:01
+[7/28] Fetching libfontenc-1.1.8.pkg: 100%   21 KiB  21.7kB/s    00:01
+[8/28] Fetching java-zoneinfo-2021.e.pkg: 100%   78 KiB  80.4kB/s    00:01
+[9/28] Fetching brotli-1.1.0,1.pkg: 100%  372 KiB 381.2kB/s    00:01
+[10/28] Fetching mkfontscale-1.2.3.pkg: 100%   22 KiB  22.5kB/s    00:01
+[11/28] Fetching libXext-1.3.6,1.pkg: 100%   98 KiB 100.1kB/s    00:01
+[12/28] Fetching maven39-3.9.9.pkg: 100%    8 MiB   8.7MB/s    00:01
+[13/28] Fetching openjdk8-8.422.05.1_2.pkg: 100%   84 MiB  87.9MB/s    00:01
+[14/28] Fetching libXfixes-6.0.1.pkg: 100%   15 KiB  15.2kB/s    00:01
+[15/28] Fetching libXau-1.0.11.pkg: 100%   12 KiB  12.1kB/s    00:01
+[16/28] Fetching libICE-1.1.1,1.pkg: 100%  100 KiB 102.1kB/s    00:01
+[17/28] Fetching fontconfig-2.15.0_3,1.pkg: 100%  497 KiB 508.6kB/s    00:01
+[18/28] Fetching libSM-1.2.4,1.pkg: 100%   26 KiB  26.5kB/s    00:01
+[19/28] Fetching libX11-1.8.9,1.pkg: 100%    2 MiB   1.7MB/s    00:01
+[20/28] Fetching giflib-5.2.2.pkg: 100%  242 KiB 247.7kB/s    00:01
+[21/28] Fetching libXrender-0.9.11.pkg: 100%   34 KiB  35.3kB/s    00:01
+[22/28] Fetching xorgproto-2024.1.pkg: 100%  234 KiB 239.9kB/s    00:01
+[23/28] Fetching libXtst-1.2.4.pkg: 100%   21 KiB  21.7kB/s    00:01
+[24/28] Fetching libXi-1.8.1,1.pkg: 100%  127 KiB 130.0kB/s    00:01
+[25/28] Fetching libXdmcp-1.1.5.pkg: 100%   16 KiB  16.4kB/s    00:01
+[26/28] Fetching alsa-lib-1.2.12.pkg: 100%  518 KiB 530.7kB/s    00:01
+[27/28] Fetching dejavu-2.37_3.pkg: 100%    3 MiB   2.8MB/s    00:01
+[28/28] Fetching libinotify-20240724.pkg: 100%   29 KiB  29.8kB/s    00:01
+Checking integrity... done (0 conflicting)
+[1/28] Installing xorgproto-2024.1...
+[1/28] Extracting xorgproto-2024.1: 100%
+[2/28] Installing libXau-1.0.11...
+[2/28] Extracting libXau-1.0.11: 100%
+[3/28] Installing libXdmcp-1.1.5...
+[3/28] Extracting libXdmcp-1.1.5: 100%
+[4/28] Installing libxcb-1.17.0...
+[4/28] Extracting libxcb-1.17.0: 100%
+[5/28] Installing png-1.6.44...
+[5/28] Extracting png-1.6.44: 100%
+[6/28] Installing brotli-1.1.0,1...
+[6/28] Extracting brotli-1.1.0,1: 100%
+[7/28] Installing libX11-1.8.9,1...
+[7/28] Extracting libX11-1.8.9,1: 100%
+[8/28] Installing freetype2-2.13.3...
+[8/28] Extracting freetype2-2.13.3: 100%
+[9/28] Installing libfontenc-1.1.8...
+[9/28] Extracting libfontenc-1.1.8: 100%
+[10/28] Installing libXext-1.3.6,1...
+[10/28] Extracting libXext-1.3.6,1: 100%
+[11/28] Installing libXfixes-6.0.1...
+[11/28] Extracting libXfixes-6.0.1: 100%
+[12/28] Installing libICE-1.1.1,1...
+[12/28] Extracting libICE-1.1.1,1: 100%
+[13/28] Installing mkfontscale-1.2.3...
+[13/28] Extracting mkfontscale-1.2.3: 100%
+[14/28] Installing fontconfig-2.15.0_3,1...
+[14/28] Extracting fontconfig-2.15.0_3,1: 100%
+[15/28] Installing libSM-1.2.4,1...
+[15/28] Extracting libSM-1.2.4,1: 100%
+[16/28] Installing libXi-1.8.1,1...
+[16/28] Extracting libXi-1.8.1,1: 100%
+[17/28] Installing javavmwrapper-2.7.10...
+[17/28] Extracting javavmwrapper-2.7.10: 100%
+[18/28] Installing libXt-1.3.0,1...
+[18/28] Extracting libXt-1.3.0,1: 100%
+[19/28] Installing java-zoneinfo-2021.e...
+[19/28] Extracting java-zoneinfo-2021.e: 100%
+[20/28] Installing giflib-5.2.2...
+[20/28] Extracting giflib-5.2.2: 100%
+[21/28] Installing libXrender-0.9.11...
+[21/28] Extracting libXrender-0.9.11: 100%
+[22/28] Installing libXtst-1.2.4...
+[22/28] Extracting libXtst-1.2.4: 100%
+[23/28] Installing alsa-lib-1.2.12...
+[23/28] Extracting alsa-lib-1.2.12: 100%
+[24/28] Installing dejavu-2.37_3...
+[24/28] Extracting dejavu-2.37_3: 100%
+[25/28] Installing libinotify-20240724...
+[25/28] Extracting libinotify-20240724: 100%
+[26/28] Installing maven-wrapper-2...
+[26/28] Extracting maven-wrapper-2: 100%
+[27/28] Installing openjdk8-8.422.05.1_2...
+[27/28] Extracting openjdk8-8.422.05.1_2: 100%
+[28/28] Installing maven39-3.9.9...
+[28/28] Extracting maven39-3.9.9: 100%
+==> Running trigger: fontconfig.ucl
+Running fc-cache to build fontconfig cache...
+=====
+Message from freetype2-2.13.3:
+
+--
+The 2.7.x series now uses the new subpixel hinting mode (V40 port's option) as
+the default, emulating a modern version of ClearType. This change inevitably
+leads to different rendering results, and you might change port's options to
+adapt it to your taste (or use the new "FREETYPE_PROPERTIES" environment
+variable).
+
+The environment variable "FREETYPE_PROPERTIES" can be used to control the
+driver properties. Example:
+
+FREETYPE_PROPERTIES=truetype:interpreter-version=35 \
+	cff:no-stem-darkening=1 \
+	autofitter:warping=1
+
+This allows to select, say, the subpixel hinting mode at runtime for a given
+application.
+
+If LONG_PCF_NAMES port's option was enabled, the PCF family names may include
+the foundry and information whether they contain wide characters. For example,
+"Sony Fixed" or "Misc Fixed Wide", instead of "Fixed". This can be disabled at
+run time with using pcf:no-long-family-names property, if needed. Example:
+
+FREETYPE_PROPERTIES=pcf:no-long-family-names=1
+
+How to recreate fontconfig cache with using such environment variable,
+if needed:
+# env FREETYPE_PROPERTIES=pcf:no-long-family-names=1 fc-cache -fsv
+
+The controllable properties are listed in the section "Controlling FreeType
+Modules" in the reference's table of contents
+(/usr/local/share/doc/freetype2/reference/index.html, if documentation was installed).
+=====
+Message from dejavu-2.37_3:
+
+--
+Make sure that the freetype module is loaded.  If it is not, add the following
+line to the "Modules" section of your X Windows configuration file:
+
+	Load "freetype"
+
+Add the following line to the "Files" section of X Windows configuration file:
+
+	FontPath "/usr/local/share/fonts/dejavu/"
+
+Note: your X Windows configuration file is typically /etc/X11/XF86Config
+if you are using XFree86, and /etc/X11/xorg.conf if you are using X.Org.
+=====
+Message from libinotify-20240724:
+
+--
+You might want to consider increasing the kern.maxfiles tunable if you plan
+to use this library for applications that need to monitor activity of a lot
+of files.
+=====
+Message from openjdk8-8.422.05.1_2:
+
+--
+This OpenJDK implementation requires fdescfs(5) mounted on /dev/fd and
+procfs(5) mounted on /proc.
+
+If you have not done it yet, please do the following:
+
+	mount -t fdescfs fdesc /dev/fd
+	mount -t procfs proc /proc
+
+To make it permanent, you need the following lines in /etc/fstab:
+
+	fdesc	/dev/fd	fdescfs	rw	0	0
+	proc	/proc	        procfs	        rw	0	0
+root@arabxnip:/home/maettaan #
+
+
+
+ls /usr/local/openjdk17
+
+export JAVA_HOME="/usr/local/openjdk17"
+export PATH=$JAVA_HOME/bin:$PATH
+export JAVA_VERSION=17
+
+
+
+
+echo $HOME
+/root/ 
+JAVA_HOME=/usr/local/openjdk17
+set JAVA_VERSION=17
+set JAVA_HOME=/usr/local/openjdk8
+set JAVA_HOME=/usr/local/openjdk17
+
+
+root@arabxnip:/home/maettaan # pkg install zookeeper
+Updating FreeBSD repository catalogue...
+Fetching data.pkg: 100%    7 MiB   7.5MB/s    00:01
+Processing entries: 100%
+FreeBSD repository update completed. 35543 packages processed.
+All repositories are up to date.
+The following 3 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	cppunit: 1.15.1
+	libzookeeper: 3.8.3
+	zookeeper: 3.8.3
+
+Number of packages to be installed: 3
+
+The process will require 42 MiB more space.
+13 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/3] Fetching libzookeeper-3.8.3.pkg: 100%  150 KiB 153.2kB/s    00:01
+[2/3] Fetching cppunit-1.15.1.pkg: 100%  224 KiB 229.3kB/s    00:01
+[3/3] Fetching zookeeper-3.8.3.pkg: 100%   13 MiB   6.7MB/s    00:02
+Checking integrity... done (0 conflicting)
+[1/3] Installing cppunit-1.15.1...
+[1/3] Extracting cppunit-1.15.1: 100%
+[2/3] Installing libzookeeper-3.8.3...
+[2/3] Extracting libzookeeper-3.8.3: 100%
+[3/3] Installing zookeeper-3.8.3...
+===> Creating groups
+Creating group 'zookeeper' with gid '962'
+===> Creating users
+Creating user 'zookeeper' with uid '962'
+[3/3] Extracting zookeeper-3.8.3: 100%
+=====
+Message from libzookeeper-3.8.3:
+
+--
+===>   NOTICE:
+
+The libzookeeper port currently does not have a maintainer. As a result, it is
+more likely to have unresolved issues, not be up-to-date, or even be removed in
+the future. To volunteer to maintain this port, please create an issue at:
+
+https://bugs.freebsd.org/bugzilla
+
+More information about port maintainership is available at:
+
+https://docs.freebsd.org/en/articles/contributing/#ports-contributing
+=====
+Message from zookeeper-3.8.3:
+
+--
+===>   NOTICE:
+
+The zookeeper port currently does not have a maintainer. As a result, it is
+more likely to have unresolved issues, not be up-to-date, or even be removed in
+the future. To volunteer to maintain this port, please create an issue at:
+
+https://bugs.freebsd.org/bugzilla
+
+More information about port maintainership is available at:
+
+https://docs.freebsd.org/en/articles/contributing/#ports-contributing
+root@arabxnip:/home/maettaan # pkg install zookeeper kafka
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 2 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	bash: 5.2.37
+	kafka: 3.7.1
+
+Number of packages to be installed: 2
+
+The process will require 132 MiB more space.
+115 MiB to be downloaded.
+
+Proceed with this action? [y/N]:
+root@arabxnip:/home/maettaan # pkg install zookeeper kafka
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 2 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	bash: 5.2.37
+	kafka: 3.7.1
+
+Number of packages to be installed: 2
+
+The process will require 132 MiB more space.
+115 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/2] Fetching kafka-3.7.1.pkg: 100%  113 MiB  23.7MB/s    00:05
+[2/2] Fetching bash-5.2.37.pkg: 100%    2 MiB   1.8MB/s    00:01
+Checking integrity... done (0 conflicting)
+[1/2] Installing bash-5.2.37...
+[1/2] Extracting bash-5.2.37: 100%
+[2/2] Installing kafka-3.7.1...
+===> Creating groups
+Creating group 'kafka' with gid '234'
+===> Creating users
+Creating user 'kafka' with uid '234'
+[2/2] Extracting kafka-3.7.1: 100%
+=====
+Message from kafka-3.7.1:
+
+--
+Kafka KRaft mode is marked as production ready since v3.3.1.
+    If you want to start using KRaft mode be aware that there are
+    separate configs in /usr/local/etc/kafka/kraft directory.
+    The data logs will be stored in /var/db/kafka/kraft directory by default.
+    So set kafka_config="/usr/local/etc/kafka/kraft/server.properties" in /etc/rc.conf
+    to get started with KRaft m
+
+
+
+cat /usr/local/etc/zookeeper/zoo.cfg
+
+/var/log/zookeeper
+
+grep zookeeper /var/log/messages
+
+config the admin port else error will occur
+
+vi /usr/local/etc/zookeeper/zoo.cfg
+
+admin.enableServer=false
+admin.serverPort=9876
+
+
+
+root@m:/home/m # cat /usr/local/etc/zookeeper/zoo.cfg
+# The number of milliseconds of each tick
+tickTime=2000
+# The number of ticks that the initial
+# synchronization phase can take
+initLimit=10
+# The number of ticks that can pass between
+# sending a request and getting an acknowledgement
+syncLimit=5
+# the directory where the snapshot is stored.
+# do not use /tmp for storage, /tmp here is just
+# example sakes.
+dataDir=/var/db/zookeeper
+# the port at which the clients will connect
+clientPort=2181
+# the maximum number of client connections.
+# increase this if you need to handle more clients
+#maxClientCnxns=60
+#
+# Be sure to read the maintenance section of the
+# administrator guide before turning on autopurge.
+#
+# https://zookeeper.apache.org/doc/current/zookeeperAdmin.html#sc_maintenance
+admin.enableServer=false
+admin.serverPort=9876
+#
+# The number of snapshots to retain in dataDir
+#autopurge.snapRetainCount=3
+# Purge task interval in hours
+# Set to "0" to disable auto purge feature
+#autopurge.purgeInterval=1
+
+## Metrics Providers
+#
+# https://prometheus.io Metrics Exporter
+#metricsProvider.className=org.apache.zookeeper.metrics.prometheus.PrometheusMetricsProvider
+#metricsProvider.httpHost=0.0.0.0
+#metricsProvider.httpPort=7000
+#metricsProvider.exportJvmInfo=true
+
+root@m:/home/m #
+
+
+service zookeeper start
+service zookeeper status
+
+service kafka start
+service kafka status
+
+grep logstash /var/log/messages
+
+
+
+
+
+root@arabxnip:/home/maettaan # pkg postgresql17-server
+pkg: unknown command: postgresql17-server
+
+For more information on available commands and options see 'pkg help'.
+root@arabxnip:/home/maettaan # pkg install postgresql17-server
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 4 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	llvm15: 15.0.7_10
+	lua53: 5.3.6_1
+	postgresql17-client: 17.2
+	postgresql17-server: 17.2
+
+Number of packages to be installed: 4
+
+The process will require 1 GiB more space.
+174 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/4] Fetching postgresql17-server-17.2.pkg: 100%   17 MiB  17.4MB/s    00:01
+[2/4] Fetching postgresql17-client-17.2.pkg: 100%    4 MiB   3.7MB/s    00:01
+[3/4] Fetching lua53-5.3.6_1.pkg: 100%  301 KiB 308.0kB/s    00:01
+[4/4] Fetching llvm15-15.0.7_10.pkg: 100%  153 MiB  32.1MB/s    00:05
+Checking integrity... done (0 conflicting)
+[1/4] Installing lua53-5.3.6_1...
+[1/4] Extracting lua53-5.3.6_1: 100%
+[2/4] Installing postgresql17-client-17.2...
+[2/4] Extracting postgresql17-client-17.2: 100%
+[3/4] Installing llvm15-15.0.7_10...
+[3/4] Extracting llvm15-15.0.7_10: 100%
+[4/4] Installing postgresql17-server-17.2...
+===> Creating groups
+Creating group 'postgres' with gid '770'
+===> Creating users
+Creating user 'postgres' with uid '770'
+===> Creating homedir(s)
+
+  =========== BACKUP YOUR DATA! =============
+  As always, backup your data before
+  upgrading. If the upgrade leads to a higher
+  major revision (e.g. 9.6 -> 10), a dump
+  and restore of all databases is
+  required. This is *NOT* done by the port!
+  See https://www.postgresql.org/docs/current/upgrading.html
+  ===========================================
+[4/4] Extracting postgresql17-server-17.2: 100%
+=====
+Message from postgresql17-client-17.2:
+
+--
+The PostgreSQL port has a collection of "side orders":
+
+postgresql-docs
+  For all of the html documentation
+
+p5-Pg
+  A perl5 API for client access to PostgreSQL databases.
+
+postgresql-tcltk
+  If you want tcl/tk client support.
+
+postgresql-jdbc
+  For Java JDBC support.
+
+postgresql-odbc
+  For client access from unix applications using ODBC as access
+  method. Not needed to access unix PostgreSQL servers from Win32
+  using ODBC. See below.
+
+ruby-postgres, py-psycopg2
+  For client access to PostgreSQL databases using the ruby & python
+  languages.
+
+postgresql-plperl, postgresql-pltcl & postgresql-plruby
+  For using perl5, tcl & ruby as procedural languages.
+
+postgresql-contrib
+  Lots of contributed utilities, postgresql functions and
+  datatypes. There you find pg_standby, pgcrypto and many other cool
+  things.
+
+etc...
+=====
+Message from postgresql17-server-17.2:
+
+--
+For procedural languages and postgresql functions, please note that
+you might have to update them when updating the server.
+
+If you have many tables and many clients running, consider raising
+kern.maxfiles using sysctl(8), or reconfigure your kernel
+appropriately.
+
+The port is set up to use autovacuum for new databases, but you might
+also want to vacuum and perhaps backup your database regularly. There
+is a periodic script, /usr/local/etc/periodic/daily/502.pgsql, that
+you may find useful. You can use it to backup and perform vacuum on all
+databases nightly. Per default, it performs `vacuum analyze'. See the
+script for instructions. For autovacuum settings, please review
+~postgres/data/postgresql.conf.
+
+If you plan to access your PostgreSQL server using ODBC, please
+consider running the SQL script /usr/local/share/postgresql/odbc.sql
+to get the functions required for ODBC compliance.
+
+Please note that if you use the rc script,
+/usr/local/etc/rc.d/postgresql, to initialize the database, unicode
+(UTF-8) will be used to store character data by default.  Set
+postgresql_initdb_flags or use login.conf settings described below to
+alter this behaviour. See the start rc script for more info.
+
+To set limits, environment stuff like locale and collation and other
+things, you can set up a class in /etc/login.conf before initializing
+the database. Add something similar to this to /etc/login.conf:
+---
+postgres:\
+	:lang=en_US.UTF-8:\
+	:setenv=LC_COLLATE=C:\
+	:tc=default:
+---
+and run `cap_mkdb /etc/login.conf'.
+Then add 'postgresql_login_class="postgres"' to /etc/rc.conf, or
+set it as the postgres user's login class in /etc/passwd.
+
+======================================================================
+
+To use PostgreSQL, enable it in rc.conf using
+
+  sysrc postgresql_enable=yes
+
+To initialize the database, run
+
+  service postgresql initdb
+
+You can then start PostgreSQL by running:
+
+  service postgresql start
+
+For postmaster settings, see ~postgres/data/postgresql.conf
+
+NB. FreeBSD's PostgreSQL port logs to syslog by default
+    See ~postgres/data/postgresql.conf for more info
+
+NB. If you're not using a checksumming filesystem like ZFS, you might
+    wish to enable data checksumming. It can be enabled during
+    the initdb phase, by adding the "--data-checksums" flag to
+    the postgresql_initdb_flags rcvar. Otherwise you can enable it later by
+    using pg_checksums.  Check the initdb(1) manpage for more info
+    and make sure you understand the performance implications.
+root@arabxnip:/home/maettaan #
+
+
+root@arabxnip:/home/maettaan # sysrc postgresql_enable=yes
+postgresql_enable:  -> yes
+root@arabxnip:/home/maettaan # service postgresql initdb
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  locale provider:   libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C.UTF-8
+  LC_MONETARY: C.UTF-8
+  LC_NUMERIC:  C.UTF-8
+  LC_TIME:     C.UTF-8
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /var/db/postgres/data17 ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    /usr/local/bin/pg_ctl -D /var/db/postgres/data17 -l logfile start
+
+root@arabxnip:/home/maettaan # service postgresql start
+2024-12-24 08:47:28.764 UTC [57146] LOG:  ending log output to stderr
+2024-12-24 08:47:28.764 UTC [57146] HINT:  Future log output will go to log destination "syslog".
+root@arabxnip:/home/maettaan #
+
+
+root@arabxnip:/home/maettaan # service postgresql status
+pg_ctl: server is running (PID: 57146)
+/usr/local/bin/postgres "-D" "/var/db/postgres/data17"
+root@arabxnip:/home/maettaan #
+
+
+root@arabxnip:/home/maettaan # service zookeeper status;service kafka status;service logstash status;service elasticsearch status;service kibana status
+zookeeper is not running.
+kafka is not running.
+logstash does not exist in /etc/rc.d or the local startup
+directories (/usr/local/etc/rc.d), or is not executable
+elasticsearch does not exist in /etc/rc.d or the local startup
+directories (/usr/local/etc/rc.d), or is not executable
+kibana does not exist in /etc/rc.d or the local startup
+directories (/usr/local/etc/rc.d), or is not executable
+root@arabxnip:/home/maettaan #
+
+pkg install zookeeper kafka kibana8 logstash8 elasticsearch8
+pkg install kibana8 logstash8 elasticsearch8
+
+
+root@arabxnip:/home/maettaan # pkg install kibana8 logstash8 elasticsearch8
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 10 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	abseil: 20240722.0
+	c-ares: 1.33.1
+	ca_root_nss: 3.104
+	elasticsearch8: 8.11.3
+	jna: 5.15.0
+	kibana8: 8.11.3
+	libuv: 1.49.0
+	logstash8: 8.11.3
+	node18: 18.20.4
+	re2: 20240702
+
+Number of packages to be installed: 10
+
+The process will require 1 GiB more space.
+565 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/10] Fetching jna-5.15.0.pkg: 100%    9 MiB   9.5MB/s    00:01
+[2/10] Fetching re2-20240702.pkg: 100%  279 KiB 285.3kB/s    00:01
+[3/10] Fetching libuv-1.49.0.pkg: 100%  139 KiB 142.1kB/s    00:01
+[4/10] Fetching logstash8-8.11.3.pkg: 100%  133 MiB  34.8MB/s    00:04
+[5/10] Fetching node18-18.20.4.pkg: 100%    9 MiB   9.1MB/s    00:01
+[6/10] Fetching kibana8-8.11.3.pkg: 100%  178 MiB  37.3MB/s    00:05
+[7/10] Fetching ca_root_nss-3.104.pkg: 100%  299 KiB 305.7kB/s    00:01
+[8/10] Fetching abseil-20240722.0.pkg: 100%    1 MiB   1.1MB/s    00:01
+[9/10] Fetching c-ares-1.33.1.pkg: 100%  199 KiB 203.9kB/s    00:01
+[10/10] Fetching elasticsearch8-8.11.3.pkg: 100%  235 MiB  41.1MB/s    00:06
+Checking integrity... done (0 conflicting)
+[1/10] Installing libuv-1.49.0...
+[1/10] Extracting libuv-1.49.0: 100%
+[2/10] Installing ca_root_nss-3.104...
+[2/10] Extracting ca_root_nss-3.104: 100%
+Scanning /usr/share/certs/untrusted for certificates...
+Scanning /usr/share/certs/trusted for certificates...
+Scanning /usr/local/share/certs for certificates...
+[3/10] Installing abseil-20240722.0...
+[3/10] Extracting abseil-20240722.0: 100%
+[4/10] Installing c-ares-1.33.1...
+[4/10] Extracting c-ares-1.33.1: 100%
+[5/10] Installing jna-5.15.0...
+[5/10] Extracting jna-5.15.0: 100%
+[6/10] Installing re2-20240702...
+[6/10] Extracting re2-20240702: 100%
+[7/10] Installing node18-18.20.4...
+[7/10] Extracting node18-18.20.4: 100%
+[8/10] Installing logstash8-8.11.3...
+===> Creating groups
+Creating group 'logstash' with gid '893'
+===> Creating users
+Creating user 'logstash' with uid '893'
+[8/10] Extracting logstash8-8.11.3: 100%
+[9/10] Installing kibana8-8.11.3...
+[9/10] Extracting kibana8-8.11.3: 100%
+[10/10] Installing elasticsearch8-8.11.3...
+===> Creating groups
+Creating group 'elasticsearch' with gid '965'
+===> Creating users
+Creating user 'elasticsearch' with uid '965'
+[10/10] Extracting elasticsearch8-8.11.3: 100%
+=====
+Message from ca_root_nss-3.104:
+
+--
+FreeBSD does not, and can not warrant that the certification authorities
+whose certificates are included in this package have in any way been
+audited for trustworthiness or RFC 3647 compliance.
+
+Assessment and verification of trust is the complete responsibility of
+the system administrator.
+
+This package installs symlinks to support root certificate discovery
+for software that either uses other cryptographic libraries than
+OpenSSL, or use OpenSSL but do not follow recommended practice.
+
+If you prefer to do this manually, replace the following symlinks with
+either an empty file or your site-local certificate bundle.
+
+  * /etc/ssl/cert.pem
+  * /usr/local/etc/ssl/cert.pem
+  * /usr/local/openssl/cert.pem
+=====
+Message from node18-18.20.4:
+
+--
+Note: If you need npm (Node Package Manager), please install www/npm.
+=====
+Message from logstash8-8.11.3:
+
+--
+Logstash 8 was installed
+
+1) To start logstash as an agent during startup, add
+
+    logstash_enable="YES"
+
+   to your /etc/rc.conf.
+
+2) Extra options can be found in startup script.
+
+3) WARNING: In order for logstash to work properly,
+   you need /proc filesystem mounted.
+=====
+Message from kibana8-8.11.3:
+
+--
+NOTICE: kibana port now installs kibana-specific utilities
+as symbolic links into /usr/local/bin.
+=====
+Message from elasticsearch8-8.11.3:
+
+--
+Please see /usr/local/etc/elasticsearch for sample versions of
+elasticsearch.yml and logging.yml.
+
+ElasticSearch requires memory locking of large amounts of RAM.
+You may need to set:
+
+sysctl security.bsd.unprivileged_mlock=1
+
+When running within a jail, it's highly advisable to set:
+
+enforce_statfs = 1
+
+for the jail running elasticsearch instance.
+
+NOTICE: elasticsearch port now installs elasticsearch-specific utilities
+as symbolic links into /usr/local/bin.
+
+!!! PLUGINS NOTICE !!!
+
+ElasticSearch plugins should only be installed via the elasticsearch-plugin
+included with this software. As we strive to provide a minimum semblance
+of security, the files installed by the package are owned by root:wheel.
+This is different than upstream which expects all of the files to be
+owned by the user and for you to execute the elasticsearch-plugin script
+as said user.
+
+You will encounter permissions errors with configuration files and
+directories created by plugins which you will have to manually correct.
+This is the price we have to pay to protect ourselves in the face of
+a poorly designed security model.
+
+e.g., after installing X-Pack you will have to correct:
+
+/usr/local/etc/elasticsearch/elasticsearch.keystore file to be owned by elasticsearch:elasticsearch
+/usr/local/etc/elasticsearch/x-pack directory/files to be owned by elasticsearch:elasticsearch
+
+!!! PLUGINS NOTICE !!!
+root@arabxnip:/home/maettaan #
+
+"
+root@arabxnip:/home/maettaan # pkg install zookeeper kafka kibana8 logstash8 elasticsearch8
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+Checking integrity... done (0 conflicting)
+The most recent versions of packages are already installed
+root@arabxnip:/home/maettaan #
+
+
+
+
+
+
+
+
+
+
+
+config
+haproxyconfg as per x.
+
+==========================================================
+
+root@arabxnip:/home/maettaan # pkg install node
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 2 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	node: 20.17.0_1
+	node20: 20.17.0
+
+Number of packages to be installed: 2
+
+The process will require 42 MiB more space.
+10 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/2] Fetching node-20.17.0_1.pkg: 100%    1 KiB   1.1kB/s    00:01
+[2/2] Fetching node20-20.17.0.pkg: 100%   10 MiB  10.4MB/s    00:01
+Checking integrity... done (1 conflicting)
+  - node20-20.17.0 conflicts with node18-18.20.4 on /usr/local/bin/corepack
+Checking integrity... done (0 conflicting)
+Conflicts with the existing packages have been found.
+One more solver iteration is needed to resolve them.
+The following 4 package(s) will be affected (of 0 checked):
+
+Installed packages to be REMOVED:
+	kibana8: 8.11.3
+	node18: 18.20.4
+
+New packages to be INSTALLED:
+	node: 20.17.0_1
+	node20: 20.17.0
+
+Number of packages to be removed: 2
+Number of packages to be installed: 2
+
+The operation will free 700 MiB.
+
+Proceed with this action? [y/N]: y
+[1/4] Deinstalling kibana8-8.11.3...
+[1/4] Deleting files for kibana8-8.11.3: 100%
+
+If kibana8 is being deleted permanently, and you do not wish to keep any
+data that was in the cluster, then you may wish to delete the
+/usr/local/www/kibana8 directory.  This can be done by with the command:
+
+	# rm -rf /usr/local/www/kibana8
+
+Please ignore this if kibana8 is being upgraded
+[2/4] Deinstalling node18-18.20.4...
+[2/4] Deleting files for node18-18.20.4: 100%
+[3/4] Installing node20-20.17.0...
+[3/4] Extracting node20-20.17.0: 100%
+[4/4] Installing node-20.17.0_1...
+[4/4] Extracting node-20.17.0_1: 100%
+=====
+Message from node20-20.17.0:
+
+--
+Note: If you need npm (Node Package Manager), please install www/npm.
+root@arabxnip:/home/maettaan #
+
+sysrc elasticsearch_enable="YES" ; sysrc logstash_enable="YES"
+
+
+root@arabxnip:/home/maettaan # pkg install minio
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+The following 1 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+	minio: 2024.03.05.04.48.44
+
+Number of packages to be installed: 1
+
+The process will require 96 MiB more space.
+27 MiB to be downloaded.
+
+Proceed with this action? [y/N]: y
+[1/1] Fetching minio-2024.03.05.04.48.44.pkg: 100%   27 MiB  14.4MB/s    00:02
+Checking integrity... done (0 conflicting)
+[1/1] Installing minio-2024.03.05.04.48.44...
+===> Creating groups
+Creating group 'minio' with gid '473'
+===> Creating users
+Creating user 'minio' with uid '473'
+===> Creating homedir(s)
+[1/1] Extracting minio-2024.03.
+
+
+
+maettaan@arabxnip:~ $ service -e
+/etc/rc.d/hostid
+/etc/rc.d/growfs
+/etc/rc.d/growfs_fstab
+/etc/rc.d/hostid_save
+/etc/rc.d/kldxref
+/etc/rc.d/devmatch
+/etc/rc.d/cleanvar
+/etc/rc.d/mixer
+/etc/rc.d/ip6addrctl
+/etc/rc.d/rctl
+/etc/rc.d/netif
+/etc/rc.d/devd
+/etc/rc.d/resolv
+/usr/local/etc/rc.d/firstboot_pkgs
+/etc/rc.d/newsyslog
+/etc/rc.d/cleartmp
+/etc/rc.d/dmesg
+/etc/rc.d/virecover
+/etc/rc.d/motd
+/etc/rc.d/os-release
+/etc/rc.d/gptboot
+/etc/rc.d/syslogd
+/etc/rc.d/savecore
+/usr/local/etc/rc.d/firstboot_freebsd_update
+/usr/local/etc/rc.d/zookeeper
+/etc/rc.d/ntpd
+/etc/rc.d/utx
+/usr/local/etc/rc.d/elasticsearch
+/usr/local/etc/rc.d/kibana
+/usr/local/etc/rc.d/logstash
+/usr/local/etc/rc.d/kafka
+/usr/local/etc/rc.d/postgresql
+/etc/rc.d/sendmail
+/etc/rc.d/cron
+/etc/rc.d/sshd
+/usr/local/etc/rc.d/haproxy
+/etc/rc.d/bgfsck
+/usr/local/etc/rc.d/apache24
+maettaan@arabxnip:~ $
+
+
+service logstash start
+sysrc logstash_enable="YES"
+grep logstash /var/log/messages
+
+vi /usr/local/etc/logstash/logstash.conf
+
+input {
+    kafka
+    {
+            bootstrap_servers => "localhost:9092"
+ topics => ["bids","wins","requests","clicks","pixels","videoevents","postbackevents","status","reasons","logs"]
+decorate_events => true
+}
+}
+
+output {
+    if [kafka][topic] == "bids" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "bids-%{+YYYY.MM.dd}"
+
+        }
+    }
+   else if [kafka][topic] == "wins" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "wins-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [kafka][topic] == "requests" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "requests-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [kafka][topic] == "clicks" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "clicks-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [kafka][topic] == "pixels" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "pixels-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [@metadata][kafka][topic] == "videoevents" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "videoevents-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [@metadata][kafka][topic] == "postbackevents" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "postbackevents-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [@metadata][kafka][topic] == "status" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "status-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [@metadata][kafka][topic] == "reasons" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "reasons-%{+YYYY.MM.dd}"
+
+        }
+    }
+    else if [@metadata][kafka][topic] == "logs" {
+        elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "logs-%{+YYYY.MM.dd}"
+
+        }
+    }
+}
+
+
+
+/usr/local/logstash/bin/logstash -f /usr/local/etc/logstash/conf.d/ --log.level=debug
+
+
+su
+
+service minio start;
+
+service minio status;
+
+
+
+
+service haproxy start; service apache24 start; service postgresql start;service zookeeper start;service kafka start;service logstash start;service elasticsearch start;service kibana start;
+
+service haproxy status; service apache24 status; service postgresql status;service zookeeper status;service kafka status;service logstash status;service elasticsearch status;service kibana status;
+
+
+scp /local/file user@remotehost:/remote/path
+
+
+mkdir x
+
+chmod -R 777 x
+
+scp -v -i arabx -r /home/m/my33io/o/1/x/mx/zx/x/ maettaan@35.225.57.161:/home/maettaan/x/
+
+scp -v -i arabx -r /home/m/my33io/o/1/x/ex/postgres.sql maettaan@35.225.57.161:/home/maettaan/
+
+psql -U postgres -d postgres -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;" -f postgres.sql
+
+
+port : 3300 for px, 8088 for rtx
+
+/home/m/my33io/o/1/x/mx/zx/x/src/q/x/rtx/conf/RTxCF.java
+
+scp -v -i arabx -r /home/m/my33io/o/1/x/mx/zx/x/src/q/x/rtx/conf/RTxCF.java maettaan@35.225.57.161:/home/maettaan/x/src/q/x/rtx/conf/RTxCF.java
+
+
+scp -v -i arabx -r /home/m/my33io/i/20250000/arabx/index.html maettaan@35.225.57.161:/usr/local/www/apache24/data/index.html
+
+
+
+
+mvn compile assembly:single
+
+./bin/startx
+
+ netstat -anp tcp
+
+gcloud blocked except 80 443 ssh
+
+http://35.225.57.161:8088/ux/index.html
+
+export EXTERNAL=https://x.arabxn.net;
+export BID=35.225.57.161;
+export MINIO_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE ;
+export MINIO_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY ;
+export AWSACCESSKEY=AKIAIOSFODNN7EXAMPLE ;
+export AWSSECRETKEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY ;
+export S3ENDPOINT=http://35.225.57.161:9000;
+
+nohup /home/maettaan/x/bin/startx&
+
+http://35.225.57.161:8088/ux/index.html
+
+x.arabxn.net	A  35.225.57.161
+
+
+https://x.arabxn.net/ux/index.html
+
+http://35.225.57.161:3300/px
+http://x.arabxn.net:3300/px
+http://x.arabxn.net:3300/status
+
+ui build and host 
+UI
+
+cd /home/m/m/s/1/x/ux/arabxn/ux/
+host="localhost"
+port="3007" 
+ "start": "HOST=localhost PORT=3007 react-scripts start",
+
+
+node -v
+v18.20.4
+
+pkg install yarn
+yarn install
+yarn start
+
+
+yarn build
+chmod -R 777 /home/m/my33io/i/20200000/2025/arabx/arabx/ux/build/
+scp -v -i arabx -r /home/m/my33io/i/20200000/2025/arabx/arabx/ux/build/* maettaan@35.225.57.161:/home/maettaan/x/bin/www/
+
+
+
+
+
+
+
+
+
+
+===========================================
+URL List
+https://x.arabxn.net/ux/index.html
+URL Script 
+ArabXn-1.0.0 Report on 
+
+13-01-2025 12:00 PM onwards mission-critical mode towards my vision
+============================================
+
+Arab Ad Exchange
+
+URL : https://x.arabxn.net
+Company : root
+Username : m@maettaan.com
+Password : root
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+==================================================arabxlive old
+
+
+https://d-9067b6bfce.awsapps.com/start/
+
+Your Username:
+
+maettaanRTB 
+OmanRTB123!
+
+date 
+ntpdate 0.pool.ntp.org
+date
+tzsetup
+check yes for UTC 
+date
+
+
+search Allocate Elastic IP address
+
+Allocate Elastic IP addres
+
+Elastic IP address allocated successfully.
+Elastic IP address 34.198.247.244
+
+Associate Elastic IP address
+
+34.198.247.244
+
+
+cp -v /usr/share/zoneinfo/Asia/Calcutta /etc/localtime
+
+
+AWS daily backup plan created with 35days retention period
+
+
+
+AWS EC2 t3.2xlarge ubuntu ; us-east-1f ; ebs 256 gb, 32gb ram 
+Allows inbound traffic - All   custom 0.0.0.0/0 & ::/0 
+Allows outbound traffic - All  custom 0.0.0.0/0 & ::/0
+
+
+
+m7g.2xlarge
+
+chmod 600 /home/m/arabxn.pem
+
+ssh -v -i arabxn.pem ec2-user@34.198.247.244
+
+ec2-user@freebsd:~ $
+ec2-user@freebsd:~ $ su
+root@freebsd:/home/ec2-user #
+
+
+https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-ssm-user-permissions.html
+
+uname -a
+lsb_release -a
+apt list --installed
+sudo apt update
+
+
+java --version
+
+
+sudo apt install openjdk-17-jdk
+
+java --version
+openjdk 17.0.4 2022-07-19
+OpenJDK Runtime Environment (build 17.0.4+8-Ubuntu-122.04)
+OpenJDK 64-Bit Server VM (build 17.0.4+8-Ubuntu-122.04, mixed mode, sharing)
+
+
+sudo apt install maven
+sudo apt autoremove --purge maven
+
+wget https://dlcdn.apache.org/maven/maven-3/3.8.6/binaries/apache-maven-3.8.6-bin.tar.gz
+
+sudo tar xf apache-maven-3.8.6-bin.tar.gz -C /opt 
+
+sudo ln -s /opt/apache-maven-3.8.6 /opt/maven
+
+sudo nano /etc/profile.d/maven_home.sh
+
+export M2_HOME=/opt/maven
+export MAVEN_HOME=/opt/maven
+export PATH=${M2_HOME}/bin:${PATH}
+
+
+exit 
+
+login again 
+
+mvn --version
+
+Apache Maven 3.8.6 (84538c9988a25aec085021c365c560670ad80f63)
+Maven home: /opt/maven
+Java version: 17.0.4, vendor: Private Build, runtime: /usr/lib/jvm/java-17-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "5.15.0-1011-aws", arch: "amd64", family: "unix"
+ssh -v -i arabxn.pem ec2-user@34.198.247.244
+
+ec2-user@freebsd:~ $
+ec2-user@freebsd:~ $ su
+root@freebsd:/home/ec2-user #
+
+su
+uname -a
+freebsd-version
+pkg update
+pkg upgrade
+
+su; 
+uname -a; freebsd-version;
+pkg update; pkg upgrade
+
+freebsd-update fetch
+freebsd-update install
+
+
+
+root@freebsd:/home/ec2-user # freebsd-update fetch
+src component not installed, skipped
+Looking up aws.update.FreeBSD.org mirrors... 1 mirrors found.
+Fetching metadata signature for 14.0-RELEASE from dualstack.aws.update.freebsd.org... done.
+Fetching metadata index... done.
+Inspecting system... done.
+Preparing to download files... done.
+
+No updates needed to update system to 14.0-RELEASE-p5.
+root@freebsd:/home/ec2-user #
+
+root@freebsd:/home/ec2-user # pkg install openjdk17
+Updating FreeBSD repository catalogue...
+FreeBSD repository is up to date.
+All repositories are up to date.
+Checking integrity... done (0 conflicting)
+The most recent versions of packages are already installed
+root@freebsd:/home/ec2-user # java -version
+openjdk version "17.0.9" 2023-10-17
+OpenJDK Runtime Environment (build 17.0.9+9-1)
+OpenJDK 64-Bit Server VM (build 17.0.9+9-1, mixed mode, sharing)
+root@freebsd:/home/ec2-user # javac -version
+javac 17.0.9
+root@freebsd:/home/ec2-user #
+
+
+
+
+root@freebsd:/home/ec2-user # mvn -v
+Apache Maven 3.9.6 (bc0240f3c744dd6b6ec2920b3cd08dcc295161ae)
+Maven home: /usr/local/share/java/apache-maven-3.9
+Java version: 17.0.9, vendor: OpenJDK BSD Porting Team, runtime: /usr/local/openjdk17
+Default locale: en, platform encoding: UTF-8
+OS name: "freebsd", version: "14.0-release-p5", arch: "aarch64", family: "unix"
+root@freebsd:/home/ec2-user #
+
+
+
+root@freebsd:/home/ec2-user #  service postgresql status
+pg_ctl: server is running (PID: 861)
+/usr/local/bin/postgres "-D" "/var/db/postgres/data16"
+root@freebsd:/home/ec2-user #
+
+
+root@freebsd:/home/ec2-user # /usr/local/etc/rc.d/postgresql initdb
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C.UTF-8
+  LC_MONETARY: C.UTF-8
+  LC_NUMERIC:  C.UTF-8
+  LC_TIME:     C.UTF-8
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+initdb: error: directory "/var/db/postgres/data16" exists but is not empty
+initdb: hint: If you want to create a new database system, either remove or empty the directory "/var/db/postgres/data16" or run initdb with an argument other than "/var/db/postgres/data16".
+root@freebsd:/home/ec2-user #
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/usr/local/etc/haproxy.conf
+
+
+
+
+===============================================	
+
+
+
+sudo apt -y install postgresql postgresql-client
+
+sudo apt info postgresql
+
+sudo systemctl daemon-reload
+
+sudo systemctl status postgresql
+sudo service postgresql status
+
+sudo systemctl restart postgresql
+sudo systemctl restart postgresql.service
+
+sudo apt info zookeeper
+sudo apt install zookeeper zookeeper-bin zookeeperd
+sudo systemctl start zookeeper
+sudo systemctl status zookeeper
+
+wget https://dlcdn.apache.org/kafka/3.2.1/kafka_2.13-3.2.1.tgz
+tar -xzf kafka_2.13-3.2.1.tgz
+sudo mv kafka_2.13-3.2.1 /usr/local/kafka
+
+
+/usr/local/kafkabin/kafka-server-start.sh /usr/local/kafkaconfig/server.properties
+
+
+
+sudo nano  /etc/systemd/system/kafka.service
+
+[Unit]
+Description=Apache Kafka Server
+Documentation=http://kafka.apache.org/documentation.html
+Requires=zookeeper.service
+
+[Service]
+Type=simple
+Environment="JAVA_HOME=/usr/lib/jvm/java-1.17.0-openjdk-amd64"
+ExecStart=/usr/local/kafka/bin/kafka-server-start.sh /usr/local/kafka/config/server.properties
+ExecStop=/usr/local/kafka/bin/kafka-server-stop.sh
+
+[Install]
+WantedBy=multi-user.target
+
+sudo nano /usr/local/kafka/config/server.properties
+sudo systemctl start kafka
+
+
+wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
+sudo apt-get install apt-transport-https
+echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+sudo apt update
+sudo apt install logstash elasticsearch kibana
+sudo systemctl start logstash
+sudo systemctl status logstash
+sudo systemctl start elasticsearch
+sudo systemctl restart elasticsearch
+sudo systemctl status elasticsearch
+sudo systemctl start kibana
+sudo systemctl status kibana
+
+
+sudo nano /etc/elasticsearch/elasticsearch.yml
+
+
+network.host: 0.0.0.0
+#
+# Set a custom port for HTTP:
+#
+http.port: 9200
+
+
+cluster.name: my-application
+node.name: node-1
+
+cluster.initial_master_nodes: ["node-1"]
+
+
+
+
+#----------------------- BEGIN SECURITY AUTO CONFIGURATION -----------------------
+#
+# The following settings, TLS certificates, and keys have been automatically
+# generated to configure Elasticsearch security features on 19-09-2022 06:07:12
+#
+# --------------------------------------------------------------------------------
+
+# Enable security features
+xpack.security.enabled: false
+
+xpack.security.enrollment.enabled: true
+
+# Enable encryption for HTTP API client connections, such as Kibana, Logstash, and Agents
+xpack.security.http.ssl:
+  enabled: false
+  keystore.path: certs/http.p12
+
+# Enable encryption and mutual authentication between cluster nodes
+xpack.security.transport.ssl:
+  enabled: false
+  verification_mode: certificate
+  keystore.path: certs/transport.p12
+  truststore.path: certs/transport.p12
+# Create a new cluster with the current node only
+# Additional nodes can still join the cluster later
+cluster.initial_master_nodes: ["ip-172-31-68-71"]
+
+# Allow HTTP API connections from anywhere
+# Connections are encrypted and require user authentication
+http.host: 0.0.0.0
+
+# Allow other nodes to join the cluster from anywhere
+# Connections are encrypted and mutually authenticated
+#transport.host: 0.0.0.0
+
+#----------------------- END SECURITY AUTO CONFIGURATION -------------------------
+
+
+
+
+
+http://localhost:9200/_cluster/health
+
+http://34.198.247.244:9200/_cluster/health 
+
+
+
+sudo nano /etc/kibana/kibana.yml
+
+server.port: 5601
+
+server.host: "0.0.0.0"
+
+elasticsearch.hosts: ["http://localhost:9200"]
+
+
+
+
+http://34.198.247.244:5601
+
+http://34.198.247.244:5601/app/home#/
+
+
+
+
+
+wget https://dl.min.io/server/minio/release/linux-amd64/archive/minio_20220917000945.0.0_amd64.deb -O minio.deb
+sudo dpkg -i minio.deb
+
+sudo mkdir /data
+sudo chown -R ubuntu /data && sudo chmod u+rxw /data
+
+export MINIO_ROOT_USER=AKIAIOSFODNN7EXAMPLE;
+export MINIO_ROOT_PASSWORD=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY;
+
+minio server /data &
+
+ubuntu@ip-172-31-68-71:~$ minio server /data &
+[1] 82717
+ubuntu@ip-172-31-68-71:~$ Formatting 1st pool, 1 set(s), 1 drives per set.
+WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+MinIO Object Storage Server
+Copyright: 2015-2022 MinIO, Inc.
+License: GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+Version: RELEASE.2022-09-17T00-09-45Z (go1.18.6 linux/amd64)
+
+Status:         1 Online, 0 Offline.
+API: http://172.31.68.71:9000  http://127.0.0.1:9000
+RootUser: AKIAIOSFODNN7EXAMPLE
+RootPass: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+Console: http://172.31.68.71:39397 http://127.0.0.1:39397
+RootUser: AKIAIOSFODNN7EXAMPLE
+RootPass: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+Command-line: https://docs.min.io/docs/minio-client-quickstart-guide
+   $ mc alias set myminio http://172.31.68.71:9000 AKIAIOSFODNN7EXAMPLE wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+Documentation: https://docs.min.io
+
+
+http://34.198.247.244:9000
+
+minio server /data --console-address ":9001"
+
+
+http://34.198.247.244:39397/login
+AKIAIOSFODNN7EXAMPLE
+wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+
+
+wget https://dl.min.io/server/minio/release/linux-amd64/minio
+chmod +x minio
+./minio server /data
+
+
+pg_dump -F c -b -v --dbname=postgresql://postgres:postgres@localhost:5432 > database.backup
+
+
+scp -i ArabXn.pem -r /home/m/database.backup ubuntu@34.198.247.244:/home/ubuntu/database.backup
+
+
+sudo -i -u postgres
+
+
+sudo -i -u postgres createdb postgres;
+
+
+
+pg_restore --dbname=postgresql://postgres:postgres@localhost:5432 --verbose /home/ubuntu/database.backup
+
+
+/home/m/x/px/ArabXn/x
+
+sudo rm -rf /home/ubuntu/x/ ; sudo mkdir x ; sudo chmod -R 777 /home/ubuntu/x/
+
+scp -i ArabXn.pem -r /home/m/x/px/arabxn/x/* ubuntu@34.198.247.244:/home/ubuntu/x/
+
+scp -i ArabXn.pem -r /home/m/x/px/arabxn/x/src/* ubuntu@34.198.247.244:/home/ubuntu/x/src/
+
+scp -i ArabXn.pem -r /home/m/x/px/arabxn/x/pom.xml ubuntu@34.198.247.244:/home/ubuntu/x/
+
+
+
+cd x
+mvn compile
+
+export EXTERNAL=https://x.arabxn.net;
+export BID=34.198.247.244 ;
+export MINIO_ACCESS_KEY=AKIAIOSFODNN7EXAMPLE ;
+export MINIO_SECRET_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY ;
+export AWSACCESSKEY=AKIAIOSFODNN7EXAMPLE ;
+export AWSSECRETKEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY ;
+export S3ENDPOINT=http://34.198.247.244:9000 ;
+
+nohup /home/ubuntu/x/bin/startx&
+
+https://x/ux/index.html
+
+http://34.198.247.244:8080/ux/index.html
+
+
+x.arabxn.net	A  34.198.247.244
+
+http://34.198.247.244:8080/ux/index.html
+http://x.arabxn.net:8080/ux/index.html
+
+http://34.198.247.244:7379/api
+http://x.arabxn.net:7379/api
+http://x.arabxn.net:7379/status
+
+https://launchpad.net/~vbernat/+archive/ubuntu/haproxy-2.6
+
+sudo add-apt-repository ppa:vbernat/haproxy-2.6
+sudo add-apt-repository ppa:vbernat/haproxy-2.7
+sudo apt install haproxy
+
+sudo apt install certbot
+
+sudo certbot certonly --standalone 
+
+tawfiqm@arabxn.net
+x.arabxn.net
+
+ubuntu@ip-172-31-68-71:~$ sudo certbot certonly --standalone
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Enter email address (used for urgent renewal and security notices)
+ (Enter 'c' to cancel): tawfiqm@arabxn.net
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Please read the Terms of Service at
+https://letsencrypt.org/documents/LE-SA-v1.2-November-15-2017-w-v1.3-notice.pdf.
+You must agree in order to register with the ACME server. Do you agree?
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: Y
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Would you be willing, once your first certificate is successfully issued, to
+share your email address with the Electronic Frontier Foundation, a founding
+partner of the Let's Encrypt project and the non-profit organization that
+develops Certbot? We'd like to send you email about our work encrypting the web,
+EFF news, campaigns, and ways to support digital freedom.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: Y
+Account registered.
+Please enter the domain name(s) you would like on your certificate (comma and/or
+space separated) (Enter 'c' to cancel): x.arabxn.net
+Requesting a certificate for x.arabxn.net
+
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/x.arabxn.net/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/x.arabxn.net/privkey.pem
+This certificate expires on 2022-12-20.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ubuntu@ip-172-31-68-71:~$
+
+
+sudo certbot renew --dry-run
+
+sudo chmod -R 777 /etc/letsencrypt/live/x.arabxn.net/
+
+
+sudo cat /etc/letsencrypt/live/x.arabxn.net/fullchain.pem /etc/letsencrypt/live/x.arabxn.net/privkey.pem | sudo tee /etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+
+
+
+sudo nano /etc/haproxy/haproxy.cfg
+
+frontend http_front
+#   bind *:80
+   bind *:443 ssl crt /etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+   use_backend ux if { path_beg /index.html } || { path_beg /static/ } || { path / } || { path_beg /static/ }
+   use_backend rtb if { path_beg /rtb/ }
+   use_backend prebid if { path_beg /bidders/ }
+   use_backend prebid if { path_beg /info/ }
+   use_backend prebid if { path_beg /openrtb2/ }
+   stats uri /haproxy?stats
+   default_backend http_back
+
+backend http_back
+   balance roundrobin
+   server rtb1 34.198.247.244:3300 check
+   server rtb2 34.198.247.244:3300 check
+
+backend ux
+   balance roundrobin
+   server rtb1 34.198.247.244:8080 check
+   server rtb2 34.198.247.244:8080 check
+
+backend prebid
+   balance roundrobin
+   server rtb1 34.198.247.244:8000 check
+   server rtb2 34.198.247.244:8000 check
+
+
+backend rtb
+   balance roundrobin
+   server rtb1 34.198.247.244:8080 check
+   server rtb2 34.198.247.244:8080 check
+
+
+
+sudo service haproxy stop
+sudo service haproxy start
+
+
+https://x.arabxn.net/ux/index.html
+https://x.arabxn.net/api
+
+http://34.198.247.244:7379/api
+
+
+todo :
+
+prebid
+test screens to demo document 
+live demo
+Asana + Spreadsheet
+
+Change Theme
+Adding remaing CRUD - complete this for UI is must except AI, DC => InValid Traffic, Decision Making, Dynamic Bid Pricing
+IOenv:observation stack with Kubernetes based CodeBizDevOps - Change Management for Continuity
+
+Partnership Integration || Vendor, partners 
+
+recreate gobased demand for go based prebid
+recreate javabased demand for java based prebid
+
+C++ -> Carbon => Rust 
+Java, Scala => Golang
+Erlang
+JS & Python
+ 
+
+/etc/letsencrypt/live/x.arabxn.net/fullchain.pem
+
+sudo cat /etc/letsencrypt/live/x.arabxn.net/fullchain.pem /etc/letsencrypt/live/x.arabxn.net/privkey.pem | sudo tee /etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+
+
+
+ 
+ 
+scp -i ArabXn.pem -r /home/m/x/px/ArabXn/x/src/com/x/rtb/bidder/RTBServer.java ubuntu@34.198.247.244:/home/ubuntu/x/src/com/x/rtb/bidder/RTBServer.java
+
+chmod -R 777 /home/m/x/ux/arabxn/build/
+
+scp -i ArabXn.pem -r /home/m/x/ux/arabxn/build/* ubuntu@34.198.247.244:/home/ubuntu/x/bin/www/ 
+
+
+https://github.com/prebid/prebid-server
+https://github.com/prebid/prebid-server/releases
+https://github.com/prebid/prebid-server/archive/refs/tags/v0.227.0.zip
+
+/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/
+
+
+
+
+scp -i ArabXn.pem -r /usr/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/* ubuntu@34.198.247.244:/home/ubuntu/x/bin/ssrc/prebid/prebid-server/prebid-server-0.207.0/
+
+
+cd /home/ubuntu/x/bin/ssrc/prebid/prebid-server/prebid-server-0.207.0/
+
+
+Change 1:
+
+prebid-server-0.227.0/config/config.go
+
+Line 926 
+
+	v.BindEnv("gdpr.default_value")
+change to 
+	v.SetDefault("gdpr.default_value", "0")
+
+
+Change 2:  
+
+/prebid-server-0.207.0/adapters/arabxn
+
+
+Change 3:  
+
+/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/static/bidder-info/arabxn.yaml
+
+Change 4 :
+
+/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/exchange/adapter_builders.go
+
+Change 5 : 
+
+/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/openrtb_ext/imp_arabxn.go
+
+Change 6 :
+
+/home/m/x/px/ArabXn/x/bin/ssrc/prebid/prebid-server/prebid-server-0.227.0/openrtb_ext/bidders.go
+
+
+sudo apt  install golang-go
+	
+go build .
+
+sudo chmod +x validate.sh
+
+./validate.sh
+
+
+nohup /home/ubuntu/x/bin/ssrc/prebid/prebid-server/prebid-server-0.207.0/prebid-server&
+
+PreBid Server Access URI :
+
+https://x.arabxn.net/bidders/params
+https://x.arabxn.net/info/bidders
+https://x.arabxn.net/info/bidders/arabxn
+
+PreBid Server End Point URI :
+
+https://x.arabxn.net/openrtb2/auction
+
+PreBid End Point URL :
+
+https://x.arabxn.net/rtb/bids/prebid
+
+PreBid Data : data.json
+
+PreBid Test :
+
+
+
+curl -d @/home/m/x/px/uri/uri/arabxndata.json https://x.arabxn.net/rtb/bids/prebid -vv -H "Content-Type:application/json"
+curl -d @/home/m/x/px/uri/uri/arabxndealdata.json https://x.arabxn.net/rtb/bids/prebid -vv -H "Content-Type:application/json"
+curl -d @/home/m/x/px/uri/uri/arabxnprebiddata.json https://x.arabxn.net/openrtb2/auction -vv -H "Content-Type:application/json"
+
+
+
+scp -i ArabXn.pem -r /home/m/x/px/uri/uri/arabxndata.json ubuntu@34.198.247.244:/home/ubuntu/
+
+
+sudo apt install apache2-utils
+
+ab -p /home/ubuntu/arabxndata.json -T 'application/json' -c 10000 -n 10000 -k https://x.arabxn.net/rtb/bids/prebid
+
+
+sudo apt install apache2
+
+sudo service apache2 status 
+
+scp -i ArabXn.pem -r /usr/local/www/arabxn/index.html ubuntu@34.198.247.244:/home/ubuntu/
+
+/var/www/html/index.html 
+
+ sudo chmod -R 777 /var/www/  
+
+scp -i ArabXn.pem -r /usr/local/www/arabxn/index.html ubuntu@34.198.247.244:/var/www/html/index.html
+
+scp -i ArabXn.pem -r /usr/local/www/arabxn/logo.jpeg ubuntu@34.198.247.244:/var/www/html/logo.jpeg
+
+/etc/apache2/
+
+sudo nano /etc/apache2/apache2.conf
+
+
+https://x.arabxn.net/index.html
+
+Root Account :
+
+root
+m@maettaan.com
+root
+https://x.arabxn.net/px
+
+Super User Account :
+
+lasttest
+newuser1
+newuser1
+https://x.arabxn.net/px
+
+User Account :
+
+lasttest
+newuser2
+newuser2
+https://x.arabxn.net/px
+
+
+After a single clicking Login button, no multiclicks 
+
+
+User Account : 
+
+will see only that user profile
+
+Super Account 
+
+will see 
+
+user profile
+admin users for only that company users
+admin companies only that company profile with payment like paypal, stripe
+like paypal, stripe via budget
+no payment via update button
+
+
+root super account 
+
+user profile
+admin users for all company users
+admin companies all company profile with direct payment payment via update button  
+like paypal, stripe via budget
+
+
+
+
+ git clone https://github.com/ArabXn/x.git
+ chmod -R 777 /home/m/x/px/arabxn/x
+
+https://www.paypal.com/us/signin
+
+https://developer.paypal.com/docs/checkout/
+
+https://developer.paypal.com/dashboard/
+
+our API server : https://x.arabxn.net/ping
+https://x.arabxn.net/px
+
+
+
+Updated UI : https://x.arabxn.net/index.html
+
+Admin Account :
+
+Company : root
+Username : m@maettaan.com
+Password : root
+
+
+Advertiser Account : Super User
+
+Company : lasttest
+Username : newuser1
+Password : newuser1
+
+
+Advertiser Account :  User
+
+Company : lasttest
+Username : lasttest
+Password : lasttest
+
+
+To test paypal, 
+
+step 1 : login as Advertiser Account : Super User,
+step 2 : then click Account from sidebar
+step 3 : then click Company Account 
+step 4 : enter payment value to Add Amount
+step 5 : then click Add Funds
+step 6 : then follow paypal, click credicard/debit card 
+step 7 : enter the following test card details & completed payment then amount will be added to account
+
+visa card 
+4005519200000004
+12 32
+333
+
+
+ubuntu@ip-172-31-68-71:~$ mkdir actions-runner && cd actions-runner
+ubuntu@ip-172-31-68-71:~/actions-runner$ curl -o actions-runner-linux-x64-2.306.0.tar.gz -L https://github.com/actions/runner/releases/download/v2.306.0/actions-runner-linux-x64-2.306.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  137M  100  137M    0     0   194M      0 --:--:-- --:--:-- --:--:--  231M
+ubuntu@ip-172-31-68-71:~/actions-runner$ echo "b0a090336f0d0a439dac7505475a1fb822f61bbb36420c7b3b3fe6b1bdc4dbaa  actions-runner-linux-x64-2.306.0.tar.gz" | shasum -a 256 -c
+actions-runner-linux-x64-2.306.0.tar.gz: OK
+ubuntu@ip-172-31-68-71:~/actions-runner$  tar xzf ./actions-runner-linux-x64-2.306.0.tar.gz
+ubuntu@ip-172-31-68-71:~/actions-runner$ pwd
+/home/ubuntu/actions-runner
+ubuntu@ip-172-31-68-71:~/actions-runner$ ./config.sh --url https://github.com/ArabXn/ux --token AN2CKSOVHYT4ZEYUXY23BE3EWPIOE
+
+ubuntu@ip-172-31-68-71:~/actions-runner$ ./config.sh --url https://github.com/ArabXn/ux --token AN2CKSOVHYT4ZEYUXY23BE3EWPIOE
+
+--------------------------------------------------------------------------------
+|        ____ _ _   _   _       _          _        _   _                      |
+|       / ___(_) |_| | | |_   _| |__      / \   ___| |_(_) ___  _ __  ___      |
+|      | |  _| | __| |_| | | | | '_ \    / _ \ / __| __| |/ _ \| '_ \/ __|     |
+|      | |_| | | |_|  _  | |_| | |_) |  / ___ \ (__| |_| | (_) | | | \__ \     |
+|       \____|_|\__|_| |_|\__,_|_.__/  /_/   \_\___|\__|_|\___/|_| |_|___/     |
+|                                                                              |
+|                       Self-hosted runner registration                        |
+|                                                                              |
+--------------------------------------------------------------------------------
+
+# Authentication
+
+
+√ Connected to GitHub
+
+# Runner Registration
+
+Enter the name of the runner group to add this runner to: [press Enter for Default]
+
+Enter the name of runner: [press Enter for ip-172-31-68-71] rtx
+
+This runner will have the following labels: 'self-hosted', 'Linux', 'X64'
+Enter any additional labels (ex. label-1,label-2): [press Enter to skip] self-hosted
+
+√ Runner successfully added
+√ Runner connection is good
+
+# Runner settings
+
+Enter name of work folder: [press Enter for _work]
+
+√ Settings Saved.
+
+ubuntu@ip-172-31-68-71:~/actions-runner$
+
+
+
+ubuntu@ip-172-31-68-71:~/actions-runner$ ls
+_diag                                    bin        env.sh     run-helper.cmd.template  run-helper.sh.template  safe_sleep.sh
+actions-runner-linux-x64-2.306.0.tar.gz  config.sh  externals  run-helper.sh            run.sh                  svc.sh
+ubuntu@ip-172-31-68-71:~/actions-runner$ pwd
+/home/ubuntu/actions-runner
+ubuntu@ip-172-31-68-71:~/actions-runner$ whoami
+ubuntu
+ubuntu@ip-172-31-68-71:~/actions-runner$ ./svc.sh install ubuntu
+Must run as sudo
+ubuntu@ip-172-31-68-71:~/actions-runner$ sudo ./svc.sh install ubuntu
+Creating launch runner in /etc/systemd/system/actions.runner.ArabXn-ux.rtx.service
+Run as user: ubuntu
+Run as uid: 1000
+gid: 1000
+Created symlink /etc/systemd/system/multi-user.target.wants/actions.runner.ArabXn-ux.rtx.service → /etc/systemd/system/actions.runner.ArabXn-ux.rtx.service.
+ubuntu@ip-172-31-68-71:~/actions-runner$
+
+sudo ./svc.sh start
+sudo ./svc.sh status
+
+
+ubuntu@ip-172-31-68-71:~/actions-runner$ lsb_release -a
+No LSB modules are available.
+Distributor ID:Ubuntu
+Description:	Ubuntu 22.04 LTS
+Release:	22.04
+Codename:	jammy
+ubuntu@ip-172-31-68-71:~/actions-runner$
+
+
+https://github.com/nodesource/distributions#deb
+
+Node.js v18.x:
+Using Ubuntu
+
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - &&\
+sudo apt-get install -y nodejs
+
+
+
+need to kill restart 
+
+sudo corepack enable 
+
+
+ubuntu@ip-172-31-68-71:~$ sudo certbot renew
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Processing /etc/letsencrypt/renewal/x.arabxn.net.conf
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Renewing an existing certificate for x.arabxn.net
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Congratulations, all renewals succeeded:
+  /etc/letsencrypt/live/x.arabxn.net/fullchain.pem (success)
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ubuntu@ip-172-31-68-71:~$
+
+
+sudo nano /etc/haproxy/haproxy.cfg
+
+
+sudo service haproxy stop
+sudo service haproxy start
+
+
+
+sudo service haproxy restart
+sudo service haproxy reload
+
+sudo service apache2 status
+sudo service apache2 stop
+sudo service apache2 start
+
+
+
+sudo chmod -R 777 /etc/letsencrypt/live/x.arabxn.net/
+
+
+sudo cat /etc/letsencrypt/live/x.arabxn.net/fullchain.pem /etc/letsencrypt/live/x.arabxn.net/privkey.pem | sudo tee /etc/letsencrypt/live/x.arabxn.net/x.arabxn.net.pem
+
+
+
+
+

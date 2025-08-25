@@ -1,0 +1,10 @@
+#! /bin/sh
+set -e
+echo "..."
+node -v
+yarn -v
+cd /home/m/my33io/i/20250000/arabx/src/arabx/ux/
+yarn build
+chmod -R 777 /home/m/my33io/i/20250000/arabx/src/arabx/ux/build/
+scp -v -C -i /home/m/arabx -r /home/m/my33io/i/20250000/arabx/src/arabx/ux/build/* maettaan@35.225.57.161:/home/maettaan/x/bin/www/
+

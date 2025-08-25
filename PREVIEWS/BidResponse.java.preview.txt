@@ -1,0 +1,65 @@
+package q.x.rtx.format.text.json.openrtb.v25;
+
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.GZIPOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.conf.*;
+import q.x.rtx.nx.state.tools.DbTools;
+import q.x.rtx.nx.state.tools.MacroProcessing;
+
+public class BidResponse {
+	String id;
+	transient public Creative creat;
+	public int width;
+	public int height;
+	public double lat;
+	public double lon;
+	public String admAsString;
+	public String nativeAdm;
+	public String forwardUrl = "forwardUrlHere";
+	public String imageUrl;
+	public String impid;
+	public String adid;
+	public String seat;
+	public String crid;
+	public String domain;
+	public int xtime;
+	public String region;
+	public String dealId;
+	protected transient String price;
+	public transient BidRequest br;
+	public transient Campaign camp;
+	public String oidStr;
+	public String exchange;
+	public double cost;
+	public long timestamp;
+	protected transient StringBuilder snurl;
+	protected transient StringBuilder response;
+	transient public List<FrequencyCap> frequencyCap;
+	public String origin =  RTxCF.instanceName;
+	public String adtype;
+	public String protobuf;
+	public String logtype = "bids";
+	protected Impression imp;
+	public BidResponse(BidRequest br, Impression imp, Campaign camp, Creative creat,
+			String oidStr, double price, String dealId, int xtime) throws Exception {
+		this.br = br;
+		this.imp = imp;
+		this.camp = camp;
+		this.oidStr = oidStr;
+		this.creat = creat;
+		this.xtime = xtime;
+		this.price = Double.toString(price);
+		this.dealId = dealId;
+		this.timestamp = System.currentTimeMillis();
+		impid = imp.getImpid();
+		adid = camp.stringId;;
+		c

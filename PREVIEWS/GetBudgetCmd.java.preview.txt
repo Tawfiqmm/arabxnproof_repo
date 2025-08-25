@@ -1,0 +1,84 @@
+package q.x.px;
+
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import q.x.cx.CxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.conf.Campaign;
+
+public class GetBudgetCmd extends PxC{
+
+	/** The returned daily budget */
+	public Double budget_limit_daily;  
+	/** The returned budget limit hourly */
+	public Double budget_limit_hourly;    
+	/** returned total budget */
+	public Double total_budget;
+	
+	public String adtype;
+	
+	public List<Map> values;
+	/**
+	 * Default constructor for the object.
+	 */
+	public GetBudgetCmd() {
+
+	}
+
+	/**
+	 * Convert to JSON
+	 */
+	public String toJson() throws Exception {
+		return mapper.writeValueAsString(this);
+	}
+
+	/**
+	 * Executes the command, marshalls the response.
+	 */
+	@Override
+	public void execute() {
+		super.execute();
+		this.refreshList = null;
+		
+		if (campaign != null)
+			getCampaignData();
+		else
+			getAllData();
+		
+	}
+	
+	private void getAllData() {
+		String select = null;
+		values = new ArrayList<>();
+		try {
+			if (tokenData.isRootSuperUser())
+				select = "select * from campaigns";
+			else
+				select = "select * from campaigns where customer_id='" + tokenData.customer + "'";
+
+			var conn = CxCF.getInstance().getConnection();
+			var prep = conn.prepareStatement(select);
+			ResultSet rs = prep.executeQuery();
+
+			while (rs.next()) {
+				int cid = rs.getInt("id");
+				Campaign c = Campaign.getInstance(cid,tokenData);
+				Map m = new HashMap<>();
+				double total = 0;
+				double daily = 0;
+				double hourly = 0;
+				String name = rs.getString("name");
+				String customer = rs.getString("customer_id");
+				if (c.budget != null) {
+					if (c.budget.totalBudget != null)
+						total = c.budget.totalBudget.getDoubleValue();
+					if (c.budget.dailyBudget != null)
+						daily = c.budget.dailyBudget.getDoubleValue();
+					if (c.budget.hourlyBudget != null)
+						hourly = c.budget.hourlyBudget.getDoubleValue();
+				}
+				m.put("total_budget", total);
+				m.put(

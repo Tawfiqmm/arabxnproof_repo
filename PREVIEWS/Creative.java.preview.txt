@@ -1,0 +1,55 @@
+package q.x.rtx.conf;
+
+import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.sql.Array;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Timestamp;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.core.io.JsonStringEncoder;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import q.x.rtx.nx.cache.AtomicBigDecimal;
+import q.x.cx.Cx;
+import q.x.cx.CxCF;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.ix.adx.AdxCreativeExtensions;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.NativeCreative;
+import q.x.rtx.format.text.json.openrtb.v25.*;
+import q.x.rtx.probe.Probe;
+import q.x.rtx.nx.cache.shared.AccountingCache;
+import q.x.rtx.nx.cache.shared.TokenData;
+import q.x.rtx.nx.state.tools.Env;
+import q.x.rtx.nx.state.tools.JdbcTools;
+import q.x.rtx.nx.state.tools.MacroProcessing;
+
+public class Creative implements Serializable {
+	public static final String SQL_BANNERS = "banners";
+	public static final String SQL_VIDEOS = "banner_videos";
+	public static final String SQL_AUDIOS = "banner_audios";
+	public static final String SQL_NATIVES = "banner_natives";
+	public String customer_id;
+	/** The forward URL used with this creative */
+	public String forwardurl;
+	/** The encoded version of the forward url used by this creative */
+	private transient String encodedFurl;
+	/** Database id */
+	public int id;
+	/* The image url used by this creative */
+	public String imageurl;
+	/** The encoded image URL used

@@ -1,0 +1,102 @@
+import React, { useState, useEffect } from "react";
+import { Line, Bar } from "react-chartjs-2";
+import classNames from "classnames";
+import { VectorMap } from "react-jvectormap";
+import {
+  Badge,
+  Button,
+  ButtonGroup,
+  ButtonToolbar,  
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  CardTitle,
+  DropdownToggle,
+  DropdownMenu,
+  DropdownItem,
+  UncontrolledDropdown,
+  Label,
+  FormGroup,
+  Input,
+  Progress,
+  Table,
+  Row,
+  Col,
+  UncontrolledTooltip,
+} from "reactstrap";
+
+
+import {
+  chartExample1,
+  chartExample2,
+  chartExample3,
+  chartExample4,
+} from "../systems/variables/charts.js";
+
+import { usePX } from "../../PX";
+import Logx from '../../Logx'
+import Accounting from './Accounting';
+
+var mapData = {
+  AU: 760,
+  BR: 550,
+  CA: 120,
+  DE: 1300,
+  FR: 540,
+  GB: 690,
+  GE: 200,
+  IN: 200,
+  RO: 600,
+  RU: 300,
+  US: 2920,
+};
+
+
+
+var undef;
+
+ const Dashboard = (props) => {
+
+  const [bigChartData, setbigChartData] = React.useState("data1");
+  const setBgChartData = (name) => {
+    setbigChartData(name);
+  };
+
+  const vx = usePX();
+  const [count, setCount] = useState(0);
+  const [values, setValues] = useState([]);
+  const [budget, setBudget] = useState([]);
+  useEffect(() => {
+    if (vx.loggedIn)
+      refresh();
+  }, []);
+
+  const refresh = async() => {
+    await vx.listCampaigns();
+    await vx.getBidders();
+    await vx.getAccounting();
+    var x = await vx.getValues();
+    if (x === undefined) {
+      vx.accounting.loggeIn(false);
+      return;
+    }
+    setValues(x.values);
+    x = await vx.getBudget();
+    setBudget(x.values);
+    setCount(count+1);
+  }
+
+  const setInstances = () => {
+    refresh();
+  };
+
+  const setBiddersView = (rows) => {
+    console.log("ROWS: " + JSON.stringify(rows,null,2));
+        if (rows === undef)
+          return null;
+        return(
+          rows.map((row, index) => (
+            <tr key={'bidders-' + index}>
+              <td key={'bidders-index-' + index}>{index+1}</td>
+              <td key={'bidders-address-' 

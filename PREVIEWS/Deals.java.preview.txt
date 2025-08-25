@@ -1,0 +1,62 @@
+package q.x.rtx.conf;
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import q.x.rtx.nx.state.tools.XORShiftRandom;
+
+public class Deals extends ArrayList<Deal> {
+	private static final long serialVersionUID = 1L;
+	private static XORShiftRandom rand = new XORShiftRandom();
+	private Map<String,Deal> map = new HashMap<String,Deal>();
+	private Set<String> s2 = new HashSet<String>();
+	public Deals(){}
+	public Deal findDealRandom(List<String> ids) {
+		Set<String> intersection = new HashSet<String>(ids); // use the copy constructor
+		intersection.retainAll(s2);
+		if (intersection.size()==0)return null;		
+		int x = rand.random(intersection.size());
+		List<String> nameList = new ArrayList<String>(intersection);
+		String key = nameList.get(x);
+		return map.get(key);
+	}
+	public Deal findDealHighestList(List<Deal> deals) {
+		List<String> list = new ArrayList<String>();
+		for (int i=0;i<deals.size();i++){list.add(deals.get(i).id);}
+		Deal me =  findDealHighest(list);
+		if (me == null)return null;
+		for (int i = 0; i < deals.size(); i++) {
+		    Deal test = deals.get(i);
+		    if (test != null && test.id.equals(me.id)) {
+		        if (me.price >= test.price) {
+		            return me;
+                }
+            }
+        }
+		return null;
+	}
+	public Deal findDealHighest(List<String> ids) {
+		Set<String> intersection = new HashSet<String>(ids); // use the copy constructor
+		intersection.retainAll(s2);
+		if (intersection.size()==0)
+			return null;
+		
+		List<String> nameList = new ArrayList<String>(intersection);
+		List<Deal> candidates = new ArrayList<Deal>();
+		Deal x = null;
+		for (int i=0;i< nameList.size();i++) {
+			String key = nameList.get(i);
+			Deal test = map.get(key);
+			if (x == null || x.price < test.price) {
+				x = test;
+				candidates.clear();
+				candidates.add(x);
+			} else {
+				if (x.price == test.price)
+					candidates.add(test);
+			}
+		}
+		if (candidates.size()=

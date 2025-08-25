@@ -1,0 +1,71 @@
+package q.x.rtx.ix.adx;
+
+import java.io.ByteArrayOutputStream;
+
+
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.ix.adx.RealtimeBidding.BidResponse.Ad;
+import q.x.rtx.ix.adx.RealtimeBidding.BidResponse.Ad.AdSlot;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import q.x.rtx.nx.state.tools.DbTools;
+import q.x.rtx.nx.state.tools.MacroProcessing;
+
+/**
+ * An Ad Exchange Bid Response. Used to creat the logging record and the response to the bidder.
+ * https://developers.google.com/ad-exchange/rtb/response-guide
+ * @author Ben M. Faul
+ *
+ */
+
+public class AdxBidResponse extends BidResponse {
+
+	@JsonIgnore
+	private transient RealtimeBidding.BidResponse internal;
+	
+	@JsonIgnore
+	private transient q.x.rtx.ix.adx.RealtimeBidding.BidResponse.Ad.AdSlot.Builder  slotBuilder;
+	
+	@JsonIgnore
+	private transient q.x.rtx.ix.adx.RealtimeBidding.BidResponse.Ad.Builder adBuilder;
+	
+	@JsonIgnore
+	private transient List<Ad> adList = new ArrayList<Ad>();
+	
+	private transient String adomain;
+	
+	private transient boolean isNoBid = false;
+	
+	private Impression imp;
+	
+	public  void setNoBid ()  {
+		isNoBid = true;
+		this.exchange = AdxBidRequest.ADX;
+		internal = RealtimeBidding.BidResponse.newBuilder()
+			.setProcessingTimeMs(1)
+			.build();
+	}
+	
+	// https://developers.google.com/ad-exchange/rtb/response-guide
+	
+	public AdxBidResponse(byte[] bytes) throws Exception {
+		exchange = AdxBidRequest.ADX;
+		internal = RealtimeBidding.BidResponse.parseFrom(bytes);
+	}
+	
+	public AdxBidResponse()  {
+		
+		slotBuilder = RealtimeBidding.BidResponse.Ad.AdSlot.newBuilder();
+
+		adBuilder = RealtimeBidding.BidResponse.Ad.newBuilder();	
+		exchange = Ad

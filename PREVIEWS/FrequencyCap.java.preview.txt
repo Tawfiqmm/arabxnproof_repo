@@ -1,0 +1,63 @@
+package q.x.rtx.conf;
+
+import com.hazelcast.nio.ObjectDataInput;
+import com.hazelcast.nio.ObjectDataOutput;
+import q.x.rtx.qps.Controller;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.nx.state.tools.DbTools;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.io.IOException;
+import java.io.Serializable;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+public class FrequencyCap implements Serializable, com.hazelcast.nio.serialization.DataSerializable {
+public List<String> getCapSpecification(){return capSpecification;}
+public void setCapSpecification(List<String> capSpecification){this.capSpecification = capSpecification;}
+public int getCapFrequency(){return capFrequency;}
+public void setCapFrequency(int capFrequency){this.capFrequency = capFrequency;}
+	public int getCapTimeout() {
+		return capTimeout;
+	}
+	public void setCapTimeout(int capTimeout) {
+		this.capTimeout = capTimeout;
+	}
+	public String getCapTimeUnit() {
+		return capTimeUnit;
+	}
+	public void setCapTimeUnit(String capTimeUnit) {
+		this.capTimeUnit = capTimeUnit;
+	}
+	public String getCapKey() {
+		return capKey;
+	}
+	public void setCapKey(String capKey) {
+		this.capKey = capKey;
+	}
+
+	protected static final Logger logger = LoggerFactory.getLogger(FrequencyCap.class);
+
+    /** Cap specification, a list of cap specification keys, e.q. ["device.ip"] */
+    public List<String> capSpecification;
+    
+    /** Cap frequency count, the upper limit on the allowed count */
+    public int capFrequency = 0;
+    
+    /** Cap timeout in seconds */
+    public int capTimeout; 
+    
+    /** NOT USED */
+    public String capTimeUnit;
+
+    /** The computed capKey that will be used in hazelcast. eg: "capped_block-test166.137.138.18" 
+     *  This is the key that persists in misc. The value of this key is current count.
+     */
+    public String capKey;
+
+    /**
+     * Default constructor for JSON
+     */
+    public FrequencyCap() {

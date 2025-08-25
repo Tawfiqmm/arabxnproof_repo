@@ -1,0 +1,63 @@
+package q.x.rtx.nx.mq;
+
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicLong;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class Tools {
+    public static String serialize2(ObjectMapper mapper, Object o) throws Exception {
+        String type = o.getClass().getSimpleName();
+        String str = null;
+        switch(type) {
+            case "Integer":
+            case "Long":
+           case "String":
+            case "Boolean":
+            case "Double":
+            case "AtomicLong":
+                str = RedisProto.Encode(
+                        new String[]{ o.toString(),"AtomicLong"}
+                );
+                break;
+            default:
+                str = RedisProto.Encode(
+                        new String[]{ mapper.writeValueAsString(o),type}
+                );
+        }
+        return str;
+    }
+    public static Object[] deSerialize2(ObjectMapper mapper, String o) throws Exception {
+        Object obj = null;
+        String name = null;
+        String[] tuple = RedisProto.Decode(o);
+        switch(tuple[1]) {
+            case "Integer":
+                obj = new Integer(tuple[0]);
+                break;
+            case "Long":
+                obj = new Long(tuple[0]);
+                break;
+            case "String":
+                obj = tuple[0];
+                break;
+            case "Boolean":
+                obj = new Boolean(tuple[0]);
+                break;
+            case "Double":
+                obj = new Double(tuple[0]);
+                break;
+            case "AtomicLong":
+                obj = new AtomicLong(Long.parseLong(tuple[0]));
+                break;
+        }
+        Object [] pair = new Object[2];
+        pair[0] = name;
+        pair[1] = obj;
+        return pair;
+    }
+    public static String serialize(ObjectMapper mapper, Object o) {
+		String contents = null;
+		StringBuilder sb = new StringBuilder();
+		try {
+			if (o insta

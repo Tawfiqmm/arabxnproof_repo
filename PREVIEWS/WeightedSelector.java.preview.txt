@@ -1,0 +1,49 @@
+package q.x.rtx.filter.blocks;
+
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.conf.Weighted;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.nx.state.tools.AmalgamatedKey;
+import org.slf4j.LoggerFactory;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class WeightedSelector extends LookingGlass {
+    Map<String,Map<String,Integer>> wMap = new ConcurrentHashMap<String, Map<String, Integer>>();
+    public WeightedSelector(String name) {
+        logger = LoggerFactory.getLogger(WeightedSelector.class);
+        symbols.put(name,this);
+    }
+    public void addWeight(String item) throws Exception {
+       String [] parts = item.split(",");
+       if (parts.length != 2) {
+           throw new Exception("WeightedSelector requires a K/V entry");
+       }
+       String key = parts[0];
+       String [] weights = parts[1].split(";");
+       Map<String,Integer> m = new HashMap<String, Integer>();
+       for (int i=0; i<weights.length;i++) {
+           parts = weights[i].split("=");
+           if (parts.length != 2) {
+               throw new Exception("WeightedSelector requires weights in K=V; pairs");
+           }
+           try {
+               Integer weight = Integer.parseInt(parts[1]);
+               if (weight <= 1)
+                   throw new Exception("WeightedSelector requires a weight of >= 1, not " + weights[i]);
+               m.put(parts[0], weight);
+           } catch (Exception error) {
+               throw new Exception("WeightedSelector requires weights in K=INTEGER; pairs");
+           }
+       }
+       wMap.put(key,m);
+    }
+    public Map<String,Integer> getWeight(String key) {
+        Map<String, Integer> m = wMap.get(key);
+        return m;
+    }
+    public static SelectedCreative applyAlgorithm(BidRequest br, List<SelectedCreative> list) throws Exception {
+        Campaign c = list.get(0).getCampaign();
+        if (c.weights == null)return 

@@ -1,0 +1,56 @@
+import React from "react";
+import { NavLink, Link , useLocation} from "react-router-dom";
+import PropTypes from "prop-types";
+import PerfectScrollbar from "perfect-scrollbar";
+import { Nav, Collapse } from "reactstrap";
+var ps;
+
+const Sidebar = (props) => {
+  const [state, setState] = React.useState({});
+  const sidebarRef = React.useRef(null);
+  const location = useLocation();
+  React.useEffect(() => {
+    setState(getCollapseStates(props.routes));
+  }, []);
+  React.useEffect(() => {
+    // if you are using a Windows Machine, the scrollbars will have a Mac look
+    if (navigator.platform.indexOf("Win") > -1) {
+      ps = new PerfectScrollbar(sidebarRef.current, {
+        suppressScrollX: true,
+        suppressScrollY: false,
+      });
+    }
+    return function cleanup() {
+      // we need to destroy the false scrollbar when we navigate
+      // to a page that doesn't have this component rendered
+      if (navigator.platform.indexOf("Win") > -1) {
+        ps.destroy();
+      }
+    };
+  });
+  // this creates the intial state of this component based on the collapse routes
+  // that it gets through props.routes
+  const getCollapseStates = (routes) => {
+    let initialState = {};
+    routes.map((prop, key) => {
+      if (prop.collapse) {
+        initialState = {
+          [prop.state]: getCollapseInitialState(prop.views),
+          ...getCollapseStates(prop.views),
+          ...initialState,
+        };
+      }
+      return null;
+    });
+    return initialState;
+  };
+  // this verifies if any of the collapses should be default opened on a rerender of this component
+  // for example, on the refresh of the page,
+  // while on the src/views/forms/RegularForms.js - route /admin/regular-forms
+  const getCollapseInitialState = (routes) => {
+    for (let i = 0; i < routes.length; i++) {
+      if (routes[i].collapse && getCollapseInitialState(routes[i].views)) {
+        return true;
+      } else if (window.location.href.indexOf(routes[i].path) !== -1) {
+        return true;
+    

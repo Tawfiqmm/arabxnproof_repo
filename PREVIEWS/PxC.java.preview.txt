@@ -1,0 +1,44 @@
+package q.x.px;
+
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.cx.CxC;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.commands.BasicCommand;
+import q.x.rtx.nx.cache.shared.BidCachePool;
+import q.x.rtx.nx.cache.shared.TokenData;
+import q.x.rtx.nx.state.tools.XORShiftRandom;
+
+public class PxC implements Serializable {
+    public static final String GetStatus = "GetStatus#";
+    public static final String StartBidder = "StartBidder#";
+    public static final String StopBidder = "StopBidder#";
+    public static final String Refresh = "Refresh#";
+    public static final String Ping = "Ping#";
+    public static final String GetPrice = "GetPrice#";
+    public static final String SetPrice = "SetPrice#";
+    public static final String GetBudget = "GetBudget#";
+    public static final String SetBudget = "SetBudget#";
+    public static final String GetValues = "GetValues#";
+    public static final String GetExecution = "GetExecution#";
+    public static final String GetCampaignGraph = "GetCampaignGraph#";
+    public static final String GetCreativeGraph = "GetCreativeGraph#";        
+    public static final String Update = "Update#";
+    public static final String Delete = "Delete#";
+    public static final String GetJson = "GetJson#";
+    public static final String Future = "Future#";
+    public static final String GetCampaign = "GetCampaign#";
+    public static final String GetReason = "GetReason#";
+    public static final String Add = "AddCampaign#";
+    public static final String ListCampaigns = "ListCampaigns#";
+    public static final String ConfigureAws = "ConfigureAws#";
+    public 

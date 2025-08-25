@@ -1,0 +1,68 @@
+package q.x.rtx.nx.cache;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.Comparator;
+import java.util.concurrent.atomic.AtomicReference;
+import com.fasterxml.jackson.databind.node.NullNode;
+import com.hazelcast.client.config.ClientConfig;
+import com.hazelcast.config.Config;
+import com.hazelcast.nio.serialization.ClassDefinition;
+import com.hazelcast.nio.serialization.ClassDefinitionBuilder;
+import com.hazelcast.nio.serialization.Portable;
+import com.hazelcast.nio.serialization.PortableReader;
+import com.hazelcast.nio.serialization.PortableWriter;
+import q.x.rtx.nx.cache.shared.PortableJsonFactory;
+import q.x.rtx.nx.state.tools.DbTools;
+
+public class AtomicBigDecimal extends Number implements Comparable<Object>, Portable {
+    private static final long serialVersionUID = -94825735363453200L;
+    private AtomicReference<BigDecimal> value;
+    public String sval;
+    public AtomicBigDecimal() {
+        this(0.0);
+        sval = value.toString();
+    }
+    public AtomicBigDecimal(double initVal) {
+        this(new BigDecimal(initVal));
+        sval = value.toString();
+    }
+    public AtomicBigDecimal(BigDecimal initVal) {
+        value = new AtomicReference<BigDecimal>(initVal);
+        sval = value.toString();
+    }
+    public AtomicBigDecimal(int intVal) {
+    	this((double)intVal);
+    }
+    public AtomicBigDecimal(Object initVal) {
+        this(objectToBigDecimal(initVal));
+        sval = value.toString();
+    }
+     
+    // Atomic methods
+    public BigDecimal get() {
+        return value.get();
+    }
+     
+    public void set(BigDecimal newVal) {
+        value.set(newVal);
+    }
+ 
+    public void set(Object newVal) {
+        set(objectToBigDecimal(newVal));
+    }
+ 
+    public void set(double newVal) {
+        set(new BigDecimal(newVal));
+    }
+     
+    public void lazySet(BigDecimal newVal) {
+        set(newVal);
+    }
+     
+    public void lazySet(Object newVal) {
+        set(newVal);
+    }
+     
+    publ

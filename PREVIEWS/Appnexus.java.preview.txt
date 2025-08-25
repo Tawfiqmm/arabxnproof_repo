@@ -1,0 +1,92 @@
+package q.x.rtx.ix.appnexus;
+
+import java.io.InputStream;
+
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.List;
+
+import q.x.rtx.qps.Controller;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+
+/**
+ * A class to handle Appnexus ad exchange
+ * 
+ * @author Ben M. Faul
+ *
+ */
+
+public class Appnexus extends BidRequest {
+
+	public static final int BID = 0;
+	public static final int READY = 1;
+	public static final int CLICK = 2;
+	public static final int PIXEL = 3;
+	public static final int DELIVERED = 4;
+
+	// Type of endpoint, BID by default
+	int endpoint = BID;
+	// Alternate JSON value to return if not a bid request
+	String altJson = "{}";
+	// Alternate code to use if not a bid request.
+	int altCode = 200;
+
+	public static String seatId;
+	
+	public Appnexus() {
+		super();
+		parseSpecial();
+	}
+
+	public Appnexus(int type) {
+		endpoint = type;
+	}
+
+	public Appnexus(int type, InputStream in) throws Exception {
+		endpoint = type;
+		switch (type) {
+		case READY:
+			doReady(in);
+			break;
+		case CLICK:
+			doClick(in);
+			break;
+		case PIXEL:
+			doPixel(in);
+			break;
+		case DELIVERED:
+			doDelivered(in);
+			break;
+		}
+	}
+
+	/**
+	 * Make a AppNexus bid request using a String.
+	 * 
+	 * @param in
+	 *            String. The JSON bid request for smartyads
+	 * @throws Exception
+	 *             on JSON errors.
+	 */
+	public Appnexus(String in) throws Exception {
+		super(in);
+		parseSpecial();
+	}
+
+	/**
+	 * Make a AppNexus bid request using an input stream.
+	 * 
+	 * @param in
+	 *            InputStream. The contents of a HTTP post.
+	 * @throws Exception
+	 *             on JSON errors.
+	 */
+	public Ap

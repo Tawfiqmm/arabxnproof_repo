@@ -1,0 +1,90 @@
+import React, { useState, useEffect } from "react";
+import MDEditor from '@uiw/react-md-editor';
+
+// reactstrap components
+import {
+  Alert,
+  Button,
+  ButtonGroup,
+  FormGroup,
+  Input,
+  Label,
+  Row,
+  Col
+} from "reactstrap";
+import DemoTag from "../../systems/simulator/DemoTag"
+import BannerEditor from "./BannerEditor";
+import CreativeSizeEditor from "./CreativeSizeEditor"
+import {mimeTypes, protocolOptions, apiOptions} from "../../systems/Utils"
+
+var undef;
+
+const AudioEditor = (props) => {
+
+  const [rSelected, setRSelected] = useState(props.creative.dealType);
+  const [showCompanion, setShowCompanion] = useState(false);
+  const [companion, setCompanion] = useState({
+    htmltemplate: '',
+    sizeType: '0'
+  });
+  const [count, setCount] = useState(1);
+
+  const setDealSelection = (r) => {
+    setRSelected(r);
+    props.selector(r);
+  }
+
+const newCompanion = () => {
+  setShowCompanion(true);
+}
+
+const deleteCompanion = () => {
+  setShowCompanion(false);
+}
+
+const setHtml = (e,type) => {
+  companion[type]=e.target.value;
+  setCompanion(companion);
+  setCount(count+1);
+}
+
+// Callback for w/h in CreativeSizeEditor
+const setSize = (e, key) => {
+  if (e == null) {
+    companion[key] = "0";
+    setCompanion(companion)
+    return;
+  }
+
+  companion[key] = e.target.value;
+  setCompanion(companion);
+}
+
+// Set the dimension type
+const setSizeType = (t) => {
+  companion.sizeType = t;
+  setCompanion(companion);
+}
+
+
+  return(
+    <>
+    <Row>
+    <Col className="px-md-1" md="2">
+      <FormGroup>
+        <label>Content Type</label>
+        <Input
+          id="fixed-width"
+          defaultValue={props.creative.contenttype}
+          onChange={ (e) => props.callback(e,"contenttype")}
+          type="select">
+            {mimeTypes(props.creative.contenttype)}
+        </Input>
+      </FormGroup>
+    </Col>
+    <Col className="px-md-1" md="1">
+      <FormGroup>
+        <label>Duration</label>
+        <Input
+          id="duration"
+          onChange={ (e) => props.callback(e,"a

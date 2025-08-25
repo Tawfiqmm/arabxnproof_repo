@@ -1,0 +1,59 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+import org.apache.commons.lang.text.StrSubstitutor;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.conf.HttpPostGet;
+
+/**
+ * Test program that generates bids/wins/clicks/pixels for the root server to work with.
+ * @author Ben M. Faul
+ *
+ */
+public class ElasticLoader {
+
+	static double LAT = 42.378;
+	static double LON = -71.227;
+	private static double COST = 3.0;
+	
+	private static Random rdm = new Random();
+
+	private static List<GeoStuff> geo = new ArrayList();
+
+     static String HOST = "localhost";
+     static List<String> exchanges = new ArrayList();
+     static {
+    	 exchanges.add("nexage");
+    	 exchanges.add("kadam");
+    	 exchanges.add("citenko");
+    	 exchanges.add("fyber");
+     }
+	//static String HOST = "btsoomrtb";
+	// static String HOST = "54.175.237.122";
+	// static String HOST = "root.com";
+	private static String winnah = "__DOMAIN__/__TYPE__/__EXCHANGE__/__PRICE__/__LAT__/__LON__/__ADID__/__CRID__/__BIDID__";
+
+	private static String pixel = "callback?target=pixel&exchange=__EXCHANGE__&ad_id=__ADID__&creative_id=__CRID__&bid_id=__BIDID__&cost=__COST__&lat=__LAT__&lon=__LON__";
+
+	private static String redirect = "/callback/target=redirect&exchange=__EXCHANGE__&ad_id=__ADID__&creative_id=__CRID__&cost=__COST__/&lat=__LAT__&lon=__LON__?url=http://__HOST__:8080/contact.html";
+	
+	private static boolean COUNT_MODE = false;							// set false to replay a file
+
+	public static void main(String[] args) throws Exception {		
+		
+		BufferedReader br = null;
+		int percentWin = 80;
+		int pixelPercent = 90;
+		int clickPercent 

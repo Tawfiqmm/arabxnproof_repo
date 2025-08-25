@@ -1,0 +1,59 @@
+{
+  "GDPR_MODE": "$GDPR_MODE",
+  "hazelcast": {
+  	"mapstoredriver": "org.postgresql.Driver",
+  	"mapstorejdbc": "$JDBC",
+  	"backupCount": "$BACKUPS"
+  },
+  "cx": {
+  	"sql": {
+  		"jdbcdriver": "org.postgresql.Driver",
+  		"login": "$JDBC",
+  		"Xlogin": "jdbc:postgresql://127.0.0.1/root?user=postgres&password=postgres"
+  	},
+  	"elk": {
+    	"XsimFile": "simdata/debug.sim",
+    	"elastic_host": "$ELASTIC_HOST",
+    	"elastic_ssl_enabled": "$ELASTIC_SSL_ENABLED",
+    	"elastic_port": "$ELASTIC_PORT",
+    	"elastic_user": "$ELASTIC_USER",
+    	"elastic_password": "$ELASTIC_PASSWORD",
+    	"elastic_ca_path": "$ELASTIC_CA_PATH"
+    },
+    "px": "3300",
+  	"region": "US"
+  },
+  "NOfraud" : {
+    "type" : "forensiq",
+    "threshhold" : 0,
+    "ck" : "none",
+    "endpoint" : "",
+    "bidOnError" : false,
+    "db" : "local/GeoIP2-ISP.mmdb",
+    "watchlist" : [ "Hetzner", "Amazon web services", "Linode", "Digital Ocean", "Vultr" ]
+  },
+  "app" : {
+    "concurrency" : "1",
+    "systemMacros": {
+    	"{rtb_pixel}": "<img src='{pixel_url}/exchange={exchange}/ad_id={ad_id}/creative_id={creative_id}/price=${AUCTION_PRICE}/bid_id={bid_id}/ip={ip}/site_domain={site_domain}/lat={lat}/lon={lon}' height=1 width=1 style='display:none;'/>",
+    	"{rtb_click}": "<a href='$EXTERNAL/redirect?url=_REDIRECT_URL_?EXCHANGE={exchange}&EXTERNAL=$EXTERNAL&AD_ID={ad_id}&CREATIVE_ID={creative_id}&BID_ID={bid_id}' target='_blank' rel='noopener'>",
+    	"{/rtb_click}": "</a>"
+ 
+    },
+    "deadmanswitch":"accountingsystem",
+    "threads": "128",
+    "trace": "$TRACE",
+    "stopped" : false,
+    "ttl" : 300,
+    "NOdemodb": "$DEMODB",
+    "pixel-tracking-url" : "$EXTERNAL/pixel",
+    "clickurl" : "$EXTERNAL/click",
+    "winurl" : "$EXTERNAL/rtb/win",
+    "redirect-url" : "$EXTERNAL/redirect",
+    "vasturl" : "$EXTERNAL/vast",
+    "eventurl" : "$EXTERNAL/track",
+    "postbackurl" : "$EXTERNAL/postback",
+    "adminPort" : "0",
+    "port": "$PORT",
+    "adminSSL" : false,
+    "password" : "startrekisb

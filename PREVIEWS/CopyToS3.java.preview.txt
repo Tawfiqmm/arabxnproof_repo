@@ -1,0 +1,53 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.File;
+import com.amazonaws.AmazonClientException;
+import com.amazonaws.AmazonServiceException;
+import com.amazonaws.ClientConfiguration;
+import com.amazonaws.auth.AWSCredentials;
+import com.amazonaws.auth.AWSStaticCredentialsProvider;
+import com.amazonaws.auth.BasicAWSCredentials;
+import com.amazonaws.client.builder.AwsClientBuilder;
+import com.amazonaws.regions.Regions;
+import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.AmazonS3ClientBuilder;
+import com.amazonaws.services.s3.model.CreateBucketRequest;
+import com.amazonaws.services.s3.model.GetBucketLocationRequest;
+import com.amazonaws.services.s3.model.ObjectMetadata;
+import com.amazonaws.services.s3.model.PutObjectRequest;
+
+public class CopyToS3 {
+    public static void main(String[] args) throws Exception {
+    	execute(args[0]); 
+    	
+    	/*"endpoint=http://localhost:9000"
+    			+"&aws_access_key=AKIAIOSFODNN7EXAMPLE"
+    			+"&aws_secret_key=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+    			+"&bucket=cidr"
+    			+"&filename=data/METHBOT.txt"
+    			+"&key=METHBOT.txt");*/
+    } 
+    
+    public static void execute(String address) throws Exception {
+        String parts[] = address.split("&");
+        String aws_access_key = null;
+        String aws_secret_key = null;
+        String region = null;
+        String bucket = null;
+        String fileName = null;
+        String key = null;
+        String endpoint = null;
+        for (int i = 0; i < parts.length; i++) {
+            String t[] = parts[i].trim().split("=");
+            if (t.length != 2) {
+                throw new Exception("Not a proper parameter (a=b) " + parts[i]);
+            }
+            t[0] = t[0].trim();
+            t[1] = t[1].trim();
+            switch (t[0]) {
+                case "aws_access_key":
+                    aws_access_key = t[1];
+                    break;
+                case "aws_secret_key":
+                    aws_secret_key = t[1];
+                 

@@ -1,0 +1,399 @@
+{
+  "GDPR_MODE": "$GDPR_MODE",
+  "hazelcast": {
+  	"mapstoredriver": "org.postgresql.Driver",
+  	"mapstorejdbc": "$JDBC",
+  	"backupCount": "$BACKUPS"
+  },
+  "cx": {
+  	"sql": {
+  		"jdbcdriver": "org.postgresql.Driver",
+  		"login": "$JDBC",
+  		"Xlogin": "jdbc:postgresql://127.0.0.1/root?user=postgres&password=postgres"
+  	},
+  	"elk": {
+    	"XsimFile": "simdata/debug.sim",
+    	"elastic_host": "$ELASTIC_HOST",
+    	"elastic_ssl_enabled": "$ELASTIC_SSL_ENABLED",
+    	"elastic_port": "$ELASTIC_PORT",
+    	"elastic_user": "$ELASTIC_USER",
+    	"elastic_password": "$ELASTIC_PASSWORD",
+    	"elastic_ca_path": "$ELASTIC_CA_PATH"
+    },
+    "px": "3300",
+  	"region": "US"
+  },
+  "NOfraud" : {
+    "type" : "forensiq",
+    "threshhold" : 0,
+    "ck" : "none",
+    "endpoint" : "",
+    "bidOnError" : false,
+    "db" : "local/GeoIP2-ISP.mmdb",
+    "watchlist" : [ "Hetzner", "Amazon web services", "Linode", "Digital Ocean", "Vultr" ]
+  },
+  "app" : {
+    "concurrency" : "1",
+    "systemMacros": {
+    	"{rtb_pixel}": "<img src='{pixel_url}/exchange={exchange}/ad_id={ad_id}/creative_id={creative_id}/price=${AUCTION_PRICE}/bid_id={bid_id}/ip={ip}/site_domain={site_domain}/lat={lat}/lon={lon}' height=1 width=1 style='display:none;'/>",
+    	"{rtb_click}": "<a href='$EXTERNAL/redirect?url=_REDIRECT_URL_?EXCHANGE={exchange}&EXTERNAL=$EXTERNAL&AD_ID={ad_id}&CREATIVE_ID={creative_id}&BID_ID={bid_id}' target='_blank' rel='noopener'>",
+    	"{/rtb_click}": "</a>"
+ 
+    },
+    "deadmanswitch":"accountingsystem",
+    "threads": "128",
+    "trace": "$TRACE",
+    "stopped" : false,
+    "ttl" : 300,
+    "NOdemodb": "$DEMODB",
+    "pixel-tracking-url" : "$EXTERNAL/pixel",
+    "clickurl" : "$EXTERNAL/click",
+    "winurl" : "$EXTERNAL/rtb/win",
+    "redirect-url" : "$EXTERNAL/redirect",
+    "vasturl" : "$EXTERNAL/vast",
+    "eventurl" : "$EXTERNAL/track",
+    "postbackurl" : "$EXTERNAL/postback",
+    "adminPort" : "0",
+    "port": "$PORT",
+    "adminSSL" : false,
+    "password" : "startrekisbetterthanstarwars",
+    "tokenTimeout": 30,
+    "verbosity" : {
+      "level" : -3,
+      "nobid-reason" : "$NOBIDREASON"
+    },
+    "geotags" : {
+      "states" : "",
+      "zipcodes" : ""
+    },
+
+    "pubsub" : {
+      "bidchannel" : "kafka://[$BROKERLIST]&topic=bids",
+      "winchannel" : "kafka://[$BROKERLIST]&topic=wins",
+      "requests" : "kafka://[$BROKERLIST]&topic=requests",
+      "clicks" : "kafka://[$BROKERLIST]&topic=clicks",
+      "pixels" : "kafka://[$BROKERLIST]&topic=pixels",
+      "videoevents": "kafka://[$BROKERLIST]&topic=videoevents",
+	  "postbackevents": "kafka://[$BROKERLIST]&topic=postbackevents",
+      "status" : "kafka://[$BROKERLIST]&topic=status",
+      "reasons" : "kafka://[$BROKERLIST]&topic=reasons",
+
+      "requeststrategy" : "100"
+    },
+
+    "template" : {
+      "default" : "{creative_forward_url}",
+      "exchange" : {
+        "adx" : "<a href='$BID:8080/rtb/win/{pub_id}/%%WINNING_PRICE%%/{lat}/{lon}/{ad_id}/{creative_id}/{bid_id}'}'></a><a href='%%CLICK_URL_UNESC%%{redirect_url}></a>{creative_forward_url}",
+        "mopub" : "<a href='mopub template here' </a>",
+        "mobclix" : "<a href='mobclix template here' </a>",
+        "nexage" : "{creative_forward_url}",
+        "atomx" : "{creative_forward_url}",
+        "bidswitch" : "{creative_forward_url}",
+        "adventurefeeds" : "{creative_forward_url}",
+        "gotham" : "{creative_forward_url}",
+        "epomx" : "{creative_forward_url}",
+        "citenko" : "{creative_forward_url}",
+        "kadam" : "{creative_forward_url}",
+        "taggify" : "{creative_forward_url}",
+        "cappture" : "cappture/{creative_forward_url}",
+        "republer" : "{creative_forward_url}",
+        "admedia" : "{creative_forward_url}",
+        "ssphwy" : "{creative_forward_url}",
+        "privatex" : "<a href='{redirect_url}/{pub}/{ad_id}/{creative_id}/${AUCTION_PRICE}/{lat}/{lon}?url={creative_forward_url}'><img src='{pixel_url}/{pub}/{ad_id}/{bid_id}/{creative_id}/${AUCTION_PRICE}/{lat}/{lon}' height='1' width='1'><img src='{creative_image_url}' height='{creative_ad_height}' width='{creative_ad_width}'></a>",
+        "smaato" : "richMediaBeacon='%%smaato_ct_url%%'; script='{creative_forward_url}'; clickurl='{redirect_url}/exchange={pub}/{ad_id}/creative_id={creative_id}/price=${AUCTION_PRICE}/lat={lat}/lon={lon}/bid_id={bid_id}?url={creative_forward_url}'; imageurl='{creative_image_url}'; pixelurl='{pixel_url}/exchange={pub}/ad_id={ad_id}/creative_id={creative_id}/{bid_id}/price=${AUCTION_PRICE}/lat={lat}/lon={lon}/bid_id={bid_id}';",
+        "smaato-builtin" : "{creative_forward_url}",
+        "pubmatic" : "{creative_forward_url}"
+      }
+    },
+    "campaigns" : [ "" ]
+  },
+  "NOssl" : {
+    "setKeyStorePath" : "data/keystore.jks",
+    "setKeyStorePassword" : "password",
+    "setKeyManagerPassword" : "password"
+  },
+  "seats" : [ {
+    "name" : "google",
+    "id" : "google-id",
+    "bid" : "/rtx/qps/google=q.x.rtx.ix.google.OpenRTB",
+    "extension" : {
+      "e_key" : "$GOOGLE_EKEY",
+      "i_key" : "$GOOGLE_IKEY"
+    }
+  }, {
+    "name" : "openx",
+    "id" : "openx-id",
+    "bid" : "/rtx/qps/openx=q.x.rtx.ix.openx.OpenX",
+    "extension" : {
+      "e_key" : "$OPENX_EKEY",
+      "i_key" : "$OPENX_IKEY"
+    }
+  }, {
+    "name" : "appnexus",
+    "id" : "test-appnexus-id",
+    "bid" : "/rtx/qps/appnexus=q.x.rtx.ix.appnexus.Appnexus"
+  }, {
+    "name" : "adx",
+    "id" : "adx-seat-id",
+    "bid" : "/rtx/qps/adx=q.x.rtx.ix.adx.DoubleClick",
+    "extension" : {
+      "e_key" : "$ADX_EKEY",
+      "i_key" : "$ADX_IKEY"
+    }
+  }, {
+    "name" : "c1xus",
+    "id" : "c1xus",
+    "bid" : "/rtx/qps/c1xus=q.x.rtx.ix.C1XUS&usesPiggyBackWins"
+  }, {
+    "name" : "stroer",
+    "id" : "stroer-id",
+    "bid" : "/rtx/qps/stroer=q.x.rtx.ix.Stroer"
+  }, {
+    "name" : "waardx",
+    "id" : "waardx-id",
+    "bid" : "/rtx/qps/waardx=q.x.rtx.ix.Generic&!usesEncodedAdm"
+  }, {
+    "name" : "index",
+    "id" : "index-id",
+    "bid" : "/rtx/qps/index=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "intango",
+    "id" : "intango-id",
+    "bid" : "/rtx/qps/intango=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "openssp",
+    "id" : "openssp-id",
+    "bid" : "/rtx/qps/openssp=q.x.rtx.ix.Generic"
+  },
+
+{
+    "name" : "yieldlab",
+    "id" : "yieldlab-id",
+    "bid" : "/rtx/qps/yieldlab=q.x.rtx.ix.Generic"
+  },
+
+{
+    "name" : "prebid",
+    "id" : "prebid-id",
+    "bid" : "/rtx/qps/prebid=q.x.rtx.ix.Generic"
+  },
+   {
+    "name" : "bidscube",
+    "id" : "bidscube-id",
+    "bid" : "/rtx/qps/bidscube=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "bidscubebanner",
+    "id" : "bidscubebanner-id",
+    "bid" : "/rtx/qps/bidscubebanner=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "bidscubevideo",
+    "id" : "bidscubevideo-id",
+    "bid" : "/rtx/qps/bidscubevideo=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "bidscubeaudio",
+    "id" : "bidscubeaudio-id",
+    "bid" : "/rtx/qps/bidscubeaudio=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "bidscubenative",
+    "id" : "bidscubenative-id",
+    "bid" : "/rtx/qps/bidscubenative=q.x.rtx.ix.Generic"
+  }, 
+  {
+    "name" : "decenterads",
+    "id" : "decenterads-id",
+    "bid" : "/rtx/qps/decenterads=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "decenteradsbanner",
+    "id" : "decenteradsbanner-id",
+    "bid" : "/rtx/qps/decenteradsbanner=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "decenteradsvideo",
+    "id" : "decenteradsvideo-id",
+    "bid" : "/rtx/qps/decenteradsvideo=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "decenteradsaudio",
+    "id" : "decenteradsaudio-id",
+    "bid" : "/rtx/qps/decenteradsaudio=q.x.rtx.ix.Generic"
+  },
+  
+  {
+    "name" : "decenteradsnative",
+    "id" : "decenteradsnative-id",
+    "bid" : "/rtx/qps/decenteradsnative=q.x.rtx.ix.Generic"
+  },
+  
+  
+{
+    "name" : "catapultx",
+    "id" : "catapultx-id",
+    "bid" : "/rtx/qps/prebid=q.x.rtx.ix.Generic"
+  },  
+
+{
+    "name" : "iqdigital",
+    "id" : "iqdigital-id",
+    "bid" : "/rtx/qps/iqdigital=q.x.rtx.ix.Generic"
+  },
+
+
+
+  {
+    "name" : "vdopia",
+    "id" : "vdopia-id",
+    "bid" : "/rtx/qps/vdopia=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "vertamedia",
+    "id" : "vertamedia-id",
+    "bid" : "/rtx/qps/vertamedia=q.x.rtx.ix.Generic&!usesEncodedAdm&usesPiggyBackWins"
+  }, {
+    "name" : "ventuno",
+    "id" : "ventuno-id",
+    "bid" : "/rtx/qps/ventuno=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "medianexusnetwork",
+    "id" : "mnn-id",
+    "bid" : "/rtx/qps/medianexusnetwork=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "wideorbit",
+    "id" : "wideorbit-id",
+    "bid" : "/rtx/qps/wideorbit=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "smartadserver",
+    "id" : "smartadserver-id",
+    "bid" : "/rtx/qps/smartadserver=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "c1x",
+    "id" : "c1x",
+    "bid" : "/rtx/qps/c1x=q.x.rtx.ix.C1X&usesPiggyBackWins"
+  }, {
+    "name" : "axonix",
+    "id" : "axonix-id",
+    "bid" : "/rtx/qps/axonix=q.x.rtx.ix.Generic"
+  }, {
+    "name" : "adventurefeeds",
+    "id" : "adventurefeedid",
+    "bid" : "/rtx/qps/adventurefeeds=q.x.rtx.ix.Adventurefeeds"
+  }, {
+    "name" : "adprudence",
+    "id" : "adprudenceid",
+    "bid" : "/rtx/qps/adprudence=q.x.rtx.ix.Adprudence"
+  }, {
+    "name" : "citenko",
+    "id" : "citenkoid",
+    "bid" : "/rtx/qps/citenko=q.x.rtx.ix.Citenko"
+  }, {
+    "name" : "kadam",
+    "id" : "kadamid",
+    "bid" : "/rtx/qps/kadam=q.x.rtx.ix.Kadam"
+  }, {
+    "name" : "gotham",
+    "id" : "gothamid",
+    "bid" : "/rtx/qps/gotham=q.x.rtx.ix.Gotham"
+  }, {
+    "name" : "atomx",
+    "id" : "atomxseatid",
+    "bid" : "/rtx/qps/atomx=q.x.rtx.ix.Atomx"
+  }, {
+    "name" : "smartyads",
+    "id" : "smartypants",
+    "bid" : "/rtx/qps/smartyads=q.x.rtx.ix.Smartyads"
+  }, {
+    "name" : "nexage",
+    "id" : "99999999",
+    "bid" : "/rtx/qps/nexage=q.x.rtx.ix.Generic&!usesEncodedAdm"
+  }, {
+    "name" : "privatex",
+    "id" : "5555555",
+    "bid" : "/rtx/qps/privatex=q.x.rtx.ix.Privatex"
+  }, {
+    "name" : "fyber",
+    "id" : "seat1",
+    "bid" : "/rtx/qps/fyber=q.x.rtx.ix.Fyber"
+  }, {
+    "name" : "smaato-builtin",
+    "id" : "seat1",
+    "bid" : "/rtx/qps/smaato-builtin=q.x.rtx.ix.Smaato&!usesEncodedAdm"
+  }, {
+    "name" : "smaato",
+    "id" : "seat1",
+    "bid" : "/rtx/qps/smaato=q.x.rtx.ix.Smaato&!usesEncodedAdm"
+  }, {
+    "name" : "epomx",
+    "id" : "seat1",
+    "bid" : "/rtx/qps/epomx=q.x.rtx.ix.Epomx"
+  }, {
+    "name" : "cappture",
+    "id" : "capptureseatid",
+    "bid" : "/rtx/qps/cappture=q.x.rtx.ix.Cappture"
+  }, {
+    "name" : "taggify",
+    "id" : "taggifyid",
+    "bid" : "/rtx/qps/taggify=q.x.rtx.ix.Taggify"
+  }, {
+    "name" : "republer",
+    "id" : "republerid",
+    "bid" : "/rtx/qps/republer=q.x.rtx.ix.Republer"
+  }, {
+    "name" : "admedia",
+    "id" : "admediaid",
+    "bid" : "/rtx/qps/admedia=q.x.rtx.ix.AdMedia"
+  }, {
+    "name" : "ssphwy",
+    "id" : "ssphwyid",
+    "bid" : "/rtx/qps/ssphwy=q.x.rtx.ix.SSPHwy"
+  }, {
+    "name" : "pubmatic",
+    "id" : "pubmaticid",
+    "bid" : "/rtx/qps/pubmatic=q.x.rtx.ix.Pubmatic"
+  }, {
+    "name" : "xapads",
+    "id" : "xapads-id",
+    "bid" : "/rtx/qps/xapads=q.x.rtx.ix.Generic&!usesEncodedAdm"
+  }, {
+    "name" : "admedia",
+    "id" : "admedia-id",
+    "bid" : "/rtx/qps/admedia=q.x.rtx.ix.Generic&!usesEncodedAdm"
+  },{
+    "name" : "bidswitch",
+    "id" : "$BIDSWITCH_ID",
+    "bid" : "/rtx/qps/bidswitch=q.x.rtx.ix.bidswitch.Bidswitch&!usesEncodedAdm"
+  }],
+  "lists" : [ {
+    "s3" : "root-big-data/geo/adxgeo.csv",
+    "lazyload": true,
+    "name" : "@ISO2-3",
+    "type" : "ISO2"
+  }, {
+    "s3" : "root-big-data/cidr/METHBOT.txt",
+    "name" : "@CIDR",
+    "type" : "CIDR"
+  }, {
+    "s3" : "root-big-data/geo/adxgeo.csv",
+    "name" : "@ADXGEO",
+    "type" : "ADXGEOCODES"
+  }, {
+    "s3" : "root-big-data/geo/zip_codes_states.csv",
+    "name" : "@ZIPCODES",
+    "type" : "LOOKINGGLASS"
+  },{
+    "s3" : "root-big-data/bloom/audience1/test-audience.txt",
+    "name" : "@AUDIENCE1",
+    "type" : "BLOOM",
+    "size": 6
+  }]
+}

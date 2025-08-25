@@ -1,0 +1,72 @@
+package q.x.px;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
+import q.x.cx.CxCF;
+import q.x.rtx.nx.cache.shared.TokenData;
+
+public class UserRecord {
+	public int id;
+	public String customer_id;
+	public String sub_id;
+	public String username;
+	public String password;
+	public String company;
+	public String email;
+	public String telephone;
+	public String firstname;
+	public String lastname;
+	public String address;
+	public String citystate;
+	public String country;
+	public String postalcode;
+	public String about;
+	public String picture;
+	public String title;
+	public String description;
+	public UserRecord(){}
+	public UserRecord(TokenData td)  throws Exception {
+		Connection conn =  CxCF.getInstance().getConnection();
+		String sql = "select * from users where username=? and customer_id=?";
+		PreparedStatement p = conn.prepareStatement(sql);
+		p.setString(1, td.username);
+		p.setString(2,  td.customer);
+		ResultSet rs = p.executeQuery();
+		
+		if (!rs.next()) {
+			throw new Exception("No such user record");
+		}
+		id = rs.getInt("id");
+		customer_id = rs.getString("customer_id");
+		sub_id = rs.getString("sub_id");
+		username = rs.getString("username");
+		password = rs.getString("password");
+		company = rs.getString("company");
+		email = rs.getString("email");
+		telephone = rs.getString("telephone");
+		firstname = rs.getString("firstname");
+		lastname = rs.getString("lastname");
+		address = rs.getString("address");
+		citystate = rs.getString("citystate");
+		country = rs.getString("country");
+		postalcode = rs.getString("postalcode");
+		about = rs.getString("about");
+		picture = rs.getString("picture");
+		title = rs.getString("title");
+		description = rs.getString("description");
+		
+	}
+	
+	public void toSql() throws Exception {
+		if (id == 0)
+			doNew();
+		else
+			doUpdate();
+	}
+	
+	void doNew() throws Exception {
+		Connection conn =  CxCF.getInstance().getConnec

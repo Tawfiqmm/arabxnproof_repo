@@ -1,0 +1,76 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class SearchableIpList {
+
+	public static List<Long> in = new ArrayList<Long>();
+	public static List<Long> out = new ArrayList<Long>();
+
+	public static Map<String, SearchableIpList> symbols = new HashMap<String, SearchableIpList>();
+	List<Range> list = new ArrayList<Range>();
+	int high;
+
+	public static boolean searchTable(String key, String ip) {
+		SearchableIpList x = SearchableIpList.symbols.get(key);
+		if (x == null)
+			return false;
+		return x.search(ip);
+	}
+
+	public static boolean searchTable(String key, long ip) {
+		SearchableIpList x = SearchableIpList.symbols.get(key);
+		if (x == null)
+			return false;
+		return x.search(ip);
+	}
+
+	public static void main(String args[]) throws Exception {
+		SearchableIpList sr = new SearchableIpList("ISP", "/home/ben/Downloads/ISP.txt");
+
+		for (int i = 0; i < in.size(); i++) {
+			String ip = longToIp(in.get(i));
+			long now = System.nanoTime();
+			boolean x = sr.binarySearch(in.get(i));
+			now = System.nanoTime() - now;
+			now /= 1000;
+			System.out.println(ip + " " + x + " " + now + " micro seconds");
+		}
+		// 203.180.58.167-203.180.58.187
+		// 203.212.37.105-203.212.37.125
+	}
+
+	public SearchableIpList(String name, String file) throws Exception {
+		BufferedReader br = new BufferedReader(new FileReader(file));
+		long x = 0, k = 0;
+		long old = 0;
+		String[] parts = null;
+		String oldpart = null;
+		for (String line; (line = br.readLine()) != null;) {
+			long start = 0;
+			long end = 0;
+			parts = line.split("-");
+			if (parts[0].length() > 0) {
+
+				start = ipToLong(parts[0]);
+				String test = longToIp(start);
+				long xx = ipToLong(test);
+
+				end = ipToLong(parts[1]);
+
+				if (k % 1000 == 0 && in.size() < 10) {
+					in.add((long)1);
+				}
+
+				Range r = new Range(start, end);
+				list.add(r);
+			}
+			
+			k++;
+		}
+		high = list.siz

@@ -1,0 +1,63 @@
+package q.x.rtx.format.text.json.openrtb.v25;
+
+import q.x.rtx.qps.Controller;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.RecordedBid;
+import q.x.rtx.ix.adx.AdxBidRequest;
+import q.x.rtx.ix.adx.AdxWinObject;
+import q.x.rtx.ix.google.GoogleWinObject;
+import q.x.rtx.ix.google.OpenRTB;
+import q.x.rtx.ix.openx.OpenX;
+import q.x.rtx.nx.cache.shared.AccountingCache;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.apache.commons.lang.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.net.URLDecoder;
+import java.util.Map;
+
+public class WinObject {
+
+	static final Logger logger = LoggerFactory.getLogger(WinObject.class);
+	/** URL decoder used with digesting encoded url fields */
+	transient static ObjectMapper mapper = new ObjectMapper();
+
+	public String hash, cost, lat, lon, adId, pubId, image, forward, price, cridId, adm, adtype, domain, bidtype;
+	
+	/** The region field, may be added by cx, but if not using cx, will be null */
+	public String region;
+	/** The time the record was written */
+	public long timestamp;
+	/** The instance where this originated from */
+	public String origin = RTxCF.instanceName;
+	// The type field, used in logging
+	public String type = "wins";
+
+	public WinObject() {
+
+	}
+
+	public WinObject(String hash, String cost, String lat, String lon, String adId, String crid, String pubId,
+			String image, String forward, String price, String adm, String adtype, String domain, String bidType) {
+		this.hash = hash;
+		this.cost = cost;
+		this.lat = lat;
+		this.lon = lon;
+		this.adId = adId;
+		this.cridId = crid;
+		this.pubId = pubId;
+		this.image = image;
+		this.forward = forward;
+		this.price = price;
+		this.adtype = adtype;
+		this.domain = domain;
+		this.bidtype = bidType;
+		if (adm == null)
+			this.adm = "";
+		else
+			this.adm = adm;
+		this.adtype = adtype;
+		this.timestamp = System

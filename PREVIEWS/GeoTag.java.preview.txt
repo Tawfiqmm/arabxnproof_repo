@@ -1,0 +1,76 @@
+package q.x.rtx.filter.geo;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class GeoTag {
+	public final double ERADIUS = 6371;
+	public final double PI = 3.14159;
+	Map<String, List<Solution>> table = new HashMap();
+	Map<Integer, List<String>> zipStates = new HashMap();
+	public GeoTag(){}
+	public void initTags(String zipState, String datafile) throws Exception {
+		if (zipState == null || zipState.length() == 0)return;
+		if (datafile == null || datafile.length() == 0)return;
+		loadZipMap(zipState);
+		loadDatabase(datafile);
+	}
+	public void loadDatabase(String path) throws Exception {
+		double a, b;
+		int i = 0, c = 0;
+		String key = null, sa = null;
+		double nkey = 0;
+		byte[] encoded = Files.readAllBytes(Paths.get(path));
+		String str = Charset.defaultCharset().decode(ByteBuffer.wrap(encoded))
+				.toString();
+		String lines[] = str.split("\n");
+		for (String myline : lines) {
+			String items[] = myline.split(",");
+			sa = items[0];
+			c = Integer.parseInt(sa);
+			a = Double.parseDouble(items[1]);
+			nkey = a;
+			a /= PI / 180;
+			b = Double.parseDouble(items[2]);
+			double lonb = b;
+			b *= PI / 180;
+
+			key = makeKey(nkey);
+			List<Solution> s = table.get(key);
+			if (s == null) {
+				s = new ArrayList<Solution>();
+				table.put(key, s);
+			}
+			Solution sol = new Solution();
+			sol.code = c;
+			sol.lon = lonb;
+			List<String> v = zipStates.get(c);
+			int j = 0;
+			if (v != null) {
+				for (String what : v) {
+					if (j == 3)
+						sol.city = what;
+					if (j == 4)
+						sol.state = what;
+					if (j == 5)
+						sol.county = what;
+					j++;
+				}
+			}
+			s.add(sol);
+		}
+	}
+	public void loadZipMap(String path) throws Exception {
+	     String line, csvItem, sa;
+	     double a, b;
+	     int i = 0;
+		String items[];
+		List<String> list = null;;
+
+		double nkey = 0;
+		byte[] encoded = Files.readAllB

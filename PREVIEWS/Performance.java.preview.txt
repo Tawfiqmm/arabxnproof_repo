@@ -1,0 +1,71 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.InputStreamReader;
+import com.sun.management.*;
+import java.lang.management.ManagementFactory;
+import java.lang.management.OperatingSystemMXBean;
+import java.lang.management.ThreadMXBean;
+import java.lang.ref.WeakReference;
+import java.math.RoundingMode;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Locale;
+
+public class Performance {
+	/** Megabytes */
+	static long mb = 1024 * 1024;
+	/** Roundoff format */
+	static DecimalFormat formatter = new DecimalFormat("###.###", DecimalFormatSymbols.getInstance(Locale.ENGLISH));
+
+	/** Set the formatting mode as round down */
+	static {
+		formatter.setRoundingMode(RoundingMode.DOWN);
+	}
+	
+	public static void main(String []args) throws Exception {
+		System.out.println("Cores: " + getCores());
+		System.out.println("Memory: " + getMemoryUsed());
+	}
+
+	/**
+	 * 
+	 * Get CPU performance as a String, adjusted by cores
+	 * 
+	 * @return String. Returns a cpu percentage string
+	 */
+	public static String getCpuPerfAsString() {
+		OperatingSystemMXBean mx = java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+		int cores = Runtime.getRuntime().availableProcessors();
+		double d = mx.getSystemLoadAverage() * 100 / cores;
+        return formatter.format(d);
+	}
+
+	/**
+	 * Returns the number of cores
+	 * 
+	 * @return int. Returns the number of cores.
+	 */
+	public static int getCores() {
+		return Runtime.getRuntime().availableProcessors();
+	}
+
+	/**
+	 * Returns the number of threads.
+	 * 
+	 * @return int. The number of threads in this process
+	 */
+	public static int getThreadCount() {
+		ThreadMXBean threadMXBean = java.lang.management.ManagementFactory.getThreadMXBean();
+		return threadMXBean.getThreadCount();
+
+	}
+
+	/**
+	 * Get the percentage of free disk

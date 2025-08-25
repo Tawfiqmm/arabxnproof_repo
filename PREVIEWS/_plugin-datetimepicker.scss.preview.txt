@@ -1,0 +1,79 @@
+.sr-only,
+.bootstrap-datetimepicker-widget .btn[data-action="incrementHours"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="incrementMinutes"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="decrementHours"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="decrementMinutes"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="showHours"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="showMinutes"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="togglePeriod"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="clear"]::after,
+.bootstrap-datetimepicker-widget .btn[data-action="today"]::after,
+.bootstrap-datetimepicker-widget .picker-switch::after,
+.bootstrap-datetimepicker-widget table th.prev::after,
+.bootstrap-datetimepicker-widget table th.next::after {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.bootstrap-datetimepicker-widget {
+  list-style: none;
+}
+.bootstrap-datetimepicker-widget a .btn:hover {
+  background-color: transparent;
+}
+.bootstrap-datetimepicker-widget.dropdown-menu {
+  padding: 8px 6px;
+  width: 254px;
+  max-width: 254px;
+
+  .tim-icons{
+      opacity: 1;
+  }
+
+  .picker-switch {
+    .table-condensed {
+      &:hover {
+        background: #eee;
+        border-radius: 3px;
+      }
+    }
+  }
+
+  .timepicker-picker {
+    .table-condensed {
+      margin-top: 10px;
+      margin-bottom: 5px;
+
+      .btn[data-action="togglePeriod"]:hover,
+      .separator {
+        color: $dark-gray !important;
+      }
+    }
+  }
+  .table-condensed {
+    .month,
+    .year,
+    .decade {
+      color: $dark-gray;
+
+      &.active {
+        color: $white;
+      }
+    }
+  }
+}
+@include media-breakpoint-up(md){
+  .bootstrap-datetimepicker-widget.dropdown-menu.timepicker-sbs {
+    width: 38em;
+  }
+}
+@include media-breakpoint-up(lg){
+  .bootstrap-datetimepicker-widget.dropdown-menu.timepicker-sbs {
+    width: 38em;
+  }

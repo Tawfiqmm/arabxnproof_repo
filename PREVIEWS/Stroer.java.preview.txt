@@ -1,0 +1,76 @@
+package q.x.rtx.ix;
+
+import java.io.InputStream;
+import java.util.List;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+
+public class Stroer extends BidRequest {
+	
+	public Stroer() {
+		super();
+		parseSpecial();
+	}
+	
+	/**
+	 * Make a Atomx bid request using a String.
+	 * @param in String. The JSON bid request for smartyads
+	 * @throws Exception on JSON errors.
+	 */
+	public Stroer(String  in) throws Exception  {
+		super(in);
+		parseSpecial();
+    }	
+	
+	/**
+	 * Make a Atomx bid request using an input stream.
+	 * @param in InputStream. The contents of a HTTP post.
+	 * @throws Exception on JSON errors.
+	 */
+	public Stroer(InputStream in) throws Exception {
+		super(in);
+		parseSpecial();
+	}
+	
+	/**
+	 * Create a new Atomx Exchange object from this class instance.
+	 * @param in InputStream. The JSON Input.
+	 * @throws Exception on parse errors.
+	 */
+	@Override
+	public Stroer copy(InputStream in) throws Exception  {
+		Stroer copy =  new Stroer(in);
+		copy.usesEncodedAdm = usesEncodedAdm;
+		copy.usesGzipResponse = usesGzipResponse;
+		return copy;
+	}
+	
+	
+	/**
+	 * Process special Atomx stuff, sets the exchange name.
+	 */
+	@Override
+	public boolean parseSpecial() {
+		setExchange( "stroer" );
+		usesEncodedAdm = false;
+		return true;
+	}
+	
+	
+	@Override
+	public BidResponse buildNewBidResponse(Impression imp, Campaign camp, Creative creat, double price, 
+			String dealId,  int xtime) throws Exception {
+		
+		BidResponse response = new BidResponse(this,  imp, camp,  creat,
+				 this.id,  price,  dealId,  xtime);
+		
+		
+		if (creat.extensions == null || creat.extensions.size() == 0)
+			throw new Exception(camp.name + "/"+ creat.impid + " is missing required extensions for Stroer SSP");
+		
+		String avr = creat.extensions.get("avr");
+		String avn = creat.extensions.get("avn");

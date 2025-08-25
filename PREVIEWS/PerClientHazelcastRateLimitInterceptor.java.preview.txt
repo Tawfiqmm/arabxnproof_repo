@@ -1,0 +1,60 @@
+package q.x.rtx.nx.state.tools;
+
+import java.time.Duration;
+
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
+
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
+
+import io.github.bucket4j.Bandwidth;
+import io.github.bucket4j.Bucket;
+import io.github.bucket4j.Bucket4j;
+import io.github.bucket4j.BucketConfiguration;
+import io.github.bucket4j.ConsumptionProbe;
+import io.github.bucket4j.Refill;
+import io.github.bucket4j.grid.ProxyManager;
+import io.github.bucket4j.grid.hazelcast.Hazelcast;
+import org.apache.commons.lang3.tuple.Pair;
+
+/**
+ * A cluster aware singleton class for rate limiting. Current implementation has no way to
+ * delete an api key. Once a rate is established, it is fixed.
+ */
+public enum PerClientHazelcastRateLimitInterceptor  {
+
+    INSTANCE;
+
+    private ProxyManager<String> buckets;
+    private static IMap<String,Pair<Long,Duration>> capacities;
+
+    /**
+     * Create the instance and initialize the proxy manager for the IMap.
+     * @param hzInstance HazelcastInstance. The instance we will use to hazel these limiters.
+     * @return PerClientHazelcastRateLimitInterceptor.
+     */
+    public static PerClientHazelcastRateLimitInterceptor getInstance(HazelcastInstance hzInstance) {
+        if (INSTANCE.buckets == null) {
+            INSTANCE.buckets = Bucket4j.extension(Hazelcast.class)
+                .proxyManagerForMap(hzInstance.getMap("per-client-bucket-map"));
+        	capacities = hzInstance.getMap("capacities");
+        }
+       return  INSTANCE;
+
+    }
+
+    /**
+     * Subsequent instance retriever after initialization.
+     * @return PerClientHazelcastRateLimitInterceptor.
+     */
+    public static PerClientHazelcastRateLimitInterceptor getInstance() {
+        return  INSTANCE;
+    }
+
+
+    /**
+     * Register a key to be rate limited capacity amount per minute count.
+     * @param key String. The key to limit.
+     * @param capacity long. The capacity, eg "5"
+     * @param count long. Rate lim

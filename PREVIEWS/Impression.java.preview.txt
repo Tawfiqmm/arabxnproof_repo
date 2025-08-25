@@ -1,0 +1,70 @@
+package q.x.rtx.format.text.json.openrtb.v25;
+
+import java.util.ArrayList;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.DoubleNode;
+import com.fasterxml.jackson.databind.node.IntNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import q.x.rtx.conf.Deal;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.Data;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.Img;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.NativeVideo;
+import q.x.rtx.format.text.json.openrtb.v25.ads.nativeads.creative.Title;
+
+/**
+ * A class that implements the Impression object.
+ * 
+ * @author Ben M. Faul
+ *
+ */
+public class Impression {
+
+	protected static List<String> keys = new ArrayList<String>();
+
+	/** The compiled list of database values */
+	protected static Map<String, List<String>> mapp = new HashMap<String, List<String>>();
+
+	/**
+	 * The bid request values are mapped into a hashmap for fast lookup by
+	 * campaigns
+	 */
+	public transient Map<String, Object> database = new HashMap<String, Object>();
+
+	/** Root node of the bid request */
+	transient protected JsonNode rootNode;
+
+	/** The root node of the impression */
+	transient protected JsonNode rnode;
+
+	/** Private auction flag */
+	public int privateAuction = 0;
+
+	/** Private and preferred deals */
+	public List<Deal> deals;
+
+	/** Interstitial flag */
+	public Integer instl = 0;
+
+	/** the impression id */
+	private String impid = null;
+
+	/** A video object */
+	public Video video = null;
+	
+	public Audio audio = null;
+
+	/** native ad extension */
+	public transient NativePart nativePart;
+
+	/** The bid floor in this bid request's impression, if present */
+	public Double bidFloor;
+
+	/** Is this a native ad b

@@ -1,0 +1,59 @@
+package q.x.rtx.format.text.json.openrtb.v25;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.net.URLDecoder;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import jakarta.servlet.http.HttpServletResponse;
+import com.fasterxml.jackson.databind.node.*;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.filter.blocks.LookingGlass;
+import q.x.rtx.conf.*;
+import q.x.rtx.ix.adx.AdxBidRequest;
+import q.x.rtx.filter.fraud.FraudLog;
+import q.x.rtx.filter.geo.Solution;
+import q.x.rtx.nx.state.tools.AmalgamatedKey;
+import q.x.rtx.nx.state.tools.DbTools;
+import q.x.rtx.nx.state.tools.GeoPatch;
+import q.x.rtx.nx.state.tools.HexDump;
+import q.x.rtx.nx.state.tools.IsoTwo2Iso3;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class BidRequest {
+	static List<String> REGS_GDPR = new ArrayList();
+	static List<String> USER_CONSENT = new ArrayList();
+	static {
+		REGS_GDPR.add("regs");
+		REGS_GDPR.add("ext");
+		REGS_GDPR.add("gdpr");
+		USER_CONSENT.add("user");
+		USER_CONSENT.add("ext");
+		USER_CONSENT.add("consent");
+	}
+
+	public static final Logger logger = LoggerFactory.getLogger(BidRequest.class);
+
+	private static volatile ExchangeCounts ec = ExchangeCounts.getInstance();
+
+	public transient static final JsonNodeFactory factory = JsonNodeFactory.instance;
+
+	/** The JACKSON objectmapper that will be used by the BidRequest. */
+	public transient ObjectMapper mapper = new ObjectMapper();
+
+	/** The jackson based JSON root node */
+	transient protected JsonNode rootNode = null;
+	/** Indicates this bid request's response uses an encoded adm field */
+	transient public boolean usesEncodedAdm = true;
+	/** indicstes this SSP supports multibid */
+	transient public boolean multibid = false;
+
+	boolea

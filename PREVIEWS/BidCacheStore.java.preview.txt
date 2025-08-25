@@ -1,0 +1,66 @@
+package q.x.rtx.nx.cache.shared;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.hazelcast.map.IMap;
+import com.hazelcast.map.MapStore;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.FrequencyCap;
+import q.x.rtx.conf.RecordedBid;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import static java.lang.String.format;
+
+public class BidCacheStore implements MapStore<String, RecordedBid> {
+	private static ObjectMapper mapper = new ObjectMapper();
+	 static {
+	        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+	        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+	 }
+    private Connection con;
+    private PreparedStatement allKeysStatement;
+    private static volatile BidCacheStore bcs;
+    public static int initialize(IMap<String, RecordedBid> bidCache) {
+    	if (bcs == null)
+    		bcs = new BidCacheStore();
+		var keys = bcs.loadAllKeys();
+		List<String> target = new ArrayList<>();
+		keys.iterator().forEachRemaining(target::add);
+		long now = System.currentTimeMillis();
+		int k = 0;
+		for (String key : target) {
+			RecordedBid b = bcs.load(key);
+			if (b.getEndtime() <= now) {
+				bcs.delete(key);
+			} else {
+				long ttl = now - b.getEndtime();
+				b.setEndtime(now+ttl);
+				ttl /= 1000;
+				bidCache.setAsync(key, b, ttl, TimeUnit.SECONDS);
+				k++;
+			}
+			
+		}
+		return k;
+    }
+    
+    public static void evict(String key) {
+    	if (bcs == null)
+    		bcs = new BidCacheStore();
+    	bcs.delete(key);
+    }
+    
+    public BidCacheStore()  {
+        try {
+
+            con = DriverManager.getConnection(RTxCF.getInstance().map

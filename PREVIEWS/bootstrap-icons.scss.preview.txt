@@ -1,0 +1,63 @@
+$bootstrap-icons-font: "bootstrap-icons" !default;
+$bootstrap-icons-font-dir: "./fonts" !default;
+$bootstrap-icons-font-file: #{$bootstrap-icons-font-dir}/#{$bootstrap-icons-font} !default;
+$bootstrap-icons-font-hash: "24e3eb84d0bcaf83d77f904c78ac1f47" !default;
+$bootstrap-icons-font-src: url("#{$bootstrap-icons-font-file}.woff2?#{$bootstrap-icons-font-hash}") format("woff2"), url("#{$bootstrap-icons-font-file}.woff?#{$bootstrap-icons-font-hash}") format("woff") !default;
+
+@font-face {
+  font-display: block;
+  font-family: $bootstrap-icons-font;
+  src: $bootstrap-icons-font-src;
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  font-family: $bootstrap-icons-font !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+$bootstrap-icons-map: (
+  "123": "\f67f",
+  "alarm-fill": "\f101",
+  "alarm": "\f102",
+  "align-bottom": "\f103",
+  "align-center": "\f104",
+  "align-end": "\f105",
+  "align-middle": "\f106",
+  "align-start": "\f107",
+  "align-top": "\f108",
+  "alt": "\f109",
+  "app-indicator": "\f10a",
+  "app": "\f10b",
+  "archive-fill": "\f10c",
+  "archive": "\f10d",
+  "arrow-90deg-down": "\f10e",
+  "arrow-90deg-left": "\f10f",
+  "arrow-90deg-right": "\f110",
+  "arrow-90deg-up": "\f111",
+  "arrow-bar-down": "\f112",
+  "arrow-bar-left": "\f113",
+  "arrow-bar-right": "\f114",
+  "arrow-bar-up": "\f115",
+  "arrow-clockwise": "\f116",
+  "arrow-counterclockwise": "\f117",
+  "arrow-down-circle-fill": "\f118",
+  "arrow-down-circle": "\f119",
+  "arrow-down-left-circle-fill": "\f11a",
+  "arrow-down-left-circle": "\f11b",
+  "arrow-down-left-square-fill": "\f11c",
+  "arrow-down-left-square": "\f11d",
+  "arrow-down-left": "\f11e",
+  "arrow-down-right-circle-fill": "\f11f",
+  "arrow-down-right-circle": "\f120",
+  "arrow-down-right-square-fill": "\f121",
+  "a

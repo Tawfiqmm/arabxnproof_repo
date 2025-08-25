@@ -1,0 +1,60 @@
+package q.x.rtx.nx.state.tools;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Object that defines all the IAB categories (and their sub-categories)
+ * @author Ben M, Faul
+ *
+ */
+public class IABCategories {
+	public static final Map<String,String> map = new HashMap<String,String>();
+	static {
+		map.put("IAB1", "Arts & Entertainment");
+		map.put("IAB1-1", "Books & Literature");
+		map.put("IAB1-2", "Celebrity Fan/Gossip");
+		map.put("IAB1-3", "Fine Art");
+		map.put("IAB1-4", "Humor");
+		map.put("IAB1-5", "Movies");
+		map.put("IAB1-6", "Music");
+		map.put("IAB1-7", "Television");
+		map.put("IAB2", "Automotive");
+		map.put("IAB2-1", "Auto Parts");
+		map.put("IAB2-2", "Auto Repair");
+		map.put("IAB2-3", "Buying/Selling Cars");
+		map.put("IAB2-4", "Car Culture");
+		map.put("IAB2-5", "Certified Pre-Owned");
+		map.put("IAB2-6", "Convertible");
+		map.put("IAB2-7", "Coupe");
+		map.put("IAB2-8", "Crossover");
+		map.put("IAB2-9", "Diesel");
+		map.put("IAB2-10", "Electric Vehicle");
+		map.put("IAB2-11", "Hatchback");
+		map.put("IAB2-12", "Hybrid");
+		map.put("IAB2-13", "Luxury");
+		map.put("IAB2-14", "MiniVan");
+		map.put("IAB2-15", "Mororcycles");
+		map.put("IAB2-16", "Off-Road Vehicles");
+		map.put("IAB2-17", "Performance Vehicles");
+		map.put("IAB2-18", "Pickup");
+		map.put("IAB2-19", "Road-Side Assistance");
+		map.put("IAB2-20", "Sedan");
+		map.put("IAB2-21", "Trucks & Accessories");
+		map.put("IAB2-22", "Vintage Cars");
+		map.put("IAB2-23", "Wagon");
+		map.put("IAB3", "Business");
+		map.put("IAB3-1", "Advertising");
+		map.put("IAB3-2", "Agriculture");
+		map.put("IAB3-3", "Biotech/Biomedical");
+		map.put("IAB3-4", "Business Software");
+		map.put("IAB3-5", "Construction");
+		map.put("IAB3-6", "Forestry");
+		map.put("IAB3-7", "Government");
+		map.put("IAB3-8", "Green Solutions");
+		map.put("IAB3-9", "Human Resources");
+		map.put("IAB3-10", "Logistics");
+		map.put("IAB3-11", "Marketing");
+		map.put("IAB3-12", "Metals");

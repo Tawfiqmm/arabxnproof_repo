@@ -1,0 +1,52 @@
+package q.x.cx;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import q.x.rtx.conf.Campaign;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class CBW implements Runnable{
+	static final Logger l = LoggerFactory.getLogger(CBW.class);
+	private JsonNode jnode;
+	private String msg;
+	private String campaign;
+	private Campaign c;
+	public CBW(JsonNode jnode){this.jnode = jnode;campaign = jnode.get("id").asText();}
+	public CBW(Campaign c){campaign = "" +  c.id;this.c = c;}
+	@Override
+	public void run(){
+		msg = "No change required for campaign: " + campaign;
+		try {
+			ObjectNode node = (ObjectNode) jnode;
+			Campaign check = Cx.getInstance().gkc(campaign);
+			if(c == null){c = new Campaign(node);}
+			c.runUsingElk();
+			if (c.isActive() && c.isRunnable()) Cx.getInstance().shadow.add(c);
+			else Cx.getInstance().shadow.remove(c);
+			if (check == null) {
+				if (c.isRunnable() && c.isActive()) {
+					l.info("New campaign {} going active", campaign);
+					msg = "New campaign going active: " + campaign;
+					Cx.getInstance().shadow.add(c);
+					Cx.signaler.addString("load " + c.id);
+					return;
+				} else {l.info("New campaign {} is not going active, reason: {}", campaign, c.report());}
+			} else {
+				if (c.isRunnable() && c.isActive()) {
+					Cx.getInstance().shadow.add(c);
+					if (check.isRunnable() && check.isActive()) {
+						l.info("Previous running campaign {}, changed but is active", campaign);
+						msg = "New campaign going active: " + campaign;
+						Cx.signaler.addString("load " + c.id);
+						return;
+					} else {
+						l.info("Previous paused campaign {}, is now active", campaign);
+						msg = "New campaign going active: " + campaign;
+						Cx.signaler.addString("load " + c.id);
+						return;
+					}
+				} else {
+					if (check.isRunnable() && check.isActive()) {
+						l.info("Previous running campaign {}, is now inactive, reason: {}", campaign,c.report());
+						msg = "Campaign going inac

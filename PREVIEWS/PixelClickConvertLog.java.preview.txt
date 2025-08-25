@@ -1,0 +1,72 @@
+package q.x.rtx.commands;
+
+import q.x.rtx.qps.Controller;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.conf.RecordedBid;
+import q.x.rtx.ix.adx.AdxBidRequest;
+import q.x.rtx.ix.adx.AdxWinObject;
+import q.x.rtx.ix.google.GoogleWinObject;
+import q.x.rtx.ix.google.OpenRTB;
+import q.x.rtx.ix.openx.OpenX;
+import q.x.rtx.ix.openx.OpenXWinObject;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.WinObject;
+import q.x.rtx.nx.state.tools.DbTools;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.net.URLDecoder;
+
+/**
+ * Base class for logging pixel loads, clicks and conversions.
+ *
+ * @author Ben M. Faul
+ */
+public class PixelClickConvertLog {
+    static final Logger logger = LoggerFactory.getLogger(PixelClickConvertLog.class);
+    public String instance;
+    public String payload;
+    public double lat;
+    public double lon;
+    public double price;
+    public long timestamp;
+    public int type;
+    public String ad_id;
+    public String creative_id;
+    public String bid_id;
+    public boolean debug = false;
+    public int x;
+    public int y;
+    public String exchange;
+    public String domain = "undefined";
+    public String bidtype = "undefined";
+    public String userId = "undefined";
+    public String deviceId = "undefined";
+    public String userProfile = "undefined";
+    /** The cookie id, if applicable */
+    public String uid;
+    /** The transaction id, if applicable */
+    public String tid;
+    /** The deviceid, if present */
+    public String deviceid;
+
+    public static final int PIXEL = 0;
+    public static final int CLICK = 1;
+    public static final int CONVERT = 2;
+
+
+    public static void main(String[] args) {
+        PixelClickConvertLog x = new PixelClickConvertLog();
+        x.create("//pixel/citenko/4/3/25c40279-dd90-4caa-afc9-d0474705e0d1/0.0425/32.83/-83.65");
+
+    }
+
+    /**
+     * Default constructor
+     */
+    public PixelClickConvertLog() {
+
+    }
+
+    /**
+     * Create the log f

@@ -1,0 +1,69 @@
+package q.x.rtx.ix;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import q.x.rtx.filter.blocks.LookingGlass;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.nx.state.tools.IsoTwo2Iso3;
+
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * A class to handle C1X ad exchange
+ * @author Ben M. Faul
+ *
+ */
+
+public class C1XUS extends BidRequest {
+
+		// Reference to symbol that
+		private static final IsoTwo2Iso3 isoMap = (IsoTwo2Iso3)LookingGlass.symbols.get("@ISO2-3");
+		private static Map<String,TextNode> cache = new HashMap<String,TextNode>();
+        public C1XUS() {
+                super();
+                parseSpecial();
+        }
+
+        /**
+         * Make a C1X bid request using a String.
+         * @param in String. The JSON bid request for Epom
+         * @throws Exception on JSON errors.
+         */
+        public C1XUS(String  in) throws Exception  {
+                super(in);
+                parseSpecial();
+        }
+
+        /**
+         * Make a C1X bid request using an input stream.
+         * @param in InputStream. The contents of a HTTP post.
+         * @throws Exception on JSON errors.
+         */
+        public C1XUS(InputStream in) throws Exception {
+                super(in);
+                parseSpecial();
+        }
+
+        /**
+         * Create a c1x bid request from a string builder buffer
+         * @param in StringBuilder. The text.
+         * @throws Exception on parsing errors.
+         */
+        public C1XUS(StringBuilder in) throws Exception {
+			super(in);
+			parseSpecial();
+		}
+
+		/**
+         * Process special C1X stuff, sets the exchange name. Sets encoding.
+         */
+        @Override
+        public boolean parseSpecial() {
+               setExchange( "c1xus" );
+                usesEncodedAdm = false;
+
+			if (root

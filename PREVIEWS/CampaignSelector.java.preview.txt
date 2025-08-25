@@ -1,0 +1,61 @@
+package q.x.rtx.qps;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.*;
+import q.x.rtx.filter.blocks.WeightedSelector;
+import q.x.rtx.conf.*;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.probe.Probe;
+import q.x.rtx.nx.state.tools.Performance;
+import org.apache.commons.lang.mutable.MutableBoolean;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class CampaignSelector {
+	static final Logger logger = LoggerFactory.getLogger(CampaignSelector.class);
+	static Random randomGenerator = new Random();
+	RTxCF config;
+	static CampaignSelector theInstance;
+	public static volatile int highWaterMark = 100;
+	static ThreadPoolExecutor executor = (ThreadPoolExecutor) Executors.newCachedThreadPool();
+	StringBuffer err;
+	private CampaignSelector(){}
+	public String getErr(){if (err == null)return null;return err.toString();}
+	public static CampaignSelector getInstance() {
+		if (theInstance == null) {
+			synchronized (CampaignSelector.class) {
+				if (theInstance == null) {
+					theInstance = new CampaignSelector();
+					theInstance.config = RTxCF.getInstance();
+				}
+			}
+		}
+		return theInstance;
+	}
+	public BidResponse getMaxConnections(BidRequest br) throws Exception {
+		boolean xtest = false;
+		if (br.id.equals("123")) {
+			xtest = true;
+			err = new StringBuffer();
+		} else err = null;
+		if (br.notABidRequest())return null;
+		if (RTx.throttleTime > RTxCF.getInstance().throttle) {
+			if (xtest){logger.info("RTx.throttleTime {} > maximum allowed: {}", RTx.throttleTime,
+						RTxCF.getInstance().throttle);
+				err.append("The bider is throttled");
+			}
+			return null;
+		}
+		if (RTxCF.getInstance().getCampaignsList().size() == 0) {
+			if (xtest) {
+				logger.info("No campaigns are loaded");
+				err.append("No campaigns are loaded");
+			}
+			return null;
+		}
+		long xtime = System.currentTimeMillis();
+		List<Camp

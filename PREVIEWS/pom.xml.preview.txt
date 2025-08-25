@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>x</groupId>
+	<artifactId>x</artifactId>
+	<version>1.0.0</version>
+	<name>x</name>
+	<description>x</description>
+	<profiles>
+		<profile>
+			<id>allow-snapshots</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<repositories>
+				<repository>
+					<id>snapshots-repo</id>
+					<url>https://oss.sonatype.org/content/repositories/snapshots</url>
+					<releases>
+						<enabled>false</enabled>
+					</releases>
+					<snapshots>
+						<enabled>true</enabled>
+					</snapshots>
+				</repository>
+        <repository>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+        </repository>				
+			</repositories>
+		</profile>
+	</profiles>
+	<properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>17</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+		<maven.plugin.version>2.19.1</maven.plugin.version>
+		<junit.version>4.13.2</junit.version>
+		<graalvm.version>22.1.0</graalvm.version>
+		<zookeeper.version>3.5.6</zookeeper.version>
+		<kafka.version>0.10.2.2</kafka.version>
+		<google.protobuf.version>3.20.1</google.protobuf.version>
+		<mapdb.version>3.0.5</mapdb.version>
+		<jamm.version>RELEASE</jamm.version>
+		<redis.version>2.9.0</redis.version>
+		<jackson.version>2.15.1</jackson.version>
+		<jakarta.servlet.version>5.0.0</jakarta.servlet.version>
+		<comm

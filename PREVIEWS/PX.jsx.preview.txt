@@ -1,0 +1,44 @@
+import {useState} from 'react';
+import createUseContext from "constate";
+import https from "stream-http";
+import http from "stream-http";
+import axios from "axios";
+import {SampleBanner} from './ux/systems/simulator/Utils';
+var undef;
+const httpAgent = new https.Agent({ keepAlive: true });
+const axiosInstance = axios.create({ httpAgent, });
+var jwt;
+const  PX = () => {
+
+    const [ssp, setSsp] = useState('PreBid')
+    const [uri, setUri] = useState('/rtx/qps/prebid');
+    const [url, setUrl] = useState('http://' + window.location.hostname + ':8080');
+    const [bidtype, setBidtype] = useState('Banner');
+    const [bidvalue, setBidvalue] = useState(JSON.stringify(SampleBanner,null,2));
+    const [bidobject, setBidobject] = useState(SampleBanner);
+    const [bidresponse, setBidresponse] = useState({"response": "will go here"})
+    const [nurl, setNurl] = useState('');
+    const [xtime, setXtime] = useState('xtime: 0, rtt: 0');
+    const [adm, setAdm] = useState('');
+    const [winsent, setWinsent] = useState(false);
+    const changeSsp = (name) =>{setSsp(name);}
+    const changeUri = (name) => {setUri(name);}
+    const changeUrl = (name) => {setUrl(name);}
+    const changeBidtype = (name) => {setBidtype(name);}
+    const changeBidvalue = (value) => {
+        setBidvalue(value);
+        var x = eval('(' + value + ')');
+        setBidobject(x);
+    }
+    const changeBidresponse = (value) => {setBidresponse(value)}
+    const changeNurl = (value) => {setNurl(value);}
+    const changeXtime = (value) => {setXtime(value);}
+    const changeAdm = (value) => {setAdm(value);}
+    const changeWinsent = (value) => {setWinsent(value);}
+    const [loggedIn, setLoggedIn] = useState(false);
+    const [name,setName] = useState('');
+    const [password,setPassword] = useState('');
+const [server, setServer] = useState('https://x.arabxn.net/px');
+//const [server, setServer] = useState('http://localhost:3300/px');
+    const [members, setMembers] = useState([]);
+    const [accounting, setAc

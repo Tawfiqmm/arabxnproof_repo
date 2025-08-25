@@ -1,0 +1,76 @@
+import React, { useState, useEffect } from "react";
+import {
+  Alert,
+  Badge,
+  Button,
+  ButtonGroup,
+  ButtonToolbar,
+  Card,
+  CardHeader,
+  CardBody,
+  CardTitle,
+  Table,
+  Row,
+  Spinner,
+  Col
+} from "reactstrap";
+import { usePX } from "../../../PX";
+import DecisionMaking from "../../systems/DecisionMaking";
+import Logx from '../../../Logx'
+import CampaignEditor from './CampaignEditor.jsx'
+
+var undef;
+
+ const Campaigns = (props) => {
+  const loadDataOnce = async() => {
+    await vx.listCampaigns();
+    await vx.getDbCampaigns();
+    redraw();
+  }
+
+  useEffect(() => {
+    if (vx.loggedIn)
+      loadDataOnce();
+  }, []);
+
+  const [count, setCount] = useState(0);
+  const [campaign, setCampaign] = useState(null);
+  const [avail, setAvail] = useState([]);
+  const [browse, setBrowse] = useState(false);
+  const vx = usePX();
+
+  const redraw = () => {setCount(count+1);}
+  const setInstances = () => {loadDataOnce();};
+  const refresh = async() => {
+      loadDataOnce();
+      redraw();
+  }
+  const makeNew = async() => {
+    if (campaign !== null)return;
+    var camp = await vx.getNewCampaign("My New Campaign");
+    var date = new Date();
+    camp.activate_time = date.getTime();
+    date.setDate(date.getDate() + 30);
+    camp.expire_time = date.getTime();
+    camp.daypartSchedule = undef;
+    setCampaign(camp);
+  }
+  const editCampaign = async (id, ro) => {
+    var x = await vx.getDbCampaign(id);
+    var y = await vx.creativesAvailable(x.customer_id,x.id); 
+if (x === undef){alert("Database error on campaign id: " + id);return;}
+    if (ro){x.readOnly = true;}
+    if (x.day_parting_utc === undef)x.daypartSchedule = undef;
+    else x.daypartSchedule = JSON.parse(x.day_parting_utc);
+    setAvail(y);
+    setCampaign(x);
+  }
+  const deleteCampaign = async (id) => {
+    for(var i=0;i<vx.campaigns.length;i++) {
+      var x = vx.campaigns[i];
+      if (x.id === id) {
+        await vx.deleteCampaign(id);
+        await vx.getDbCampaigns();
+        redraw();
+        return;
+    

@@ -1,0 +1,68 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.UUID;
+
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.conf.HttpPostGet;
+
+/**
+ * Test program that generates bids/wins/clicks/pixels for the root server
+ * to work with.
+ * 
+ * @author Ben M. Faul
+ *
+ */
+public class TestAccounting {
+
+	static double LAT = 42.378;
+	static double LON = -71.227;
+	static double COST = 3.0;
+
+	static Random rdm = new Random();
+
+	static List<GeoStuff> geo = new ArrayList();
+
+	static String HOST = "localhost";
+	// static String HOST = "btsoomrtb";
+	// static String HOST = "54.175.237.122";
+	// static String HOST = "root.com";
+	static String winnah = "__COST__/__LAT__/__LON__/__ADID__/__CRID__/__BIDID__/http://__HOST__:8080/contact.html?99201&adid=__ADID__&crid=__CRID__/http://__HOST__:8080/images/320x50.jpg?adid=__ADID__&__BIDID__";
+
+	static String pixel = "/pixel/__EXCHANGE__/__ADID__/__CRID__/__BIDID__/__COST__/__LAT__/__LON__";
+
+	static String redirect = "/redirect/__EXCHANGE__/__ADID__/__CRID__/__COST__/__LAT__/__LON__?url=http://__HOST__:8080/contact.html";
+
+	static boolean COUNT_MODE = false; // set false to replay a file
+
+	public static void main(String[] args) throws Exception {
+		BufferedReader br = null;
+		int percentWin = 80;
+		int pixelPercent = 90;
+		int clickPercent = 3;
+		boolean forever = false;
+		String fileName = "SampleBids/nexage.txt";
+		String HOST = "localhost:8080";
+		ObjectMapper mapper = new ObjectMapper();
+		int numberOfBids = 1000;
+		boolean silent = false;
+		int sleepTime = 0;
+		String exchange = "nexage";
+
+		loadGeo();
+
+		COUNT_MODE = true;
+
+		int i = 0;
+		while (i < args.length) 

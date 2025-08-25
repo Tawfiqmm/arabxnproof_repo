@@ -1,0 +1,65 @@
+package q.x.rtx.conf;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.zip.GZIPInputStream;
+
+/**
+ * A class for sending HTTP post and get. Pretty simple, used for testing the
+ * bidder. The sendPost() and sendGet() methods are used to transmit to the
+ * bidder. Each returns a string (or byte array) which is the response from the bidder. You can
+ * also retrieve the status code of the return, as well as query the response
+ * headers Note-1, the connection remains open. Note-2, it will decompress gzipped data on the return.
+ * 
+ * @author Ben Faul
+ *
+ */
+public class HttpPostGet {
+
+	/** The HTTP object */
+	private HttpURLConnection http;
+	/** The fake user object */
+	private final String USER_AGENT = "Mozilla/5.0";
+	/** The HTTP return code */
+	private int code;
+
+	
+	/**
+	 * Send an HTTP get. Note, the read and connect timeouts are set to 15 seconds.
+	 * 
+	 * @param url
+	 *            . The url string to send.
+	 * @return String. The HTTP response to the GET
+	 * @throws Exception
+	 *             on network errors.
+	 */
+	public String sendGet(String url) throws Exception {
+		return sendGet(url,15000,15000);
+	}
+	
+	/**
+	 * Send an HTTP get, once the http url is defined.
+	 * 
+	 * @param url
+	 *            . The url string to send.
+	 * @return String. The HTTP response to the GET
+	 * @throws Exception
+	 *             on network errors.
+	 */
+	public String sendGet(String url, int connTimeout, int readTimeout) throws Exception {
+
+		URL obj = new URL(url);
+		http = (HttpURLConnection) obj.openConnection();
+		http.setConnectTimeout(connTimeout);
+		http.setReadTimeout(readTimeout);
+		http.setRequestProperty("Connection", "keep-alive");
+		http.setRequestMethod("GET");
+		http.setRequestProperty("User-Agent", USER_AGENT);
+		String value = htt

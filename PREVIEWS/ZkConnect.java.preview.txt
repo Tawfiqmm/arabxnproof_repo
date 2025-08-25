@@ -1,0 +1,86 @@
+package q.x.rtx.nx.state.tools;
+
+import java.nio.file.Files;
+
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+
+import org.apache.zookeeper.CreateMode;
+import org.apache.zookeeper.WatchedEvent;
+import org.apache.zookeeper.Watcher;
+import org.apache.zookeeper.Watcher.Event.EventType;
+import org.apache.zookeeper.Watcher.Event.KeeperState;
+import org.apache.zookeeper.ZooDefs.Ids;
+import org.apache.zookeeper.ZooKeeper;
+import org.apache.zookeeper.data.Stat;
+
+/**
+ * A class for handling configuration, campaign and status data for ROOT
+ * 
+ * @author Ben M. Faul.
+ *
+ */
+public class ZkConnect {
+
+	public static List<String> REGIONS = new ArrayList();
+	static {
+		REGIONS.add("us");
+		REGIONS.add("eu");
+		REGIONS.add("apac");
+		REGIONS.add("test");
+	}
+
+	public static final int NODECREATED = 1;
+	public static final int NODEDELETED = 2;
+	public static final int DATACHANGED = 3;
+
+	public static String STATUS = "/status";
+	public static String CONFIG = "/config";
+	public static String DATABASE = "/database";
+	public static String LOG = "/logs";
+	public static String UPDATES = "/updates";
+	private ZooKeeper zk;
+	public String path;
+
+	private CountDownLatch connSignal = new CountDownLatch(0);
+
+	public static void main(String[] args) throws Exception {
+		int i = 0;
+		String cmd = null;
+		String target = null;
+		String fileName = "database.json";
+		String host = "localhost";
+		while (i < args.length) {
+			switch (args[i]) {
+			case "-walk":
+				cmd = "w";
+				target = args[i + 1];
+				i += 2;
+				break;
+			case "-init":
+				cmd = "init";
+				target = args[i + 1];
+				i += 2;
+				break;
+			case "-print":
+				cmd = "p";
+				target = args[i + 1];
+				i += 2;
+				break;
+			case "-file":
+				cmd = "f";
+				fileName = args[i + 1];
+				i += 2;
+				break;
+			case "-target":
+				target = args[i + 1];
+				i += 2;
+				break;
+			case "-remove":
+				cmd = "r";
+				target = args[i + 1];
+				i += 2;
+				break;
+			case "-watc

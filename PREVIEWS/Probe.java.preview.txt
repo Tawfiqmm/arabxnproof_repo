@@ -1,0 +1,32 @@
+package q.x.rtx.probe;
+
+import q.x.rtx.nx.state.tools.DbTools;
+
+import java.util.*;
+import java.util.concurrent.atomic.LongAdder;
+
+/**
+ * Reason you don't bid probe.
+ * @author Ben M. Faul
+ *
+ */
+public class Probe {
+
+	public static volatile Map<String, ExchangeProbe> probes;
+
+	public static final String DEAL_PRICE_ERROR = new String("This creative price is 0, with no set deals\n");
+	public static final String PRIVATE_AUCTION_LIMITED = new String("This creative price is 0, with no set deals, and this is a private auction\n");
+	public static final String NO_WINNING_DEAL_FOUND = new String("Error in finding the winning deal in the bid request\n");
+	public static final String NO_APPLIC_DEAL = new String("This creative price is 0, with no matching deals in the bid request, and is a private auction\n");
+	public static final String BID_FLOOR = new String("Bid floor greater than bid\n");
+	public static final String BID_CREAT_IS_VIDEO = new String("Creative is video, request is not\n");
+	public static final String BID_CREAT_IS_BANNER = new String("Creative is banner, request is not\n");
+	public static final String BID_CREAT_IS_NATIVE = new String("Creative is native content, request is not\n");
+	public static final String NATIVE_LAYOUT = new String("Native ad layouts don't match\n");
+	public static final String NATIVE_TITLE = new String("Native ad request wants a title, creative has none\n");
+	public static final String NATIVE_TITLE_LEN = new String("Native ad title length is too long\n");
+	public static final String NATIVE_WANTS_IMAGE = new String("Native ad request wants an img, creative has none\n");
+	public static final String NATIVE_IMAGEW_MISMATCH = new String("Native ad img widths dont match\n");
+	public static final String NATIVE_IMAGEH_MISMATCH = new String("Native ad img heights dont match\n");
+	public static final String NATIVE_WANTS_VIDEO = new String("Native ad request wants a video, creative has none\n");
+	public static final String NATIVE_AD_TOO_SHORT = new S

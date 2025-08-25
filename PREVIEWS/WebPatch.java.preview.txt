@@ -1,0 +1,60 @@
+package q.x.rtx.nx.state.tools;
+
+import java.net.InetAddress;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+
+public class WebPatch {
+	static List<String> files = new ArrayList<String>();
+	static {
+		files.add("database.json");
+		files.add("stub.json");
+		files.add("Campaigns/README.md");
+		files.add("Campaigns/Source.txt");
+		files.add("XXXwww/admarkup.html");
+		files.add("XXXwww/blog_link.html");
+		files.add("XXXwww/clickmapper.html");
+		files.add("XXXwww/index.html");
+		files.add("XXXwww/video-sample.html");
+		files.add("XXXwww/banner-sample.html");
+		files.add("XXXwww/details.html");
+		files.add("XXXwww/faq.html");
+		files.add("XXXwww/vast.html");
+		files.add("XXXwww/elastic.html");
+		files.add("XXXwww/integration.html");
+		files.add("XXXwww/privatex/x_index.html");
+		files.add("XXXwww/privatex/x_details.html");
+		files.add("XXXwww/SSI/bidloader.ssi");
+		files.add("XXXwww/SSI/brand_icon.ssi");
+		files.add("XXXwww/SSI/brand_name.ssi");
+		files.add("XXXwww/SSI/clickloader.ssi");
+		files.add("XXXwww/SSI/index_links.ssi");
+		files.add("XXXwww/SSI/logger.ssi");
+		files.add("XXXwww/SSI/winloader.ssi");
+	}
+
+	public static void main(String[] args) throws Exception {
+		boolean write = false;
+		WebPatch p = new WebPatch();
+		String fix = "";
+		String address = "";
+		String controller = "localhost";
+		String redis = "localhost";
+		String webdis = "localhost:7379";
+		String brand = "ROOT";
+		String auth = null;
+		String demo = null;
+		String shard = null;
+		String service = null;
+		String memory = null;
+
+		int i = 0;
+		while (i < args.length) {
+			switch (args[i]) {
+			case "-h":
+				System.out.println("-www <directory>          [The parent directory in front of the www, default is ./]");
+				System.out.println("-address <host>           [The address of the RTB (do not specify the port]");
+				System.out.println("-brand <brand-name>       [The Brandname used to replace ROOT]");
+				System.out.println("-aero <aero-h

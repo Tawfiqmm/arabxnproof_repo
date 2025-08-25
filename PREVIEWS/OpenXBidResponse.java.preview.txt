@@ -1,0 +1,44 @@
+package q.x.rtx.ix.openx;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import q.x.rtx.qps.SelectedCreative;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import java.util.List;
+
+public class OpenXBidResponse extends BidResponse {
+    public OpenXBidResponse(BidRequest br, Impression imp, Campaign camp, Creative creat,
+                            String oidStr, double price, String dealId, int xtime) throws Exception {
+        super(br, imp, camp, creat, oidStr, price, dealId, xtime);
+        timestamp = System.currentTimeMillis();
+    }
+    public OpenXBidResponse(BidRequest br, List<SelectedCreative> multi, int xtime) throws Exception {
+        super(br, multi, xtime);
+        timestamp = System.currentTimeMillis();
+    }
+    public OpenXBidResponse(JsonNode root) {
+        ArrayNode seatBids = (ArrayNode) root.path("seatbid");
+        for (int i = 0; i < seatBids.size(); i++) {
+            JsonNode seatBid = seatBids.get(i);
+            ArrayNode bids = (ArrayNode) seatBid.path("bid");
+            for (int j = 0; j < bids.size(); j++) {
+                JsonNode bid = bids.get(j);
+                String adm = bid.path("adm").asText().replace("AUCTION_PRICE", "AUCTION_PRICE:OXCRYPT");
+                ((ObjectNode) bid).put("adm", adm);
+                String nurl = bid.path("nurl").asText().replace("AUCTION_PRICE", "AUCTION_PRICE:OXCRYPT");
+                ((ObjectNode) bid).put("nurl", nurl);
+            }
+        }
+        response = new StringBuilder(root.toString());
+    }
+    @Override
+    public void makeResponse(double price) throws Exception {
+        this.crid = creat.impid;
+        this.domain = br.siteDomain;
+        timestamp = System.cu

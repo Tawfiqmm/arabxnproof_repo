@@ -1,0 +1,47 @@
+import React, { useState, useEffect } from "react";
+import { Route, Switch, Redirect, useLocation } from "react-router-dom";
+import PerfectScrollbar from "perfect-scrollbar";
+import NotificationAlert from "react-notification-alert";
+import AdminNavbar from "./elements/AdminNavbar.jsx";
+import Footer from      "./elements/footer/Footer.jsx";
+import Sidebar from     "./elements/Sidebar.jsx";
+import FixedPlugin from "./elements/FixedPlugin.jsx";
+import routes from "./routes.js";
+import { usePX } from "../PX";
+import Logx from '../Logx'
+import logo from "../assets/img/logo.png";
+
+var ps;
+const Layout = (props) => {
+const vx = usePX();
+const setInstances = async() => {};
+
+const getBrandText = path => {
+    for(let i = 0; i < routes.length; i++){if(props.location.pathname.indexOf(routes[i].layout + routes[i].path) !== -1) {return routes[i].name;}}
+    return "Brand";
+  };
+  
+  const [activeColor, setActiveColor] = React.useState("blue");
+  const [sidebarMini, setSidebarMini] = React.useState(true);
+  const [opacity, setOpacity] = React.useState(0);
+  const [sidebarOpened, setSidebarOpened] = React.useState(false);
+  const mainPanelRef = React.useRef(null);
+  const notificationAlertRef = React.useRef(null);
+  const location = useLocation();
+  React.useEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.scrollingElement.scrollTop = 0;
+    if (mainPanelRef.current) {
+      mainPanelRef.current.scrollTop = 0;
+    }
+  }, [location]);
+  React.useEffect(() => {
+    let innerMainPanelRef = mainPanelRef;
+    if (navigator.platform.indexOf("Win") > -1) {
+      document.documentElement.classList.add("perfect-scrollbar-on");
+      document.documentElement.classList.remove("perfect-scrollbar-off");
+      ps = new PerfectScrollbar(mainPanelRef.current);
+      mainPanelRef.current &&
+        mainPanelRef.current.addEventListener("ps-scroll-y", showNavbarButton);
+      let tables = document.querySelectorAll(".table-responsive");
+      for (let i = 0; i < tables.length

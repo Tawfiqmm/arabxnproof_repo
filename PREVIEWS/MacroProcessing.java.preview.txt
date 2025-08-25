@@ -1,0 +1,60 @@
+package q.x.rtx.nx.state.tools;
+
+import java.net.URLEncoder;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.conf.URIEncoder;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import org.apache.commons.lang.StringUtils;
+
+public class MacroProcessing {
+
+	static Random random = new Random();
+	/*
+	 * {redirect_url}", config.redirectUrl); {pixel_url}", config.pixelTrackingUrl);
+	 * 
+	 * {creative_forward_url}", creat.forwardurl); {creative_ad_price}",
+	 * creat.strPrice); {creative_ad_width}", creat.strW);
+	 * {creative_ad_height}", creat.strH); {creative_id}", creat.impid);
+	 * {creative_image_url}", creat.imageurl); {site_id}", br.siteId);
+	 * {lat}",lat); {lon}", lon); {site_domain}",br.siteDomain); {pub}", exchange);
+	 * {bid_id}", oidStr); {ad_id}", adid);" + " replaceAll(sb, "%7Bpub%7D",
+	 * exchange); replaceAll(sb, "%7Bbid_id%7D", oidStr); replaceAll(sb,
+	 * "%7Bad_id%7D", adid); replaceAll(sb, "%7Bsite_id%7D", br.siteId);
+	 * replaceAll(sb, "%7Bcreative_id%7D", creat.impid);
+	 * 
+	 * replaceAll(sb, "%7Blat%7D", lat); replaceAll(sb, "%7Blon%7D", lon);
+	 */
+
+	static final String APP = "APP";
+	static final String SITE = "SITE";
+
+	static String external = Env.GetEnvironment("$EXTERNAL", "http://localhost:8080");
+
+	static Set<String> macroList = new HashSet();
+
+	static {
+		macroList.add("{cachebuster}");
+		macroList.add("%7Bcachebuster%7D");
+		macroList.add("{cachebuster_enc}");
+
+		macroList.add("{redirect_url}");
+		macroList.add("%7Bredirect_url%7D");
+		macroList.add("{redirect_url_enc}");
+
+		macroList.add("{pixel_url}");
+		macroList.add("%7Bpixel_url%7D");
+		macroList.add("{pixel_url_enc}");
+
+		macroList.add("{event_url}");
+		macroList.add("%7Bevent_url%7D");
+		macroList.add("{event_url_enc}");
+
+		macroList.add("{vast_url}");
+		macroList.add("%7Bvast_url%7D");
+		macroList.add("{vast_ur

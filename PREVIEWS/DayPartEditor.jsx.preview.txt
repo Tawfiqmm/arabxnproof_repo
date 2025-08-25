@@ -1,0 +1,79 @@
+import React, { useState, useEffect } from 'react';
+import {
+    Button,
+    Table,
+    Row,
+    Col,
+  } from "reactstrap";
+  import 'react-week-scheduler/react-week-scheduler.css';
+
+const  xdays = {
+  monday:     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  tuesday:    [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  wednesday:  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  thursday:   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  friday:     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  saturday:   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  sunday:     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+};
+
+var undef;
+
+const DayPartEditor = (props) => {
+
+  useEffect(() => {
+  
+  }, []);
+
+  const initSchedule = (s) => {
+    if (s === undef || s === null) {
+      Object.keys(xdays).map((key) => {
+        for (var i=0;i<24;i++) {
+          xdays[key][i] = 0;
+        }
+      });
+      return xdays;
+    }
+    return s;
+  }
+
+  const [days,setDays] = useState(initSchedule(props.daypart));
+  const [mouseDown,setMouseDown] = useState(false);
+  const [eventTime, setEventTime] = useState(0);
+  const [timeTrack, setTimeTrack] = useState({});
+
+  const clear = () => {
+    setDays(initSchedule(undef))
+    props.callback(days);
+    props.redraw();
+  }
+
+  const drawTable = () => {
+    //console.log(JSON.stringify(days,null,2));
+
+    return(Object.keys(days).map((key,i) => (
+      <tr key={"tr-"+key}>
+        <th key={"th-"+key}
+            scope="row" 
+            onMouseDown={()=>toggleRow(key)}>
+              {key}
+        </th>
+            {drawRow(key,i)}
+      </tr>
+    )));
+  }
+
+  // setDays(days);
+
+  const drawRow = (key,index) => {
+    return (days[key].map((value,i) => (
+        <td key={"td-"+key+":"+i} 
+            scope="row" 
+            style={getColor(value)} 
+            id={"td-"+key+":"+i}
+            onMouseMove={() => mouseMove(key,i)}></td>
+    )));
+  }
+
+  const toggleRow = (key) => {
+    console.log("Toggle row: " + k

@@ -1,0 +1,88 @@
+package q.x.rtx.ix;
+
+import java.io.InputStream;
+
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+
+/**
+ * Implements the Fyber Exchange specific processing.
+ * @author Ben M. Faul
+ *
+ */
+public class Fyber extends BidRequest {
+	
+	public Fyber() {
+		super();
+		parseSpecial();
+	}
+	
+	public Fyber(String  in) throws Exception  {
+		super(in);
+		parseSpecial();
+    }	
+	
+	public Fyber(InputStream in) throws Exception {
+		super(in);
+		parseSpecial();
+	}
+	
+	/**
+	 * Create a new Private Exchange object from this class instance.
+	 * @throws JsonProcessingException on parse errors.
+	 * @throws Exception on stream reading errors
+	 */
+	@Override
+	public Fyber copy(InputStream in) throws Exception  {
+		Fyber copy =  new Fyber(in);
+		copy.usesEncodedAdm = usesEncodedAdm;
+		copy.usesGzipResponse = usesGzipResponse;
+		return copy;
+	}
+	
+	
+	/**
+	 * Process special Nexage stuff, sets the exchange name.
+	 */
+	@Override
+	public boolean parseSpecial() {
+		setExchange( "fyber" );
+		usesEncodedAdm = false;
+		return true;
+	}
+
+///////////////////////////////////////////////////////////////
+/*
+ *
+public static long ecpi_decode(String encoded,
+		 StringBuilder ekey, int ekey_len,
+		StringBuilder ikey, int ikey_len,
+		StringBuilder tv,
+		String uuid) throws Exception
+		{
+		 int tv_len = 8; // time value (sec + usec)
+		 int uuid_len = 8; // uuid
+		 int cipher_len = 8; // encrypted price cipher
+		 int sign_len = 4; // integrity signature
+		 int iv_len = tv_len + uuid_len;
+		 int buf_len = iv_len + cipher_len + sign_len;
+
+		 String buffer = base64_decode(encoded);
+		 if (buffer.length() != buf_len)
+		 {
+		 throw new Exception("bad ecpi buffer length");
+		 }
+
+		 // calculate decrypt digest
+		 String digest;
+		 {
+		      HMAC hmac = new HMAC(ekey, ekey_len);
+		 	  digest = hmac.digest(buffer, iv_len);
+		 }
+
+		 // price in network byte order
+		 StringBuilder netw_price;
+
+		 // decrypt...
+		 StringBulder work = new StringBuilder();
+		 StringBuilder cipher = new StringBuilder();
+		 cipher.append(

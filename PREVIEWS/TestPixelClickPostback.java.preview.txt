@@ -1,0 +1,72 @@
+package q.x.rtx.nx.state.tools;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import q.x.rtx.conf.HttpPostGet;
+
+public class TestPixelClickPostback {
+	public static String host = "http://localhost:8080";
+	public static int nPixels = 1000;
+	public static int nClicks = 200;
+	public static int overlap = 10;
+
+	static int wait = 10;
+	
+	static List<String> bidids = new ArrayList<String>();
+	static List<String> uids = new ArrayList<String>();
+	static List<String> clickids = new ArrayList<String>();
+	static List<String> clickUids = new ArrayList<String>();
+	static List<String> webOverBidIds = new ArrayList<String>();
+	static List<String> appOverBidIds = new ArrayList<String>();
+	
+	static List<String> webOverUids = new ArrayList<String>();
+	static List<String> appOverUids = new ArrayList<String>();
+	
+	static String pixel = "/pixel/bid_id={bid_id}/uid={uid}/ad_id=123/creative_id=456/domain=testdomain/exchange=testexchange";
+	static String click = "/redirect/bid_id={bid_id}/uid={uid}/ad_id=123/creative_id=456/domain=testdomain/exchange=testexchange";
+	static String webPostback = "/postback/uid={uid}";
+	static String appPostback = "/postback/et=appinstall/bid_id={bid_id}";
+	
+	static HttpPostGet post = new HttpPostGet();
+	
+	static boolean debug = false;
+	
+	public static void main(String[] args) throws Exception {
+		
+		int i = 0;
+		while(i < args.length) {
+			switch (args[i]) {
+			case "-h":
+				host = args[i+1];
+				i+=2;
+				break;
+			case "-p":
+				nPixels = Integer.parseInt(args[i+1]);
+				i+= 2;
+				break;
+			case "-c":
+				nClicks = Integer.parseInt(args[i+1]);
+				i+= 2;
+				break;
+			case "-o":
+				overlap = Integer.parseInt(args[i+1]);
+				i+=2;
+				break;
+			case "-d":
+				debug = true;
+				i++;
+				break;
+				case "-w":
+                wait = Integer.parseInt(args[i+1]);
+                i+=2;
+			default:
+				System.out.println("Huh? " + args[i]);
+				return;
+			}
+			
+		}
+		
+		if (nClicks < overlap*2) {
+			System.out.println("Error: Number 

@@ -1,0 +1,69 @@
+package q.x.rtx.nx.state.tools;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.FileReader;
+import java.util.Map;
+import java.util.Scanner;
+import org.apache.commons.codec.binary.Base64;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.conf.HttpPostGet;
+import q.x.rtx.ix.google.GoogleBidRequest;
+import q.x.rtx.ix.google.GoogleBidResponse;
+
+public class LoadGoogle {
+
+	public static void main(String args[]) throws Exception {
+		BufferedReader br = null;
+		ObjectMapper mapper = new ObjectMapper();
+		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		String data = null;
+		String fileName = "SampleBids/google.txt";
+		boolean print = true;
+		int count = -1;
+		boolean step = false;
+		int timeout = 300000;
+		String endPoint = "http://localhost:8080/rtx/qps/google";
+		Scanner sc = null; 
+
+		int i = 0;
+		while (i < args.length) {
+			switch (args[i]) {
+			case "-e":
+				endPoint = args[i + 1];
+				i += 2;
+				break;
+			case "-f":
+				fileName = args[i + 1];
+				i += 2;
+				break;
+			case "-p":
+				print = Boolean.parseBoolean(args[i + 1]);
+				i += 2;
+				break;
+			case "-c":
+				count = Integer.parseInt(args[i + 1]);
+				i += 2;
+				break;
+			case "-t":
+				timeout = Integer.parseInt(args[i + 1]);
+				timeout *= 1000;
+				i += 2;
+				break;
+			case "-s":
+				sc= new Scanner(System.in);
+				step = true;
+				i++;
+				break;
+			case "-h":
+			case "-help":
+				System.out.println("Send bids to the Adx endpoint of ROOT. Usage:\n");
+				System.out.println(
+						"-h, -help          [This message                                                              ]");
+				System.out.println(
+						"-c <number         [Send this many messages                                                   ]");
+				System.out.println(
+						"-s                 [step one message                                                          ]");
+				System.out.println(
+			

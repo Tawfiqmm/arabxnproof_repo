@@ -1,0 +1,51 @@
+package q.x.rtx.nx.cache.shared;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.hazelcast.config.Config;
+import com.hazelcast.config.MapStoreConfig;
+import com.hazelcast.core.EntryEvent;
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
+import com.hazelcast.map.listener.EntryEvictedListener;
+import com.hazelcast.query.Predicate;
+import com.hazelcast.query.impl.predicates.SqlPredicate;
+import com.hazelcast.topic.ITopic;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.commands.Echo;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.RecordedBid;
+import q.x.rtx.conf.RecordedVideo;
+
+public enum BidCachePool {
+	INSTANCE;
+	public static final String TOKENCACHE = "TOKENCACHE";
+	public static final String BIDCACHE = "BIDCACHE";
+	public static final String VIDEO = "VIDEO";
+	public static final String MISC = "MISC";
+	private static final Logger logger = LoggerFactory.getLogger(BidCachePool.class);
+	private static ObjectMapper mapper = new ObjectMapper();
+	static {
+		mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+	}
+	static Map<String,Map<String,List<WatchInterface>>> watchMap = new HashMap();
+	static {
+		watchMap.put(MISC, new HashMap());
+		watchMap.put(VIDEO, new HashMap());
+		watchMap.put(BIDCACHE,  new HashMap());
+		watchMap.put(TOKENCACHE, new HashMap());
+	}
+	static private volatile IMap<String, TokenData> tokenCache;
+	static private volatile IMap<String, RecordedBid> bidCache;
+	static private volatile IMap<String, Echo> memberCache;
+	static private volatile IMap<String, RecordedVideo> videoCache;
+	static private volatile IMap<String, RecordedMis

@@ -1,0 +1,77 @@
+package q.x.rtx.ix.appnexus;
+
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.BidResponse;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+
+public class AppnexusBidResponse extends BidResponse {
+
+	public AppnexusBidResponse() {
+		
+	}
+	
+	public AppnexusBidResponse(Appnexus br, Campaign camp, Creative creat, Impression imp) {
+		
+	}
+
+	public AppnexusBidResponse(Appnexus br, Impression imp, Campaign camp, Creative creat, String id,
+			double price, String dealId, int xtime) throws Exception {
+
+		this.br = br;
+		this.imp = imp;
+		this.camp = camp;
+		this.oidStr = br.id;
+		this.creat = creat;
+		this.xtime = xtime;
+		this.price = Double.toString(price);
+		this.dealId = dealId;
+
+		impid = imp.getImpid();
+		adid = camp.name;
+		crid = creat.impid;
+		this.domain = br.siteDomain;
+
+		forwardUrl = substitute(creat.getForwardUrl()); // creat.getEncodedForwardUrl();
+		imageUrl = substitute(creat.imageurl);
+		exchange = br.getExchange();
+
+		if (!creat.isNative()) {
+			if (imp.w != null) {
+				width = imp.w.intValue();
+				height = imp.h.intValue();
+			}
+		}
+
+		timestamp = System.currentTimeMillis();
+		makeResponse(price);
+	}
+	
+	/**
+	 * Makes the RTB bid response's JSON response and URL.
+	 */
+	@Override
+	public void makeResponse(double price) throws Exception {
+		
+		/** Set the response type ****************/
+		if (imp.nativead)
+			this.adtype="native";
+		else
+		if (imp.video != null)
+			this.adtype="video";
+		else
+			this.adtype="banner";
+		/******************************************/
+		
+		/** The configuration used for generating this response */
+		RTxCF config = RTxCF.getInstance();
+		StringBuilder nurl = new StringBuilder();
+		StringBuilder linkUrlX = new StringBuilder();
+		linkUrlX.append(config.redirectUrl);
+		linkUrlX.append("/");
+		linkUrlX.append(oidStr.replaceAll("#", "%23"));
+		linkUrlX.append("/?url=");
+
+		// //////////////////

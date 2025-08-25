@@ -1,0 +1,69 @@
+package q.x.rtx.nx.state.tools;
+
+import java.nio.charset.StandardCharsets;
+
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+import java.util.List;
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import q.x.rtx.conf.Campaign;
+
+/**
+ * Simple program to manipulate the Redisson map used as the database in
+ * ROOT Arguments:
+ * <p>
+ * [-redis host:port] Sets the redis host/port, uses localhost as default
+ * <p>
+ * [-clear] Drop the database in Redis
+ * <p>
+ * [-dump] Print the contents of the database.
+ * <p>
+ * [-load fname] Load the file into the database
+ * <p>
+ * [-write fname] Write the database to the file (in JSON form)
+ * <p>
+ * eg java -jar xrtb.jar tools.DbTools -clear -load mydb.json -dump
+ * <p>
+ * By default, no arguments loads database.json into the redisson database
+ * 
+ */
+
+public class DbTools {
+	/** jackson object mapper */
+	public static ObjectMapper mapper = new ObjectMapper();
+	static {
+		mapper.setSerializationInclusion(Include.NON_NULL);
+		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+	}
+	/** The redisson backed shared map that represents this database */
+	List<Campaign> listc;
+	Set<String> set;
+
+	/**
+	 * Execute the database commands. With no arguments loads database.json into
+	 * the Redisson map stored in Redis on local host.
+	 * 
+	 * @param args
+	 *            String[]. List of arguments.
+	 * @throws Exception
+	 *             on I/O or Redis errors.
+	 */
+	public static void main(String args[]) throws Exception {
+		String db = "database.json";
+		String blist = "blacklist.json";
+		String spike = "localhost:3000";
+
+		int i = 0;
+		DbTools tool = null;
+		if (args.length > 0) {
+			while (i < args.length) {
+				if (args[i].equals("-h")) {
+					System.out.println(
+							"-aero <host:port>           [Sets the host:port string of the cache                     ]");
+		

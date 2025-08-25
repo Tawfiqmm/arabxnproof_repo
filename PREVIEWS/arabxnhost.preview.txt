@@ -1,0 +1,53 @@
+#! /bin/sh
+"
+
+ssh -v -i PATH_TO_PRIVATE_KEY USERNAME@EXTERNAL_IP
+
+arabxn
+arabxn:proof
+arabxn:proof_prefinal
+arabxn:proof_prefinal.zip
+
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCXsBnlbAnpH5OcFmUhQT4EVH6mm1bZJcmneFICKgxozGcruiOsgkii8rtnNOumqvv6FWBVyvewsethA9ufhNsN76myGVZmO062Cp7hn85LPlW9Eiv/cTO08lL6QMy+SubJ0sUeFhvK/pszlwzvF6mDxItAUVr3TZzyjX88RRKwSX9ERccyhmD7QXLm79pzeSN5wWBe2QNao97bBPusjlNuV9HIbPh0UyyQRZdYMiz+DQGqXFnzE19WrJGqLZMwoi4t+uYrRr2cC9kFAOAubUCws/YBU/92dEYSDeTN7Yr+i58rAIfkAbjew643vw4BTFYyMcUH4zoYngaZ4DYr5tsf google-ssh {"userName":"maettaan@gmail.com","expireOn":"2024-12-09T10:01:13+0000"}
+
+Connect to a VM using SSH from an OpenSSH client, do the following:
+
+    Add an SSH key to the VM if you haven't already.
+
+    In the Google Cloud console, go to the VM Instances page and find the external IP address of the VM that you want to connect to.
+
+    Go to VM Instances
+    Open a terminal on your workstation.
+
+    Connect to the VM by running the following command:
+
+ssh -i PATH_TO_PRIVATE_KEY
+
+ USERNAME
+
+@EXTERNAL_IP
+
+Replace the following:
+
+    PATH_TO_PRIVATE_KEY: the path to the private SSH key file that corresponds to the public key you added to the VM.
+    USERNAME: your username. If you manage your SSH keys in metadata, the username is what you specified when you created the SSH key. For OS Login accounts, the username is defined in your Google profile. For example, cloudysanfrancisco_example_com or cloudysanfrancisco.
+    EXTERNAL_IP: the external IP address of the VM.
+
+
+
+ssh-keygen -p -m PEM -t rsa -f arabxnip.pem
+
+root@m:/home/m # ssh-keygen -t rsa -f arabxnip.pem
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in arabxnip
+Your public key has been saved in arabxnip.pub
+The key fingerprint is:
+SHA256:VMYALbLzXyDDQN+ESrds/Qny2him2InkSnJFOJYk5Ro root@m
+The key's randomart image is:
++---[RSA 3072]----+
+|..o.. .+ooo      |
+| + o+.+o.o.      |
+|E *..O.+o        |
+| +

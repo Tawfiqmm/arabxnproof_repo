@@ -1,0 +1,50 @@
+package q.x.rtx.nx.cache.shared;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.hazelcast.config.Config;
+import com.hazelcast.core.EntryEvent;
+import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
+import com.hazelcast.map.listener.EntryAddedListener;
+import com.hazelcast.map.listener.EntryEvictedListener;
+import com.hazelcast.map.listener.EntryRemovedListener;
+import com.hazelcast.map.listener.EntryUpdatedListener;
+import com.hazelcast.query.Predicate;
+import com.hazelcast.query.impl.predicates.SqlPredicate;
+import q.x.rtx.qps.RTx;
+import q.x.rtx.conf.Campaign;
+import q.x.rtx.conf.RTxCF;
+import q.x.rtx.conf.Creative;
+import q.x.rtx.nx.state.tools.DbTools;
+
+public enum CampaignCache  {
+    INSTANCE;
+	protected static final Logger logger = LoggerFactory.getLogger(CampaignCache.class);
+	transient public static String DB_NAME = "database.json";
+	private static ObjectMapper mapper = new ObjectMapper();
+	 static {
+	        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+	        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+	 }
+    static private volatile IMap<String, Campaign> cache;
+    static public boolean readBackup = true;
+    public static final String NAME = "CONTEXT";
+    public static CampaignCache getInstance() {
+        if (cache != null)
+            return INSTANCE;
+        Config config = RTx.getSharedInstance().getConfig();
+        cache =  RTx.getSharedInstance().getMap(NAME);
+        config.getMapConfig(NAME)
+                .setAsyncBackupCount(RTxCF.getInstance().backups)
+                .setReadBackupData(readBackup);
+        MySeri

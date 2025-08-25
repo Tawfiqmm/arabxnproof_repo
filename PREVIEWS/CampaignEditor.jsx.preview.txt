@@ -1,0 +1,73 @@
+import React, { useState, useEffect } from "react";
+
+// reactstrap components
+import {
+  Button,
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  Form,
+  FormGroup,
+  Input,
+  Label,
+  Row,
+  Col
+} from "reactstrap";
+import { usePX } from "../../../PX";
+
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import DayPartEditor from "../editors/DayPartEditor";
+import {getTrueFalseOptions, ssp, blackStyle, whiteStyle, stringify} from "../../systems/Utils.js"
+
+var regions = ["US","APAC","EUROPE","Russia"];
+
+var undef;
+
+const CampaignEditor = (props) => {
+
+  const [count, setCount] = useState(0);
+  const [campaign, setCampaign] = useState(props.campaign);
+  const [startDate, setStartDate] = useState(new Date(props.campaign.activate_time));
+  const [endDate, setEndDate] = useState(new Date(props.campaign.expire_time));
+  const [daypartSchedule, setDaypartSchedule] = useState(props.campaign.daypartSchedule);
+  const vx = usePX();
+
+
+const getAttachedCreatives = () => {
+  var items = []; 
+  items.push();
+  var mt = {
+    banner:campaign.banners,
+    video: campaign.videos,
+    audio: campaign.audios,
+    native:campaign.natives
+  };
+
+  for (var x of props.avail) {
+    var list = mt[x.type];
+    if (list != undef && list.indexOf(x.id) != -1)
+      items.push(<option key={"creatives-"+x.id} selected value={x.name}>{x.type} {" - "}{x.name}</option>);
+    else
+      items.push(<option key={"creatives-"+x.id} value={x.name}>{x.type} {" - "}{x.name}</option>);
+  }
+  return(items);
+}
+
+const getIdOf = (name) => {
+  for (var i=0;i<vx.targets.length;i++) {
+    var x = vx.targets[i];
+    if (x.name === name)
+      return x.id;
+  }
+  return 0;
+}
+
+const  addNewCampaign = async () => {
+    var x = campaign;
+    x.name = document.getElementById("name").value;
+    x.ad_domain = document.getElementById("adomain").value;
+    var forensiq = document.getElementById("fraudSelect").value;
+    x.status = document.getElementById("statusSelect").value;
+  

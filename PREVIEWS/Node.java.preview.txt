@@ -1,0 +1,50 @@
+package q.x.rtx.conf;
+
+import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.DoubleNode;
+import com.fasterxml.jackson.databind.node.IntNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import q.x.cx.CxCF;
+import q.x.rtx.filter.blocks.Bloom;
+import q.x.rtx.filter.blocks.LookingGlass;
+import q.x.rtx.filter.blocks.NavMap;
+import q.x.rtx.filter.blocks.SimpleSet;
+import q.x.rtx.format.text.json.openrtb.v25.BidRequest;
+import q.x.rtx.format.text.json.openrtb.v25.Impression;
+import q.x.rtx.probe.Probe;
+import q.x.rtx.nx.state.tools.JdbcTools;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import redis.clients.jedis.Jedis;
+
+/**
+ * A class that implements a parse-able node in the RTB object, and applies
+ * campaign logic. The idea of the node is to define a constraint using the
+ * dotted form of the JSON specification of the bid request parameter. By
+ * default if you specify a Node and the hierarchy does not exist in the bid
+ * request, then this means the campaign does not match. You can override this
+ * behavior by setting the object's 'notPresentOk' flag. Then when the hierarchy
+ * doesn;t exist, the Node tests true otherwise if it is present, then the Node
+ * returns the val
